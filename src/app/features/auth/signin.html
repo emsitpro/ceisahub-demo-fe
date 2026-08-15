@@ -1,0 +1,166 @@
+<div
+  class="relative flex min-h-screen min-w-[1180px] overflow-hidden bg-[var(--side)] text-[var(--side-text)]"
+>
+  <div
+    class="pointer-events-none absolute -top-[220px] -left-[160px] h-[720px] w-[720px] rounded-full"
+    style="background: radial-gradient(circle, rgba(47, 159, 220, 0.22), transparent 66%)"
+  ></div>
+  <div
+    class="pointer-events-none absolute -right-[140px] -bottom-[260px] h-[680px] w-[680px] rounded-full"
+    style="background: radial-gradient(circle, rgba(47, 159, 220, 0.12), transparent 68%)"
+  ></div>
+
+  <div class="relative flex min-w-0 flex-1 flex-col justify-between px-[60px] py-[54px]">
+    <img
+      src="/assets/images/elwilis-logo.png"
+      alt="EMSITPRO — Trusted, Competent, Credible"
+      class="block h-auto w-[168px] opacity-[.92] brightness-0 invert"
+    />
+
+    <div class="max-w-[580px]">
+      <div
+        class="inline-flex items-center gap-2 rounded-[20px] border border-white/[.16] px-[13px] py-1.5 text-[11.5px] font-semibold tracking-[.5px] whitespace-nowrap text-[#cfe6f6]"
+      >
+        HOST TO HOST · CEISA 4.0
+      </div>
+      <h1 class="mt-6 text-[46px] leading-[1.1] font-bold tracking-[-1.4px] text-pretty text-white">
+        Satu alur dari perekaman sampai SPPB.
+      </h1>
+      <p class="mt-[18px] max-w-[520px] text-[15.5px] leading-[1.65] text-pretty">
+        Ceisahub menghubungkan sistem Anda langsung ke CEISA 4.0 — tanpa entri ulang, tanpa pindah
+        aplikasi.
+      </p>
+    </div>
+
+    <div class="flex gap-11">
+      <div>
+        <div class="text-[12px] text-[var(--side-text-2)]">Layanan pelanggan</div>
+        <div class="mt-1 font-mono text-[14px] font-semibold text-white">0822-8000-4577</div>
+      </div>
+      <div>
+        <div class="text-[12px] text-[var(--side-text-2)]">Email</div>
+        <div class="mt-1 text-[14px] font-semibold text-white">support&#64;elwilis.com</div>
+      </div>
+      <div>
+        <div class="text-[12px] text-[var(--side-text-2)]">Versi</div>
+        <div class="mt-1 font-mono text-[14px] font-semibold text-white">v1.1.0</div>
+      </div>
+    </div>
+  </div>
+
+  <div
+    class="relative my-[18px] mr-[18px] flex flex-[0_0_540px] flex-col justify-center rounded-[26px] bg-[var(--surface)] px-[58px] py-[54px] text-[var(--text)] shadow-[0_24px_70px_rgba(4,10,16,.42)]"
+  >
+    <h2 class="mb-1.5 text-[25px] font-bold tracking-[-.5px]">Selamat datang kembali</h2>
+    <div class="mb-[30px] text-[13.5px] text-[var(--text-2)]">
+      Masuk untuk melanjutkan ke Ceisahub.
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" class="flex flex-col gap-4">
+      @if (error()) {
+        <div
+          role="alert"
+          class="rounded-[14px] border border-[var(--danger)] bg-[var(--danger-soft)] px-4 py-3 text-[13px] text-[var(--danger)]"
+        >
+          {{ error() }}
+        </div>
+      }
+
+      <div>
+        <label for="email" class="mb-1.5 block text-[12px] font-semibold text-[var(--text-2)]">
+          Email atau username
+        </label>
+        <input
+          id="email"
+          type="text"
+          formControlName="email"
+          autocomplete="username"
+          placeholder="nama&#64;perusahaan.co.id"
+          class="h-12 w-full rounded-[14px] border border-[var(--border)] bg-[var(--surface-2)] px-4 text-[13.5px] outline-none placeholder:text-[var(--text-3)] focus:border-[var(--brand)] focus:ring-3 focus:ring-[var(--brand-soft)]"
+          [class.border-[var(--danger)]]="
+            form.controls.email.touched && form.controls.email.invalid
+          "
+        />
+        @if (form.controls.email.touched && form.controls.email.invalid) {
+          <div class="mt-1.5 text-[11px] text-[var(--danger)]">
+            Email atau username wajib diisi.
+          </div>
+        }
+      </div>
+
+      <div>
+        <div class="mb-1.5 flex items-baseline">
+          <label for="password" class="text-[12px] font-semibold text-[var(--text-2)]">
+            Kata sandi
+          </label>
+          <div class="flex-1"></div>
+          <button
+            type="button"
+            (click)="forgotHint.set(true)"
+            class="text-[12px] font-semibold text-[var(--brand)]"
+          >
+            Lupa kata sandi?
+          </button>
+        </div>
+        <div
+          class="flex h-12 items-center gap-2.5 rounded-[14px] border border-[var(--border)] bg-[var(--surface-2)] px-4 focus-within:border-[var(--brand)] focus-within:ring-3 focus-within:ring-[var(--brand-soft)]"
+          [class.border-[var(--danger)]]="
+            form.controls.password.touched && form.controls.password.invalid
+          "
+        >
+          <input
+            id="password"
+            [type]="showPassword() ? 'text' : 'password'"
+            formControlName="password"
+            autocomplete="current-password"
+            placeholder="Masukkan kata sandi"
+            class="min-w-0 flex-1 bg-transparent text-[13.5px] outline-none placeholder:text-[var(--text-3)]"
+          />
+          <button
+            type="button"
+            (click)="showPassword.set(!showPassword())"
+            [attr.aria-label]="showPassword() ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'"
+            class="grid place-items-center text-[var(--text-3)] hover:text-[var(--text-2)]"
+          >
+            <ng-icon [name]="showPassword() ? 'lucideEyeOff' : 'lucideEye'" class="text-[16px]" />
+          </button>
+        </div>
+        @if (form.controls.password.touched && form.controls.password.invalid) {
+          <div class="mt-1.5 text-[11px] text-[var(--danger)]">Kata sandi wajib diisi.</div>
+        }
+        @if (forgotHint()) {
+          <div class="mt-1.5 text-[11px] text-[var(--text-2)]">
+            Hubungi administrator perusahaan Anda untuk mengatur ulang kata sandi.
+          </div>
+        }
+      </div>
+
+      <label class="flex cursor-pointer items-center gap-2.5">
+        <input
+          type="checkbox"
+          formControlName="remember"
+          class="h-[18px] w-[18px] rounded-md border-[1.5px] border-[var(--border-strong)] accent-[var(--brand)]"
+        />
+        <span class="text-[13px] text-[var(--text-2)]">Ingat saya di perangkat ini</span>
+      </label>
+
+      <button
+        type="submit"
+        [disabled]="submitting()"
+        class="mt-1.5 flex h-[50px] items-center justify-center rounded-[14px] bg-[var(--brand)] text-[14.5px] font-semibold text-[var(--on-brand)] shadow-[0_6px_18px_rgba(47,159,220,.3)] disabled:opacity-60"
+      >
+        {{ submitting() ? 'Memproses…' : 'Masuk' }}
+      </button>
+
+      <div class="text-center text-[13px] text-[var(--text-2)]">
+        Belum punya akun?
+        <span class="font-semibold text-[var(--brand)]">Hubungi kami</span>
+      </div>
+    </form>
+
+    <div class="mt-10 text-[11.5px] leading-[1.7] text-[var(--text-3)]">
+      <div>© 2026 Elwilis · EMSITPRO</div>
+      <div>0822-8000-4577 · <span class="text-[var(--brand)]">support&#64;elwilis.com</span></div>
+    </div>
+  </div>
+</div>

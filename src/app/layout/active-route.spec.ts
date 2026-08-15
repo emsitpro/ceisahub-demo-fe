@@ -1,0 +1,88 @@
+import { describe, expect, it } from 'vitest';
+import { findActiveNav, isActivePath } from './active-route';
+import { ADMIN_NAV, TENANT_NAV, navFor } from './nav';
+
+describe('isActivePath', () => {
+  it('matches the exact path', () => {
+    expect(isActivePath('/pabean/bc20', '/pabean/bc20')).toBe(true);
+  });
+
+  it('matches a child route — a detail page keeps its menu entry lit', () => {
+    expect(isActivePath('/pabean/bc20/203239-202026-02200000-32', '/pabean/bc20')).toBe(true);
+  });
+
+  it('ignores query and fragment', () => {
+    expect(isActivePath('/pabean/bc20?page=2', '/pabean/bc20')).toBe(true);
+    expect(isActivePath('/pabean/bc20#top', '/pabean/bc20')).toBe(true);
+  });
+
+  it('does not match a sibling that merely shares a prefix', () => {
+    expect(isActivePath('/pabean/bc30', '/pabean/bc20')).toBe(false);
+    expect(isActivePath('/pabean/bc200', '/pabean/bc20')).toBe(false);
+  });
+
+  it('keeps root exact so Home is not always active', () => {
+    expect(isActivePath('/', '/')).toBe(true);
+    expect(isActivePath('/pabean/bc20', '/')).toBe(false);
+  });
+});
+
+describe('findActiveNav', () => {
+  it('finds the parent for a top-level link', () => {
+    expect(findActiveNav(TENANT_NAV, '/')?.item.label).toBe('Home');
+  });
+
+  it('finds parent and child for a child link', () => {
+    const active = findActiveNav(TENANT_NAV, '/pabean/bc20');
+    expect(active?.item.label).toBe('Dokumen Pabean');
+    expect(active?.child?.label).toBe('Doc. Impor (BC 2.0)');
+  });
+
+  it('keeps the parent and child on a detail route', () => {
+    const active = findActiveNav(TENANT_NAV, '/pabean/bc20/203239-202026-02200000-32');
+    expect(active?.item.label).toBe('Dokumen Pabean');
+    expect(active?.child?.label).toBe('Doc. Impor (BC 2.0)');
+  });
+
+  it('prefers the deepest match over a shorter catch-all', () => {
+    expect(findActiveNav(TENANT_NAV, '/referensi/kantor')?.child?.label).toBe('Kantor');
+    expect(findActiveNav(TENANT_NAV, '/referensi')?.child?.label).toBe('Semua referensi (32) →');
+  });
+
+  it('returns null for a route outside the menu', () => {
+    expect(findActiveNav(TENANT_NAV, '/tidak-ada')).toBeNull();
+  });
+});
+
+describe('navFor', () => {
+  it('gives a superadmin only the admin menu', () => {
+    const nav = navFor('superadmin');
+    expect(nav).toBe(ADMIN_NAV);
+    expect(nav.map((g) => g.label)).toEqual(['MENU UTAMA']);
+    expect(nav[0].items.map((i) => i.label)).toEqual(['Home', 'Admin Panel']);
+  });
+
+  it('never offers customs documents to a superadmin', () => {
+    const labels = navFor('superadmin').flatMap((g) => g.items.map((i) => i.label));
+    expect(labels).not.toContain('Dokumen Pabean');
+    expect(labels).not.toContain('Laporan');
+    expect(labels).not.toContain('Data Master');
+    expect(labels).not.toContain('Referensi Pabean');
+  });
+
+  it('matches the role case-insensitively', () => {
+    expect(navFor('SuperAdmin')).toBe(ADMIN_NAV);
+  });
+
+  it('gives every other role the tenant menu', () => {
+    for (const role of ['ppjk', 'user', 'admin', undefined]) {
+      expect(navFor(role)).toBe(TENANT_NAV);
+    }
+  });
+
+  it('resolves the admin company list from the admin menu', () => {
+    const active = findActiveNav(ADMIN_NAV, '/admin/perusahaan');
+    expect(active?.item.label).toBe('Admin Panel');
+    expect(active?.child?.label).toBe('Daftar Perusahaan');
+  });
+});

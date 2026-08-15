@@ -1,3 +1,27 @@
 import { Routes } from '@angular/router';
+import { Shell } from '@layout/shell';
+import { authGuard } from '@core/auth/auth.guard';
+import { guestGuard } from '@core/auth/guest.guard';
 
-export const routes: Routes = [];
+export const routes: Routes = [
+  {
+    path: 'login',
+    canActivate: [guestGuard],
+    loadChildren: () => import('@features/auth/auth.routes').then((m) => m.routes),
+  },
+  {
+    path: '',
+    component: Shell,
+    canActivate: [authGuard],
+    children: [
+      {
+        path: 'pabean/bc20',
+        loadChildren: () => import('@features/pabean/bc20/bc20.routes').then((m) => m.routes),
+      },
+      {
+        path: '**',
+        loadComponent: () => import('@shared/ui/placeholder').then((m) => m.Placeholder),
+      },
+    ],
+  },
+];

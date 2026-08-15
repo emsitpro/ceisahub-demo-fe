@@ -56,6 +56,22 @@
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true
+            },
+            "staging": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "500kB",
+                  "maximumError": "1MB"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "4kB",
+                  "maximumError": "8kB"
+                }
+              ],
+              "outputHashing": "all",
+              "sourceMap": true
             }
           },
           "defaultConfiguration": "production"
@@ -67,7 +83,12 @@
               "buildTarget": "ceisahub-demo-frontend:build:production"
             },
             "development": {
-              "buildTarget": "ceisahub-demo-frontend:build:development"
+              "buildTarget": "ceisahub-demo-frontend:build:development",
+              "proxyConfig": "proxy.conf.json"
+            },
+            "staging": {
+              "buildTarget": "ceisahub-demo-frontend:build:staging",
+              "proxyConfig": "proxy.conf.json"
             }
           },
           "defaultConfiguration": "development"

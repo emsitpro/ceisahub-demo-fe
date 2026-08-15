@@ -1,3 +1,147 @@
-/* You can add global styles to this file, and also import other style files */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/preflight.css' layer(base);
+@import 'tailwindcss/utilities.css';
+@import '@spartan-ng/brain/hlm-tailwind-preset.css';
 
-@import 'tailwindcss';
+:root {
+  color-scheme: light;
+
+  --bg: #f2f5f8;
+  --surface: #ffffff;
+  --surface-2: #f8fafb;
+  --surface-3: #eef2f6;
+  --border: #e2e8ef;
+  --border-strong: #cfd9e3;
+  --text: #16202b;
+  --text-2: #586878;
+  --text-3: #8c9aa8;
+  --brand: #2f9fdc;
+  --brand-strong: #1d84bd;
+  --brand-soft: #e7f3fb;
+  --on-brand: #ffffff;
+  --danger: #d95757;
+  --danger-soft: #fdeded;
+  --warn: #c9871f;
+  --warn-soft: #fdf4e3;
+  --ok: #2f9e6f;
+  --ok-soft: #e8f6f0;
+  --side: #1a242e;
+  --side-2: #111a22;
+  --side-text: #c3ced9;
+  --side-text-2: #7d8b98;
+  --shadow: 0 1px 2px rgba(16, 32, 48, 0.06), 0 1px 3px rgba(16, 32, 48, 0.04);
+
+  --font-sans: 'Public Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --radius: 0.6875rem;
+
+  --background: var(--bg);
+  --foreground: var(--text);
+  --card: var(--surface);
+  --card-foreground: var(--text);
+  --popover: var(--surface);
+  --popover-foreground: var(--text);
+  --primary: var(--brand);
+  --primary-foreground: var(--on-brand);
+  --secondary: var(--surface-3);
+  --secondary-foreground: var(--text);
+  --muted: var(--surface-2);
+  --muted-foreground: var(--text-2);
+  --accent: var(--surface-3);
+  --accent-foreground: var(--text);
+  --destructive: var(--danger);
+  --input: var(--border);
+  --ring: var(--brand);
+
+  --sidebar: var(--side);
+  --sidebar-foreground: var(--side-text);
+  --sidebar-primary: var(--brand);
+  --sidebar-primary-foreground: var(--on-brand);
+  --sidebar-accent: rgba(47, 159, 220, 0.16);
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgba(255, 255, 255, 0.07);
+  --sidebar-ring: var(--brand);
+}
+
+.dark {
+  color-scheme: dark;
+
+  --bg: #0c1218;
+  --surface: #121b23;
+  --surface-2: #16212b;
+  --surface-3: #1c2833;
+  --border: #25333f;
+  --border-strong: #33444f;
+  --text: #e6edf4;
+  --text-2: #98a9b8;
+  --text-3: #6a7d8d;
+  --brand: #43aee6;
+  --brand-strong: #66c0f0;
+  --brand-soft: #11293a;
+  --on-brand: #06131c;
+  --danger: #e57373;
+  --danger-soft: #2a1618;
+  --warn: #e0aa4f;
+  --warn-soft: #2a2113;
+  --ok: #4dbb8b;
+  --ok-soft: #12271f;
+  --side: #0a1016;
+  --side-2: #070c11;
+  --side-text: #a9b8c6;
+  --side-text-2: #66788a;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+[data-slot='sidebar-container'] {
+  z-index: 2;
+  overflow: hidden;
+  border-start-end-radius: 22px;
+  border-end-end-radius: 22px;
+  box-shadow: 2px 0 18px rgba(10, 18, 26, 0.16);
+
+  transition-duration: 0.28s;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-slot='sidebar-menu-button'] {
+  padding: 9px 10px;
+  border-radius: 7px;
+  font-size: 13.5px;
+}
+
+[data-slot='sidebar-menu-button'][data-active='true'] {
+  font-weight: 600;
+}
+
+[data-slot='sidebar-menu-sub'] {
+  margin-inline-start: 19px;
+  border-inline-start: 1px solid rgba(255, 255, 255, 0.1);
+  padding-inline-start: 0;
+}
+
+[data-slot='sidebar-menu-sub'] a {
+  border-radius: 0 7px 7px 0;
+  font-size: 12.5px;
+}
+
+@keyframes shell-loading {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(400%);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    margin: 0;
+    font-family: var(--font-sans);
+  }
+}
