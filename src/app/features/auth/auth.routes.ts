@@ -3,6 +3,6 @@ import { Routes } from '@angular/router';
 export const routes: Routes = [
   {
     path: '',
-    loadComponent: () => import('./signin').then((m) => m.Signin),
+    loadComponent: () => import('./pages/signin/signin').then((m) => m.Signin),
   },
 ];

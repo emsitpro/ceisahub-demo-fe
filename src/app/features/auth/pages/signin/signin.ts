@@ -3,7 +3,8 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { lucideEye, lucideEyeOff } from '@ng-icons/lucide';
-import { Auth, problemMessage } from '@core/auth/auth.service';
+import { Auth } from '@core/auth/auth.service';
+import { problemMessage } from '@shared/validation/problem';
 import { safeNextUrl } from '@core/auth/next-url';
 
 @Component({

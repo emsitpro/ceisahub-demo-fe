@@ -1,9 +1,9 @@
-import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, finalize, map, shareReplay, throwError } from 'rxjs';
 import { environment } from '@env';
 import { Session } from './session';
-import type { ApiResponse, AuthResponse, ProblemDetails } from './auth.models';
+import type { ApiResponse, AuthResponse } from './auth.models';
 
 @Injectable({ providedIn: 'root' })
 export class Auth {
@@ -59,11 +59,3 @@ export class Auth {
   }
 }
 
-export function problemMessage(error: unknown, fallback: string): string {
-  if (error instanceof HttpErrorResponse) {
-    const problem = error.error as ProblemDetails | null;
-    if (problem?.title) return problem.title;
-    if (error.status === 0) return 'Tidak dapat terhubung ke server.';
-  }
-  return fallback;
-}

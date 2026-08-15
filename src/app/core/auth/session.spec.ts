@@ -64,8 +64,8 @@ describe('Session', () => {
     const session = create();
     session.signIn(AUTH, true);
 
-    expect(session.user()?.username).toBe('superadmin');
-    expect(session.user()?.role).toBe('superadmin');
+    expect(session.user()?.username).toBe(AUTH.username);
+    expect(session.user()?.role).toBe(AUTH.role);
   });
 
   it('survives a corrupt stored user instead of crashing on boot', () => {
@@ -87,7 +87,7 @@ describe('Session', () => {
     expect(local.getItem('ceisahub-access-token')).toBeNull();
   });
 
-  it('is unauthenticated and inert without a window (SSR)', () => {
+  it('is unauthenticated and inert when there is no window', () => {
     const session = create(undefined);
 
     expect(session.isAuthenticated()).toBe(false);
