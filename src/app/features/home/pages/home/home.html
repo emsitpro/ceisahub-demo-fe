@@ -1,0 +1,212 @@
+<div class="max-w-[1480px] min-w-[1180px] px-7 pt-[26px] pb-10">
+  <div class="mb-[22px] flex items-end gap-4">
+    <div class="flex-1 flex justify-between">
+      <h1 class="text-[23px] font-bold tracking-[-.4px] text-(--text)">Dashboard</h1>
+      <div class=" text-[12.5px] text-center">{{ today }}</div>
+    </div>
+  </div>
+
+  <div class="mb-5 grid grid-cols-4 gap-[14px]">
+    @for (card of cards(); track card.label) {
+      <div
+        class="rounded-[11px] border border-(--border) bg-(--surface) px-4 py-[15px] shadow-[var(--shadow)]"
+      >
+        <div class="mb-[9px] text-[12px] font-medium text-(--text-2)">{{ card.label }}</div>
+        <div class="flex items-baseline gap-2">
+          <div
+            class="font-mono text-[27px] font-bold tracking-[-.8px]"
+            [style.color]="card.color"
+            [title]="card.valueDummy ? dummyHint : ''"
+          >
+            {{ card.value }}
+          </div>
+          <div class="text-[11.5px] text-(--text-3)" [title]="dummyHint">{{ card.sub }}</div>
+        </div>
+        <div
+          class="mt-[11px] h-[3px] overflow-hidden rounded-[3px] bg-(--surface-3)"
+          [title]="dummyHint"
+        >
+          <div class="h-full rounded-[3px]" [style.width]="card.bar" [style.background]="card.color"></div>
+        </div>
+      </div>
+    }
+  </div>
+
+  @if (summaryError()) {
+    <p class="mb-5 rounded-lg border border-(--danger) bg-(--danger-soft) px-4 py-3 text-[12.5px] text-(--danger)">
+      {{ summaryError() }}
+    </p>
+  }
+
+  <div class="mb-5 grid grid-cols-2 items-start gap-4">
+    <div
+      class="overflow-hidden rounded-[11px] border border-(--border) bg-(--surface) shadow-[var(--shadow)]"
+    >
+      <div class="flex items-center gap-2.5 border-b border-(--border) px-4 py-[13px]">
+        <div class="flex-1 text-[14px] font-bold text-(--text)">Total PIB</div>
+        <select
+          [value]="year()"
+          (change)="setYear($any($event.target).value)"
+          aria-label="Tahun"
+          class="h-[30px] rounded-[7px] border border-(--border) bg-(--surface) px-2.5 text-[12px] text-(--text-2)"
+        >
+          @for (option of yearOptions; track option) {
+            <option [value]="option">{{ option }}</option>
+          }
+        </select>
+        <button
+          type="button"
+          disabled
+          title="Filter kantor belum tersedia"
+          class="h-[30px] rounded-[7px] border border-(--border) px-2.5 text-[12px] text-(--text-2) disabled:opacity-45"
+        >
+          Semua kantor
+        </button>
+      </div>
+
+      <div class="px-4 pt-4 pb-3">
+        @if (dashboard.isLoading()) {
+          <div class="flex h-[160px] items-center justify-center"><hlm-spinner /></div>
+        } @else if (dashboardError()) {
+          <hlm-empty class="py-6">
+            <hlm-empty-header>
+              <div hlmEmptyTitle>Gagal memuat grafik</div>
+              <p hlmEmptyDescription>{{ dashboardError() }}</p>
+            </hlm-empty-header>
+          </hlm-empty>
+        } @else {
+          <div class="flex h-[132px] items-end gap-1.5">
+            @for (bar of bars(); track bar.month) {
+              <div class="flex h-full flex-1 flex-col items-center justify-end gap-1.5">
+                <div class="font-mono text-[10px] text-(--text-3)">{{ bar.value }}</div>
+                <div
+                  class="w-full rounded-t-[4px] bg-(--brand)"
+                  [style.height]="bar.height"
+                  [title]="bar.label + ' · ' + bar.value + ' PIB'"
+                ></div>
+              </div>
+            }
+          </div>
+          <div class="mt-2 flex gap-1.5 border-t border-(--border) pt-2">
+            @for (bar of bars(); track bar.month) {
+              <div class="flex-1 text-center text-[10px] text-(--text-3)">{{ bar.label }}</div>
+            }
+          </div>
+        }
+      </div>
+    </div>
+
+    <div
+      class="overflow-hidden rounded-[11px] border border-(--border) bg-(--surface) shadow-[var(--shadow)]"
+    >
+      <div class="flex items-center gap-2.5 border-b border-(--border) px-4 py-[13px]">
+        <div class="flex-1 text-[14px] font-bold text-(--text)">Progress PIB</div>
+        <select
+          [value]="month()"
+          (change)="month.set($any($event.target).value)"
+          aria-label="Bulan"
+          class="h-[30px] rounded-[7px] border border-(--border) bg-(--surface) px-2.5 font-mono text-[12px] text-(--text-2)"
+        >
+          @for (option of monthOptions; track option.value) {
+            <option [value]="option.value">{{ option.label }}</option>
+          }
+        </select>
+        <button
+          type="button"
+          disabled
+          title="Filter kantor belum tersedia"
+          class="h-[30px] rounded-[7px] border border-(--border) px-2.5 text-[12px] text-(--text-2) disabled:opacity-45"
+        >
+          Semua kantor
+        </button>
+      </div>
+
+      <div class="flex flex-col gap-[11px] px-4 py-[14px]">
+        @if (summary.isLoading()) {
+          <div class="flex h-[132px] items-center justify-center"><hlm-spinner /></div>
+        } @else {
+          @for (row of progress(); track row.label) {
+            <div class="flex items-center gap-[11px]">
+              <div class="w-[132px] text-[12px] text-(--text-2)">{{ row.label }}</div>
+              <div class="h-2 flex-1 overflow-hidden rounded-[5px] bg-(--surface-3)">
+                <div
+                  class="h-full rounded-[5px]"
+                  [style.width]="row.width"
+                  [style.background]="row.color"
+                ></div>
+              </div>
+              <div
+                class="w-[34px] text-right font-mono text-[12px] font-semibold text-(--text)"
+                [title]="row.dummy ? dummyHint : ''"
+              >
+                {{ row.value }}
+              </div>
+            </div>
+          }
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-[1fr_348px] items-start gap-4">
+    <hlm-empty
+      class="rounded-[11px] border border-(--border) bg-(--surface) py-10 shadow-[var(--shadow)]"
+    >
+      <hlm-empty-header>
+        <div hlmEmptyTitle>Draft PIB belum tersedia</div>
+        <p hlmEmptyDescription>
+          Untuk sementara, daftar dokumen bisa dilihat di menu Doc. Impor (BC 2.0).
+        </p>
+      </hlm-empty-header>
+    </hlm-empty>
+
+    <div
+      class="overflow-hidden rounded-[11px] border border-(--border) bg-(--surface) shadow-[var(--shadow)]"
+    >
+      <div class="flex items-center gap-2 border-b border-(--border) px-[15px] py-[13px]">
+        <div class="h-1.5 w-1.5 rounded-full bg-(--danger)"></div>
+        <div class="text-[13.5px] font-bold text-(--text)">Perlu Tindakan</div>
+      </div>
+
+      @if (rejected.isLoading()) {
+        <div class="flex justify-center py-10"><hlm-spinner /></div>
+      } @else if (rejectedError()) {
+        <hlm-empty class="py-8">
+          <hlm-empty-header>
+            <div hlmEmptyTitle>Gagal memuat</div>
+            <p hlmEmptyDescription>{{ rejectedError() }}</p>
+          </hlm-empty-header>
+        </hlm-empty>
+      } @else if (rejectedRows().length === 0) {
+        <hlm-empty class="py-8">
+          <hlm-empty-header>
+            <div hlmEmptyTitle>Tidak ada yang perlu ditindak</div>
+            <p hlmEmptyDescription>Belum ada dokumen yang ditolak.</p>
+          </hlm-empty-header>
+        </hlm-empty>
+      } @else {
+        @for (row of rejectedRows(); track row.nomorAju) {
+          <div
+            (click)="open(row.nomorAju)"
+            (keydown.enter)="open(row.nomorAju)"
+            tabindex="0"
+            role="button"
+            class="cursor-pointer border-b border-(--border) px-[15px] py-3 hover:bg-(--surface-2)"
+          >
+            <div class="flex items-baseline gap-2">
+              <div class="truncate font-mono text-[11.5px] text-(--brand)">{{ row.nomorAju }}</div>
+              <div class="flex-1"></div>
+              <div class="text-[11px] whitespace-nowrap text-(--text-3)">
+                {{ relative(row.createdAt) }}
+              </div>
+            </div>
+            <div class="mt-[5px] text-[12.5px] leading-[1.45] text-(--text)">
+              Dokumen ditolak CEISA. Alasannya belum bisa ditampilkan di sini.
+            </div>
+            <div class="mt-1.5 text-[11.5px] font-semibold text-(--brand)">Buka dokumen →</div>
+          </div>
+        }
+      }
+    </div>
+  </div>
+</div>

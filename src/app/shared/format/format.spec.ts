@@ -5,7 +5,9 @@ import {
   formatDate,
   formatDatePicker,
   formatDateRange,
+  formatLongDate,
   formatQuantity,
+  formatRelative,
   parseDateRange,
   parseIsoDate,
   toIsoDate,
@@ -43,8 +45,6 @@ describe('formatDate', () => {
     expect(formatDate('2026-05-31')).toBe('31-05-2026');
   });
 
-  /* Parsed by hand: `new Date('2026-01-01')` is UTC midnight, which is still
-     31 December in any timezone west of Greenwich. */
   it('does not shift a date-only value across a timezone', () => {
     expect(formatDate('2026-01-01')).toBe('01-01-2026');
   });
@@ -61,8 +61,6 @@ describe('formatDate', () => {
 });
 
 describe('toIsoDate', () => {
-  /* toISOString() converts to UTC first, so a midnight-local date east of
-     Greenwich comes back as the previous day. Built from local parts instead. */
   it('keeps the local calendar day, whatever the timezone', () => {
     expect(toIsoDate(new Date(2026, 0, 1))).toBe('2026-01-01');
     expect(toIsoDate(new Date(2026, 11, 31))).toBe('2026-12-31');
@@ -137,5 +135,31 @@ describe('parseDateRange', () => {
   it('returns null when there is no date in the text', () => {
     expect(parseDateRange('')).toBeNull();
     expect(parseDateRange('bukan tanggal')).toBeNull();
+  });
+});
+
+describe('formatLongDate', () => {
+  it('renders the dashboard date line in Indonesian', () => {
+    expect(formatLongDate(new Date(2026, 1, 20))).toBe('Jumat, 20 Februari 2026');
+  });
+});
+
+describe('formatRelative', () => {
+  const now = new Date(2026, 7, 16, 14, 0, 0);
+
+  it('counts minutes, hours and days', () => {
+    expect(formatRelative('2026-08-16T13:58:00', now)).toBe('2 menit lalu');
+    expect(formatRelative('2026-08-16T12:00:00', now)).toBe('2 jam lalu');
+    expect(formatRelative('2026-08-13T14:00:00', now)).toBe('3 hari lalu');
+  });
+
+  it('falls back to a plain date beyond a week', () => {
+    expect(formatRelative('2026-08-01T09:00:00', now)).toBe('01-08-2026');
+  });
+
+  it('handles the seconds-old and the unparseable case', () => {
+    expect(formatRelative('2026-08-16T13:59:59', now)).toBe('baru saja');
+    expect(formatRelative('bukan tanggal', now)).toBe(EMPTY);
+    expect(formatRelative(null, now)).toBe(EMPTY);
   });
 });

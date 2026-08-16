@@ -18,11 +18,6 @@ export function formatQuantity(value: number | null | undefined): string {
   return value === null || value === undefined ? EMPTY : QUANTITY.format(value);
 }
 
-/**
- * The API sends dates as ISO strings (`2026-05-31`, or a full timestamp).
- * Rendered dd-MM-yyyy, and parsed by hand so a date-only value is never
- * shifted a day by the browser's timezone.
- */
 export function formatDate(value: string | null | undefined): string {
   if (!value) return EMPTY;
 
@@ -31,6 +26,36 @@ export function formatDate(value: string | null | undefined): string {
 
   const [, year, month, day] = match;
   return `${day}-${month}-${year}`;
+}
+
+const LONG_DATE = new Intl.DateTimeFormat('id-ID', {
+  weekday: 'long',
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+});
+
+export function formatLongDate(value: Date): string {
+  return LONG_DATE.format(value);
+}
+
+const MINUTE = 60_000;
+const HOUR = 60 * MINUTE;
+const DAY = 24 * HOUR;
+
+export function formatRelative(value: string | null | undefined, now = new Date()): string {
+  if (!value) return EMPTY;
+
+  const parsed = Date.parse(value);
+  if (Number.isNaN(parsed)) return EMPTY;
+
+  const elapsed = now.getTime() - parsed;
+  if (elapsed < MINUTE) return 'baru saja';
+  if (elapsed < HOUR) return `${Math.floor(elapsed / MINUTE)} menit lalu`;
+  if (elapsed < DAY) return `${Math.floor(elapsed / HOUR)} jam lalu`;
+  if (elapsed < 7 * DAY) return `${Math.floor(elapsed / DAY)} hari lalu`;
+
+  return formatDate(value);
 }
 
 export function toIsoDate(value: Date): string {
@@ -47,7 +72,6 @@ export function parseIsoDate(value: string | null | undefined): Date | null {
   return toIsoDate(date) === match[0] ? date : null;
 }
 
-/** `dd-MM-yyyy`, the format the handoff specifies for every date field. */
 export function formatDatePicker(value: Date | null): string {
   return value ? formatDate(toIsoDate(value)) : '';
 }

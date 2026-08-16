@@ -15,6 +15,11 @@ export const routes: Routes = [
     canActivate: [authGuard],
     children: [
       {
+        path: '',
+        pathMatch: 'full',
+        loadChildren: () => import('@features/home/home.routes').then((m) => m.routes),
+      },
+      {
         path: 'pabean/bc20',
         loadChildren: () => import('@features/pabean/bc20/bc20.routes').then((m) => m.routes),
       },
