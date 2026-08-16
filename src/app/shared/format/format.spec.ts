@@ -1,5 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { EMPTY, formatAmount, formatDate, formatQuantity } from './format';
+import {
+  EMPTY,
+  formatAmount,
+  formatDate,
+  formatDatePicker,
+  formatDateRange,
+  formatQuantity,
+  parseDateRange,
+  parseIsoDate,
+  toIsoDate,
+} from './format';
 
 describe('formatAmount', () => {
   it('uses Indonesian grouping and two decimals', () => {
@@ -47,5 +57,85 @@ describe('formatDate', () => {
     expect(formatDate(null)).toBe(EMPTY);
     expect(formatDate('')).toBe(EMPTY);
     expect(formatDate('bukan tanggal')).toBe(EMPTY);
+  });
+});
+
+describe('toIsoDate', () => {
+  /* toISOString() converts to UTC first, so a midnight-local date east of
+     Greenwich comes back as the previous day. Built from local parts instead. */
+  it('keeps the local calendar day, whatever the timezone', () => {
+    expect(toIsoDate(new Date(2026, 0, 1))).toBe('2026-01-01');
+    expect(toIsoDate(new Date(2026, 11, 31))).toBe('2026-12-31');
+  });
+
+  it('pads month and day to two digits', () => {
+    expect(toIsoDate(new Date(2026, 7, 5))).toBe('2026-08-05');
+  });
+});
+
+describe('parseIsoDate', () => {
+  it('round-trips through toIsoDate without shifting a day', () => {
+    for (const iso of ['2026-01-01', '2026-08-15', '2026-12-31']) {
+      expect(toIsoDate(parseIsoDate(iso)!)).toBe(iso);
+    }
+  });
+
+  it('returns null for anything that is not a plain date', () => {
+    expect(parseIsoDate(null)).toBeNull();
+    expect(parseIsoDate('')).toBeNull();
+    expect(parseIsoDate('2026-08-15T06:24:06Z')).toBeNull();
+    expect(parseIsoDate('bukan tanggal')).toBeNull();
+  });
+});
+
+describe('formatDatePicker', () => {
+  it('shows dd-MM-yyyy per the handoff', () => {
+    expect(formatDatePicker(new Date(2026, 7, 15))).toBe('15-08-2026');
+  });
+
+  it('is empty when nothing is picked, so the placeholder shows', () => {
+    expect(formatDatePicker(null)).toBe('');
+  });
+});
+
+describe('parseDateRange', () => {
+  it('reads back exactly what formatDateRange printed', () => {
+    const range: [Date, Date] = [new Date(2026, 7, 1), new Date(2026, 7, 15)];
+
+    expect(parseDateRange(formatDateRange(range))).toEqual(range);
+  });
+
+  /* dd-MM-yyyy contains dashes itself, so splitting on the separator is what
+     breaks; the dates are matched by pattern instead. */
+  it('is not confused by the dashes inside each date', () => {
+    expect(parseDateRange('01-08-2026 — 15-08-2026')).toEqual([
+      new Date(2026, 7, 1),
+      new Date(2026, 7, 15),
+    ]);
+    expect(parseDateRange('01-08-2026 - 15-08-2026')).toEqual([
+      new Date(2026, 7, 1),
+      new Date(2026, 7, 15),
+    ]);
+  });
+
+  it('treats a single date as a one-day range', () => {
+    expect(parseDateRange('15-08-2026')).toEqual([new Date(2026, 7, 15), new Date(2026, 7, 15)]);
+  });
+
+  it('swaps a range typed backwards, which the API would reject', () => {
+    expect(parseDateRange('15-08-2026 — 01-08-2026')).toEqual([
+      new Date(2026, 7, 1),
+      new Date(2026, 7, 15),
+    ]);
+  });
+
+  it('rejects a date that does not exist instead of rolling it over', () => {
+    expect(parseIsoDate('2026-02-31')).toBeNull();
+    expect(parseDateRange('31-02-2026')).toBeNull();
+  });
+
+  it('returns null when there is no date in the text', () => {
+    expect(parseDateRange('')).toBeNull();
+    expect(parseDateRange('bukan tanggal')).toBeNull();
   });
 });

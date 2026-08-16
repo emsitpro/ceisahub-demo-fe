@@ -8,12 +8,19 @@ import { HlmEmptyImports } from '@spartan-ng/helm/empty';
 import { problemMessage } from '@shared/validation/problem';
 import { formatAmount, formatDate } from '@shared/format/format';
 import { Bc20Api } from '../../data/bc20.api';
-import { BC20_LIST_DEFAULTS, type Bc20ListQuery } from '../../models/bc20-list.model';
+import { Bc20ListState } from '../../data/bc20-list-state';
 import { bc20StatusLabel } from '../../models/bc20-status';
+import {
+  activeFilterCount,
+  bc20FilterToQuery,
+  bc20QueryToFilter,
+  type Bc20Filter,
+} from '../../models/bc20-filter';
+import { Bc20FilterDialog } from './bc20-filter-dialog';
 
 @Component({
   selector: 'app-bc20-list',
-  imports: [NgIcon, HlmSpinner, HlmEmptyImports],
+  imports: [NgIcon, HlmSpinner, HlmEmptyImports, Bc20FilterDialog],
   viewProviders: [provideIcons({ lucideListFilter, lucideUpload, lucideDownload, lucidePlus })],
   templateUrl: './bc20-list.html',
 })
@@ -25,7 +32,7 @@ export class Bc20List {
   protected readonly formatDate = formatDate;
   protected readonly statusLabel = bc20StatusLabel;
 
-  protected readonly query = signal<Bc20ListQuery>({ ...BC20_LIST_DEFAULTS });
+  protected readonly query = inject(Bc20ListState).query;
 
   protected readonly page = rxResource({
     params: () => this.query(),
@@ -51,6 +58,12 @@ export class Bc20List {
     return meta ? meta.page < meta.totalPages : false;
   });
 
+  protected readonly filterOpen = signal(false);
+  
+  protected readonly filter = computed(() => bc20QueryToFilter(this.query()));
+
+  protected readonly activeFilters = computed(() => activeFilterCount(this.query()));
+
   protected reload(): void {
     this.page.reload();
   }
@@ -65,5 +78,9 @@ export class Bc20List {
 
   protected setPageSize(value: string): void {
     this.query.update((q) => ({ ...q, pageSize: Number(value), page: 1 }));
+  }
+
+  protected applyFilter(filter: Bc20Filter): void {
+    this.query.update((q) => ({ ...q, ...bc20FilterToQuery(filter), page: 1 }));
   }
 }

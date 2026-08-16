@@ -2,7 +2,7 @@
   <div class="flex items-baseline gap-2">
     <h1 class="text-[18px] font-bold text-[var(--text)]">Total Data</h1>
     <span class="font-mono text-[18px] font-bold text-[var(--text-3)]">
-      [ {{ meta()?.totalCount ?? 0 }} ]
+      {{ meta()?.totalCount ?? 0 }} 
     </span>
   </div>
 
@@ -15,12 +15,19 @@
 
       <button
         type="button"
-        disabled
-        title="Filter dibangun menyusul"
-        class="flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border)] px-3 text-[12.5px] font-semibold text-[var(--text-2)] disabled:opacity-45"
+        (click)="filterOpen.set(true)"
+        [class]="
+          filterOpen() || activeFilters() > 0
+            ? 'border-[var(--brand)] bg-[var(--brand-soft)] text-[var(--brand-strong)]'
+            : 'border-[var(--border)] text-[var(--text-2)]'
+        "
+        class="flex h-8 items-center gap-1.5 rounded-lg border px-3 text-[12.5px] font-semibold"
       >
         <ng-icon name="lucideListFilter" class="text-[13px]" />
         Filter
+        @if (activeFilters() > 0) {
+          <span class="font-mono text-[11px]">{{ activeFilters() }}</span>
+        }
       </button>
 
       <button
@@ -178,3 +185,10 @@
     }
   </div>
 </div>
+
+<app-bc20-filter-dialog
+  [(open)]="filterOpen"
+  [value]="filter()"
+  [error]="page.error()"
+  (applied)="applyFilter($event)"
+/>

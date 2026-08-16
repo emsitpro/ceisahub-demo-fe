@@ -145,3 +145,8 @@
     font-family: var(--font-sans);
   }
 }
+
+.cdk-overlay-backdrop {
+  background-color: rgba(12, 20, 28, 0.45);
+  backdrop-filter: none;
+}
