@@ -1,15 +1,11 @@
 <hlm-sidebar-wrapper>
   <hlm-sidebar collapsible="icon">
-    <div hlmSidebarHeader class="gap-0 border-b border-white/[.07] px-3 pt-[18px] pb-[14px]">
+    <div hlmSidebarHeader class="gap-0 border-b border-white/[.07] px-3 pt-4.5 pb-3.5">
       <div class="flex items-center gap-2.5 group-data-[collapsible=icon]:justify-center">
-        <div
-          class="grid h-[46px] w-[46px] shrink-0 place-items-center rounded-lg bg-white/10 text-[15px] font-bold text-white group-data-[collapsible=icon]:h-[38px] group-data-[collapsible=icon]:w-[38px]"
-        >
-          EMS
-        </div>
+        <img src="assets/images/elwilis.png" alt="App Logo" width="45" height="45">
         <div class="min-w-0 group-data-[collapsible=icon]:hidden">
           <div class="text-[15px] leading-tight font-bold text-white">ceisahub</div>
-          <div class="text-[8.5px] font-semibold tracking-[1.4px] text-[var(--side-text-2)]">
+          <div class="text-[8.5px] font-semibold tracking-[1.4px] text-(--side-text-2)">
             BY EMSITPRO
           </div>
         </div>
@@ -20,14 +16,14 @@
       <div class="relative">
         <ng-icon
           name="lucideSearch"
-          class="pointer-events-none absolute top-1/2 left-2.5 -translate-y-1/2 text-[13px] text-[var(--side-text-2)]"
+          class="pointer-events-none absolute top-1/2 left-2.5 -translate-y-1/2 text-[13px] text-(--side-text-2)"
         />
         <input
           hlmSidebarInput
           [value]="query()"
           (input)="query.set($any($event.target).value)"
           placeholder="Cari menu..."
-          class="h-8 rounded-lg border-0 bg-white/[.05] pl-8 text-[12.5px] text-[var(--side-text)] shadow-none placeholder:text-[var(--side-text-2)]"
+          class="h-8 rounded-lg border-0 bg-white/5 pl-8 text-[12.5px] text-(--side-text) shadow-none placeholder:text-(--side-text-2)"
         />
       </div>
     </div>
@@ -37,12 +33,12 @@
         <div hlmSidebarGroup class="py-2">
           <div
             hlmSidebarGroupLabel
-            class="h-auto px-3 pb-1.5 text-[9.5px] font-bold tracking-[1px] text-[var(--side-text-2)]"
+            class="h-auto pb-1.5 text-[9.5px] font-bold tracking-[1px] text-(--side-text-2)"
           >
             {{ group.label }}
           </div>
           <div hlmSidebarGroupContent>
-            <ul hlmSidebarMenu class="gap-0.5 px-2">
+            <ul hlmSidebarMenu class="gap-0.5">
               @for (item of group.items; track item.label) {
                 <li hlmSidebarMenuItem>
                   @if (item.children) {
@@ -53,10 +49,10 @@
                       (click)="toggleItem(item.label)"
                     >
                       <ng-icon [name]="item.icon" />
-                      <span>{{ item.label }}</span>
+                      <span class="truncate text-[13.5px]">{{ item.label }}</span>
                       @if (item.badge) {
                         <span
-                          class="ms-auto grid h-[18px] min-w-[18px] place-items-center rounded-full bg-white/10 px-1 text-[10px] font-semibold text-white group-data-[collapsible=icon]:hidden"
+                          class="ms-auto grid h-4.5 min-w-4.5 place-items-center rounded-full bg-white/10 px-1 text-[10px] font-semibold text-white group-data-[collapsible=icon]:hidden"
                           >{{ item.badge }}</span
                         >
                       }
@@ -64,7 +60,7 @@
                         [name]="
                           openItem() === item.label ? 'lucideChevronDown' : 'lucideChevronRight'
                         "
-                        class="text-[9px] opacity-60 group-data-[collapsible=icon]:hidden"
+                        class="text-[9px]! opacity-60 group-data-[collapsible=icon]:hidden"
                         [class.ms-auto]="!item.badge"
                         [class.ms-1]="item.badge"
                       />
@@ -105,33 +101,33 @@
 
     <div
       hlmSidebarFooter
-      class="px-3 py-3 font-mono text-[10.5px] text-[var(--side-text-2)] group-data-[collapsible=icon]:hidden"
+      class="px-3 py-3 font-mono text-[10.5px] text-(--side-text-2) group-data-[collapsible=icon]:hidden"
     >
       v1.1.0 · 2026 © Elwilis
     </div>
   </hlm-sidebar>
 
-  <main hlmSidebarInset class="relative min-w-0 bg-[var(--bg)]">
+  <main hlmSidebarInset class="relative min-w-0 bg-(--bg)">
     @if (navigating()) {
       <div
         role="status"
         aria-label="Memuat halaman"
-        class="absolute inset-x-0 top-0 z-30 h-0.5 overflow-hidden bg-[var(--brand-soft)]"
+        class="absolute inset-x-0 top-0 z-30 h-0.5 overflow-hidden bg-(--brand-soft)"
       >
         <div
-          class="h-full w-1/3 bg-[var(--brand)] [animation:shell-loading_1s_ease-in-out_infinite]"
+          class="h-full w-1/3 bg-(--brand) [animation:shell-loading_1s_ease-in-out_infinite]"
         ></div>
       </div>
     }
 
     <header
-      class="flex h-[54px] shrink-0 items-center gap-4 border-b border-[var(--border)] bg-[var(--surface)] px-[22px]"
+      class="flex h-[54px] shrink-0 items-center gap-4 border-b border-border bg-(--surface) px-5.5"
     >
       <button
         type="button"
         (click)="sidebar.toggleSidebar()"
         aria-label="Buka / tutup menu"
-        class="grid h-8 w-8 shrink-0 place-items-center rounded-md text-[var(--text-2)] hover:bg-[var(--surface-3)]"
+        class="grid h-8 w-8 shrink-0 place-items-center rounded-md text-(--text-2) hover:bg-[var(--surface-3)]"
       >
         <ng-icon name="lucideMenu" class="text-[17px]" />
       </button>
@@ -139,9 +135,9 @@
       <nav class="flex items-center gap-1.5 overflow-hidden text-[12.5px] whitespace-nowrap">
         @for (crumb of crumbs(); track $index; let last = $last) {
           @if (!$first) {
-            <span class="text-[var(--text-3)]">/</span>
+            <span class="text-(--text-3)">/</span>
           }
-          <span [class]="last ? 'font-semibold text-[var(--text)]' : 'text-[var(--text-3)]'">{{
+          <span [class]="last ? 'font-semibold text-(--text)' : 'text-(--text-3)'">{{
             crumb
           }}</span>
         }
@@ -149,17 +145,17 @@
 
       <div class="flex-1"></div>
 
-      <div class="relative hidden w-[300px] shrink-0 lg:block">
+      <div class="relative hidden w-75 shrink-0 lg:block">
         <ng-icon
           name="lucideSearch"
-          class="pointer-events-none absolute top-1/2 left-2.5 -translate-y-1/2 text-[13px] text-[var(--text-3)]"
+          class="pointer-events-none absolute top-1/2 left-2.5 -translate-y-1/2 text-[13px] text-(--text-3)"
         />
         <input
           placeholder="Cari nomor aju, invoice, importir..."
-          class="h-[34px] w-full rounded-lg bg-[var(--surface-2)] pr-12 pl-8 text-[12.5px] text-[var(--text)] outline-none placeholder:text-[var(--text-3)] focus:ring-2 focus:ring-[var(--brand)]"
+          class="h-8.5 w-full rounded-lg bg-(--surface-2) pr-12 pl-8 text-[12.5px] text-(--text) outline-none placeholder:text-(--text-3) focus:ring-2 focus:ring-(--brand)"
         />
         <span
-          class="pointer-events-none absolute top-1/2 right-2 -translate-y-1/2 rounded border border-[var(--border)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--text-3)]"
+          class="pointer-events-none absolute top-1/2 right-2 -translate-y-1/2 rounded border border-border px-1.5 py-0.5 font-mono text-[10px] text-(--text-3)"
           >⌘K</span
         >
       </div>
@@ -167,10 +163,10 @@
       <button
         type="button"
         aria-label="Notifikasi"
-        class="relative grid h-[34px] w-[34px] shrink-0 place-items-center rounded-lg text-[var(--text-2)] hover:bg-[var(--surface-3)]"
+        class="relative grid h-8.5 w-8.5 shrink-0 place-items-center rounded-lg text-(--text-2) hover:bg-(--surface-3)"
       >
         <ng-icon name="lucideBell" class="text-[16px]" />
-        <span class="absolute top-1.5 right-1.5 h-1.5 w-1.5 rounded-full bg-[var(--danger)]"></span>
+        <span class="absolute top-1.5 right-1.5 h-1.5 w-1.5 rounded-full bg-(--danger)"></span>
       </button>
 
       <button
