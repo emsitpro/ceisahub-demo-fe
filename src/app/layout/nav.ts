@@ -38,7 +38,7 @@ export const TENANT_NAV: NavGroup[] = [
       { label: 'Home', icon: 'lucideHouse', link: '/' },
       {
         label: 'Dokumen Pabean',
-        icon: 'lucideCircleArrowDown',
+        icon: 'lucideFormInput',
         badge: 9,
         children: [
           { label: 'Doc. Impor (BC 2.0)', link: '/pabean/bc20' },

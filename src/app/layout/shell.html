@@ -115,19 +115,19 @@
         class="absolute inset-x-0 top-0 z-30 h-0.5 overflow-hidden bg-(--brand-soft)"
       >
         <div
-          class="h-full w-1/3 bg-(--brand) [animation:shell-loading_1s_ease-in-out_infinite]"
+          class="h-full w-1/3 bg-(--brand) animate-[shell-loading_1s_ease-in-out_infinite]"
         ></div>
       </div>
     }
 
     <header
-      class="flex h-[54px] shrink-0 items-center gap-4 border-b border-border bg-(--surface) px-5.5"
+      class="flex h-13.5 shrink-0 items-center gap-4 border-b border-border bg-(--surface) px-5.5"
     >
       <button
         type="button"
         (click)="sidebar.toggleSidebar()"
         aria-label="Buka / tutup menu"
-        class="grid h-8 w-8 shrink-0 place-items-center rounded-md text-(--text-2) hover:bg-[var(--surface-3)]"
+        class="grid h-8 w-8 shrink-0 place-items-center rounded-md text-(--text-2) hover:bg-(--surface-3)"
       >
         <ng-icon name="lucideMenu" class="text-[17px]" />
       </button>
@@ -173,7 +173,7 @@
         type="button"
         (click)="theme.toggle()"
         [attr.aria-label]="theme.dark() ? 'Mode terang' : 'Mode gelap'"
-        class="grid h-[34px] w-[34px] shrink-0 place-items-center rounded-lg border border-[var(--border)] text-[var(--text-2)] hover:bg-[var(--surface-3)]"
+        class="grid h-8.5 w-8.5 shrink-0 place-items-center rounded-lg border border-border text-(--text-2) hover:bg-(--surface-3)"
       >
         <ng-icon [name]="theme.dark() ? 'lucideSun' : 'lucideMoon'" class="text-[16px]" />
       </button>
@@ -184,22 +184,22 @@
           [attr.aria-expanded]="userOpen()"
           aria-haspopup="menu"
           (click)="userOpen.set(!userOpen())"
-          class="flex h-[34px] items-center gap-2 rounded-full border border-[var(--border)] pr-3 pl-1 hover:bg-[var(--surface-3)]"
+          class="flex h-8.5 items-center gap-2 rounded-full border border-border pr-3 pl-1 hover:bg-(--surface-3)"
         >
           <span
-            class="grid h-[26px] w-[26px] place-items-center rounded-full text-[10px] font-bold"
+            class="grid h-6.5 w-6.5 place-items-center rounded-full text-[10px] font-bold"
             [style.background]="isAdmin() ? 'var(--text-2)' : 'var(--brand)'"
             [style.color]="isAdmin() ? '#fff' : 'var(--on-brand)'"
             >{{ initials() }}</span
           >
-          <span class="text-[12px] font-semibold text-[var(--text)]">{{ displayName() }}</span>
-          <ng-icon name="lucideChevronDown" class="text-[10px] text-[var(--text-3)]" />
+          <span class="text-[12px] font-semibold text-(--text)">{{ displayName() }}</span>
+          <ng-icon name="lucideChevronDown" class="text-[10px] text-(--text-3)" />
         </button>
 
         @if (userOpen()) {
           <div
             role="menu"
-            class="absolute right-0 z-20 mt-2 w-[212px] overflow-hidden rounded-[9px] border border-[var(--border)] bg-[var(--surface)] py-1 shadow-[0_8px_24px_rgba(16,32,48,.14)]"
+            class="absolute right-0 z-20 mt-2 w-53 overflow-hidden rounded-[9px] border border-border bg-(--surface) py-1 shadow-[0_8px_24px_rgba(16,32,48,.14)]"
           >
             @for (
               entry of [
@@ -212,18 +212,18 @@
               <button
                 type="button"
                 role="menuitem"
-                class="flex w-full items-center gap-2.5 px-3 py-2 text-[12.5px] text-[var(--text)] hover:bg-[var(--surface-2)]"
+                class="flex w-full items-center gap-2.5 px-3 py-2 text-[12.5px] text-(--text) hover:bg-(--surface-2)"
               >
-                <ng-icon [name]="entry.icon" class="text-[14px] text-[var(--text-3)]" />
+                <ng-icon [name]="entry.icon" class="text-[14px] text-(--text-3)" />
                 {{ entry.label }}
               </button>
             }
-            <div class="my-1 h-px bg-[var(--border)]"></div>
+            <div class="my-1 h-px bg-border"></div>
             <button
               type="button"
               role="menuitem"
               (click)="signOut()"
-              class="flex w-full items-center gap-2.5 px-3 py-2 text-[12.5px] text-[var(--danger)] hover:bg-[var(--danger-soft)]"
+              class="flex w-full items-center gap-2.5 px-3 py-2 text-[12.5px] text-(--danger) hover:bg-(--danger-soft)"
             >
               <ng-icon name="lucideLogOut" class="text-[14px]" />
               Keluar
@@ -233,7 +233,7 @@
       </div>
     </header>
 
-    <div class="min-w-[1180px] overflow-x-auto">
+    <div class="min-w-295 overflow-x-auto">
       <router-outlet />
     </div>
   </main>

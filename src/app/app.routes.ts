@@ -10,6 +10,11 @@ export const routes: Routes = [
     loadChildren: () => import('@features/auth/auth.routes').then((m) => m.routes),
   },
   {
+    path: 'daftar',
+    canActivate: [guestGuard],
+    loadChildren: () => import('@features/auth/signup.routes').then((m) => m.routes),
+  },
+  {
     path: '',
     component: Shell,
     canActivate: [authGuard],

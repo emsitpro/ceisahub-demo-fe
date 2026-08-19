@@ -121,12 +121,12 @@
         </button>
       </div>
 
-      <div class="flex flex-col gap-[11px] px-4 py-[14px]">
+      <div class="flex flex-col gap-2.75 px-4 py-3.5">
         @if (summary.isLoading()) {
-          <div class="flex h-[132px] items-center justify-center"><hlm-spinner /></div>
+          <div class="flex h-33 items-center justify-center"><hlm-spinner /></div>
         } @else {
           @for (row of progress(); track row.label) {
-            <div class="flex items-center gap-[11px]">
+            <div class="flex items-center gap-2.75">
               <div class="w-[132px] text-[12px] text-(--text-2)">{{ row.label }}</div>
               <div class="h-2 flex-1 overflow-hidden rounded-[5px] bg-(--surface-3)">
                 <div

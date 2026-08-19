@@ -1,15 +1,16 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { lucideEye, lucideEyeOff } from '@ng-icons/lucide';
 import { Auth } from '@core/auth/auth.service';
 import { problemMessage } from '@shared/validation/problem';
 import { safeNextUrl } from '@core/auth/next-url';
+import { AuthLayout } from '../../ui/auth-layout';
 
 @Component({
   selector: 'app-signin',
-  imports: [ReactiveFormsModule, NgIcon],
+  imports: [ReactiveFormsModule, RouterLink, NgIcon, AuthLayout],
   viewProviders: [provideIcons({ lucideEye, lucideEyeOff })],
   templateUrl: './signin.html',
 })
@@ -28,6 +29,9 @@ export class Signin {
   protected readonly error = signal<string | null>(null);
   protected readonly showPassword = signal(false);
   protected readonly forgotHint = signal(false);
+  protected readonly notice = signal<string | null>(
+    noticeOf(this._router.getCurrentNavigation()?.extras.state),
+  );
 
   protected submit(): void {
     this.form.markAllAsTouched();
@@ -49,4 +53,9 @@ export class Signin {
       },
     });
   }
+}
+
+function noticeOf(state: Record<string, unknown> | undefined): string | null {
+  const notice = state?.['notice'];
+  return typeof notice === 'string' ? notice : null;
 }

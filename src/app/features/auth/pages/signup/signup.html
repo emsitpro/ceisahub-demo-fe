@@ -1,0 +1,116 @@
+<app-auth-layout
+  heroTitle="Mulai kirim dokumen kepabeanan hari ini."
+  heroText="Daftarkan perusahaan Anda, tim kami mengaktifkan koneksi host-to-host ke CEISA 4.0 dalam satu hari kerja."
+  title="Buat akun baru"
+  subtitle="Daftarkan perusahaan Anda ke Ceisahub — integrator CEISA 4.0."
+>
+  <form [formGroup]="form" (ngSubmit)="submit()" class="flex flex-col gap-4">
+    @if (error()) {
+      <div
+        role="alert"
+        class="rounded-[14px] border border-[var(--danger)] bg-[var(--danger-soft)] px-4 py-3 text-[13px] text-[var(--danger)]"
+      >
+        {{ error() }}
+      </div>
+    }
+
+    <div>
+      <label for="companyName" class="mb-1.5 block text-[12px] font-semibold text-[var(--text-2)]">
+        Nama Perusahaan
+      </label>
+      <input
+        id="companyName"
+        type="text"
+        formControlName="companyName"
+        autocomplete="organization"
+        placeholder="PT Contoh Sejahtera"
+        class="h-12 w-full rounded-[14px] border border-[var(--border)] bg-[var(--surface-2)] px-4 text-[13.5px] outline-none placeholder:text-[var(--text-3)] focus:border-[var(--brand)] focus:ring-3 focus:ring-[var(--brand-soft)]"
+        [class.border-[var(--danger)]]="
+          form.controls.companyName.touched && form.controls.companyName.invalid
+        "
+      />
+      @if (form.controls.companyName.touched && form.controls.companyName.invalid) {
+        <div class="mt-1.5 text-[11px] text-[var(--danger)]">
+          @if (form.controls.companyName.hasError('server')) {
+            {{ form.controls.companyName.getError('server') }}
+          } @else if (form.controls.companyName.hasError('maxlength')) {
+            Nama perusahaan maksimal 200 karakter.
+          } @else {
+            Nama perusahaan tidak boleh kosong.
+          }
+        </div>
+      }
+    </div>
+
+    <div>
+      <label for="picName" class="mb-1.5 block text-[12px] font-semibold text-[var(--text-2)]">
+        Nama PIC
+      </label>
+      <input
+        id="picName"
+        type="text"
+        formControlName="picName"
+        autocomplete="name"
+        placeholder="Nama penanggung jawab"
+        class="h-12 w-full rounded-[14px] border border-[var(--border)] bg-[var(--surface-2)] px-4 text-[13.5px] outline-none placeholder:text-[var(--text-3)] focus:border-[var(--brand)] focus:ring-3 focus:ring-[var(--brand-soft)]"
+        [class.border-[var(--danger)]]="
+          form.controls.picName.touched && form.controls.picName.invalid
+        "
+      />
+      @if (form.controls.picName.touched && form.controls.picName.invalid) {
+        <div class="mt-1.5 text-[11px] text-[var(--danger)]">
+          @if (form.controls.picName.hasError('server')) {
+            {{ form.controls.picName.getError('server') }}
+          } @else if (form.controls.picName.hasError('maxlength')) {
+            Nama PIC maksimal 100 karakter.
+          } @else {
+            Nama PIC tidak boleh kosong.
+          }
+        </div>
+      }
+    </div>
+
+    <div>
+      <label for="picEmail" class="mb-1.5 block text-[12px] font-semibold text-[var(--text-2)]">
+        Email PIC
+      </label>
+      <input
+        id="picEmail"
+        type="email"
+        formControlName="picEmail"
+        autocomplete="email"
+        placeholder="nama&#64;perusahaan.co.id"
+        class="h-12 w-full rounded-[14px] border border-[var(--border)] bg-[var(--surface-2)] px-4 text-[13.5px] outline-none placeholder:text-[var(--text-3)] focus:border-[var(--brand)] focus:ring-3 focus:ring-[var(--brand-soft)]"
+        [class.border-[var(--danger)]]="
+          form.controls.picEmail.touched && form.controls.picEmail.invalid
+        "
+      />
+      @if (form.controls.picEmail.touched && form.controls.picEmail.invalid) {
+        <div class="mt-1.5 text-[11px] text-[var(--danger)]">
+          @if (form.controls.picEmail.hasError('server')) {
+            {{ form.controls.picEmail.getError('server') }}
+          } @else if (form.controls.picEmail.hasError('email')) {
+            Format email tidak valid.
+          } @else if (form.controls.picEmail.hasError('maxlength')) {
+            Email PIC maksimal 100 karakter.
+          } @else {
+            Email PIC tidak boleh kosong.
+          }
+        </div>
+      }
+    </div>
+
+    <button
+      type="submit"
+      [disabled]="submitting()"
+      class="mt-1.5 flex h-[50px] items-center justify-center rounded-[14px] bg-[var(--brand)] text-[14.5px] font-semibold text-[var(--on-brand)] shadow-[0_6px_18px_rgba(47,159,220,.3)] disabled:opacity-60"
+    >
+      {{ submitting() ? 'Memproses…' : 'Daftar Sekarang' }}
+    </button>
+
+    <div class="text-center text-[13px] text-[var(--text-2)]">
+      Sudah punya akun?
+      <a routerLink="/login" class="font-semibold text-[var(--brand)]">Masuk di sini</a>
+    </div>
+  </form>
+</app-auth-layout>

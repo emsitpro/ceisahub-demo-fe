@@ -1,0 +1,63 @@
+<div
+  class="relative flex min-h-screen min-w-[1180px] overflow-hidden bg-[var(--side)] text-[var(--side-text)]"
+>
+  <div
+    class="pointer-events-none absolute -top-[220px] -left-[160px] h-[720px] w-[720px] rounded-full"
+    style="background: radial-gradient(circle, rgba(47, 159, 220, 0.22), transparent 66%)"
+  ></div>
+  <div
+    class="pointer-events-none absolute -right-[140px] -bottom-[260px] h-[680px] w-[680px] rounded-full"
+    style="background: radial-gradient(circle, rgba(47, 159, 220, 0.12), transparent 68%)"
+  ></div>
+
+  <div class="relative flex min-w-0 flex-1 flex-col justify-between px-[60px] py-[54px]">
+    <img
+      src="/assets/images/elwilis-logo.png"
+      alt="EMSITPRO — Trusted, Competent, Credible"
+      class="block h-auto w-[168px] opacity-[.92] brightness-0 invert"
+    />
+
+    <div class="max-w-[580px]">
+      <div
+        class="inline-flex items-center gap-2 rounded-[20px] border border-white/[.16] px-[13px] py-1.5 text-[11.5px] font-semibold tracking-[.5px] whitespace-nowrap text-[#cfe6f6]"
+      >
+        HOST TO HOST · CEISA 4.0
+      </div>
+      <h1 class="mt-6 text-[46px] leading-[1.1] font-bold tracking-[-1.4px] text-pretty text-white">
+        {{ heroTitle() }}
+      </h1>
+      <p class="mt-[18px] max-w-[520px] text-[15.5px] leading-[1.65] text-pretty">
+        {{ heroText() }}
+      </p>
+    </div>
+
+    <div class="flex gap-11">
+      <div>
+        <div class="text-[12px] text-[var(--side-text-2)]">Layanan pelanggan</div>
+        <div class="mt-1 font-mono text-[14px] font-semibold text-white">0822-8000-4577</div>
+      </div>
+      <div>
+        <div class="text-[12px] text-[var(--side-text-2)]">Email</div>
+        <div class="mt-1 text-[14px] font-semibold text-white">support&#64;elwilis.com</div>
+      </div>
+      <div>
+        <div class="text-[12px] text-[var(--side-text-2)]">Versi</div>
+        <div class="mt-1 font-mono text-[14px] font-semibold text-white">v1.1.0</div>
+      </div>
+    </div>
+  </div>
+
+  <div
+    class="relative my-[18px] mr-[18px] flex flex-[0_0_540px] flex-col justify-center rounded-[26px] bg-[var(--surface)] px-[58px] py-[54px] text-[var(--text)] shadow-[0_24px_70px_rgba(4,10,16,.42)]"
+  >
+    <h2 class="mb-1.5 text-[25px] font-bold tracking-[-.5px]">{{ title() }}</h2>
+    <div class="mb-[30px] text-[13.5px] text-[var(--text-2)]">{{ subtitle() }}</div>
+
+    <ng-content />
+
+    <div class="mt-10 text-[11.5px] leading-[1.7] text-[var(--text-3)]">
+      <div>© 2026 Elwilis · EMSITPRO</div>
+      <div>0822-8000-4577 · <span class="text-[var(--brand)]">support&#64;elwilis.com</span></div>
+    </div>
+  </div>
+</div>

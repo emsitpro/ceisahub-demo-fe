@@ -30,6 +30,7 @@ import {
   lucideSun,
   lucideUser,
   lucideUsers,
+  lucideFormInput
 } from '@ng-icons/lucide';
 import { HlmSidebarImports, HlmSidebarService } from '@spartan-ng/helm/sidebar';
 import { Auth } from '@core/auth/auth.service';
@@ -61,6 +62,7 @@ import { findActiveNav, isActivePath } from './active-route';
       lucideBell,
       lucideChevronDown,
       lucideChevronRight,
+      lucideFormInput
     }),
   ],
   templateUrl: './shell.html',
