@@ -8,6 +8,8 @@ import {
   formatLongDate,
   formatQuantity,
   formatRelative,
+  splitInstant,
+  toIsoInstant,
   parseDateRange,
   parseIsoDate,
   toIsoDate,
@@ -161,5 +163,54 @@ describe('formatRelative', () => {
     expect(formatRelative('2026-08-16T13:59:59', now)).toBe('baru saja');
     expect(formatRelative('bukan tanggal', now)).toBe(EMPTY);
     expect(formatRelative(null, now)).toBe(EMPTY);
+  });
+});
+
+describe('toIsoInstant', () => {
+  it('sends a UTC instant, which is what the timestamptz column accepts', () => {
+    const iso = toIsoInstant(new Date(2026, 7, 21), '09:30');
+
+    expect(iso).toMatch(/Z$/);
+    expect(new Date(iso!).getHours()).toBe(9);
+    expect(new Date(iso!).getMinutes()).toBe(30);
+    expect(new Date(iso!).getDate()).toBe(21);
+  });
+
+  it('keeps the day the admin picked, whatever the offset', () => {
+    const iso = toIsoInstant(new Date(2026, 0, 1), '00:00');
+
+    expect(new Date(iso!).getFullYear()).toBe(2026);
+    expect(new Date(iso!).getMonth()).toBe(0);
+    expect(new Date(iso!).getDate()).toBe(1);
+  });
+
+  it('rejects a time that does not exist rather than rolling it over', () => {
+    expect(toIsoInstant(new Date(2026, 7, 21), '24:00')).toBeNull();
+    expect(toIsoInstant(new Date(2026, 7, 21), '10:60')).toBeNull();
+    expect(toIsoInstant(new Date(2026, 7, 21), '')).toBeNull();
+    expect(toIsoInstant(new Date(2026, 7, 21), 'pagi')).toBeNull();
+  });
+});
+
+describe('splitInstant', () => {
+  it('round-trips what toIsoInstant produced', () => {
+    const iso = toIsoInstant(new Date(2026, 7, 21), '14:05')!;
+    const split = splitInstant(iso)!;
+
+    expect(toIsoDate(split.date)).toBe('2026-08-21');
+    expect(split.time).toBe('14:05');
+  });
+
+  it('treats a date-only value as midnight local', () => {
+    const split = splitInstant('2026-08-21')!;
+
+    expect(toIsoDate(split.date)).toBe('2026-08-21');
+    expect(split.time).toBe('00:00');
+  });
+
+  it('returns null when there is nothing usable', () => {
+    expect(splitInstant(null)).toBeNull();
+    expect(splitInstant('')).toBeNull();
+    expect(splitInstant('bukan tanggal')).toBeNull();
   });
 });

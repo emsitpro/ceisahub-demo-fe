@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { toParams } from './bc20.api';
+import { toParams } from './params';
 
 describe('toParams', () => {
   it('sends only the filters that carry a value', () => {

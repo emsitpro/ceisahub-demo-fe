@@ -1,7 +1,8 @@
-import { HttpClient, HttpParams } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, map } from 'rxjs';
 import { environment } from '@env';
+import { toParams } from '@shared/http/params';
 import type { PagedResponse } from '@shared/models/paged-response';
 import type { Bc20ListItem, Bc20ListQuery } from '../models/bc20-list.model';
 import type {
@@ -33,13 +34,4 @@ export class Bc20Api {
       .get<{ data: Bc20Dashboard }>(`${this._base}/dashboard`, { params: toParams(query) })
       .pipe(map((response) => response.data));
   }
-}
-
-export function toParams<T extends object>(query: T): HttpParams {
-  let params = new HttpParams();
-  for (const [key, value] of Object.entries(query)) {
-    if (value === undefined || value === null || value === '') continue;
-    params = params.set(key, String(value));
-  }
-  return params;
 }

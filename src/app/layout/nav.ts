@@ -20,7 +20,7 @@ export const ADMIN_NAV: NavGroup[] = [
   {
     label: 'MENU UTAMA',
     items: [
-      { label: 'Home', icon: 'lucideHouse', link: '/' },
+      { label: 'Home', icon: 'lucideHouse', link: '/admin' },
       {
         label: 'Admin Panel',
         icon: 'lucideUsers',

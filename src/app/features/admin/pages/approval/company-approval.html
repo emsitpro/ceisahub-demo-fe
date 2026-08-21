@@ -1,0 +1,226 @@
+ <div class=" min-w-[1180px] px-7 pt-[22px] pb-12">
+  @if (lookup.isLoading()) {
+    <div class="flex justify-center py-20"><hlm-spinner /></div>
+  } @else if (!company()) {
+    <div
+      class="rounded-[11px] border border-(--border) bg-(--surface) px-5 py-10 text-center shadow-[var(--shadow)]"
+    >
+      <div class="text-[14px] font-bold text-(--text)">Perusahaan tidak ditemukan</div>
+      <p class="mt-1.5 text-[12.5px] text-(--text-2)">
+        {{ loadError() ?? 'Perusahaan ini tidak ada di daftar.' }}
+      </p>
+      <button
+        type="button"
+        (click)="back()"
+        class="mt-4 h-9 rounded-lg bg-(--brand) px-4 text-[13px] font-semibold text-(--on-brand)"
+      >
+        Ke Daftar Perusahaan
+      </button>
+    </div>
+  } @else {
+    <div class="mb-[18px] flex items-center gap-3">
+      <button
+        type="button"
+        (click)="back()"
+        aria-label="Kembali"
+        class="grid h-[34px] w-[34px] place-items-center rounded-lg border border-(--border-strong) bg-(--surface) text-[13px] text-(--text-2)"
+      >
+        ←
+      </button>
+      <div class="flex-1">
+        <h1 class="text-[19px] font-bold tracking-[-.3px] text-(--text)">
+          Form Approval Perusahaan
+        </h1>
+        <div class="mt-[3px] text-[12px] text-(--text-3)">
+          Diajukan {{ submittedAt() }} · PIC {{ company()!.picName ?? '—' }}
+        </div>
+      </div>
+      <span
+        class="rounded-[20px] px-[11px] py-1 text-[11px] font-bold tracking-[.3px]"
+        [style.background]="tone(company()!.status).background"
+        [style.color]="tone(company()!.status).foreground"
+      >
+        {{ statusLabel(company()!.status) }}
+      </span>
+    </div>
+
+    @if (error()) {
+      <p
+        role="alert"
+        class="mb-4 rounded-lg border border-(--danger) bg-(--danger-soft) px-4 py-3 text-[12.5px] text-(--danger)"
+      >
+        {{ error() }}
+      </p>
+    }
+
+    <div class="grid grid-cols-[1fr_320px] items-start gap-4">
+      <div
+        class="overflow-hidden rounded-[11px] border border-(--border) bg-(--surface) shadow-[var(--shadow)]"
+      >
+        <div
+          class="border-b border-(--border) px-4 py-3 text-[13.5px] font-bold text-(--text)"
+        >
+          Data Perusahaan
+        </div>
+        <div class="grid grid-cols-2 gap-[14px] p-4">
+          @for (field of fields(); track field.label) {
+            <div [class.col-span-2]="field.span === 2">
+              <div class="mb-[5px] text-[11.5px] font-semibold text-(--text-2)">
+                {{ field.label }}
+              </div>
+              <div
+                [title]="field.missing ? unavailable : ''"
+                class="flex min-h-[38px] items-center gap-2 rounded-lg border border-(--border) bg-(--surface-3) px-3 py-[9px] text-[13px] leading-[1.5]"
+              >
+                <span
+                  [class.font-mono]="field.mono"
+                  [class.text-(--text-3)]="field.missing"
+                  [class.text-(--text)]="!field.missing"
+                  class="flex-1"
+                >
+                  {{ field.missing ? unavailable : field.value }}
+                </span>
+                @if (field.select) {
+                  <span class="text-[10px] text-(--text-3)">▼</span>
+                }
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+      <form [formGroup]="form" class="flex flex-col gap-4">
+        <div
+          class="rounded-[11px] border border-(--border) bg-(--surface) p-4 shadow-[var(--shadow)]"
+        >
+          <div class="mb-1 text-[13.5px] font-bold text-(--text)">Keputusan</div>
+          @if (approved()) {
+            <p class="mb-[14px] text-[11.5px] leading-[1.5] text-(--ok)">
+              {{ approvedHint }}
+            </p>
+          } @else {
+            <p class="mb-[14px] text-[11.5px] leading-[1.5] text-(--text-3)">
+              Menyetujui akan mengaktifkan akun PIC dan mengirim email pemberitahuan.
+            </p>
+          }
+
+          <label
+            for="expiredDate"
+            class="mb-[5px] block text-[11.5px] font-semibold text-(--text-2)"
+          >
+            Expired Date <span class="text-(--danger)">*</span>
+          </label>
+          <div class="mb-[13px] grid grid-cols-[1fr_96px] gap-2">
+            <hlm-date-picker [formControl]="form.controls.expiredDate" captionLayout="dropdown">
+              <hlm-date-picker-trigger
+                buttonId="expiredDate"
+                class="h-[38px] w-full font-mono text-[13px] font-normal"
+              >
+                yyyy-mm-dd
+              </hlm-date-picker-trigger>
+            </hlm-date-picker>
+            <input
+              id="expiredTime"
+              hlmInput
+              type="time"
+              formControlName="expiredTime"
+              aria-label="Jam kedaluwarsa"
+              class="h-[38px] w-full px-2 font-mono text-[13px] appearance-none [&::-webkit-calendar-picker-indicator]:hidden"
+              [attr.aria-invalid]="
+                form.controls.expiredTime.touched && form.controls.expiredTime.invalid ? 'true' : null
+              "
+            />
+          </div>
+          @if (form.controls.expiredTime.touched && form.controls.expiredTime.invalid) {
+            <div class="-mt-2.5 mb-[13px] text-[11px] text-(--danger)">Jam tidak valid.</div>
+          }
+          @if (form.controls.expiredDate.touched && form.controls.expiredDate.invalid) {
+            <div class="-mt-2.5 mb-[13px] text-[11px] text-(--danger)">
+              @if (form.controls.expiredDate.hasError('server')) {
+                {{ form.controls.expiredDate.getError('server') }}
+              } @else {
+                Expired date wajib diisi untuk menyetujui.
+              }
+            </div>
+          }
+
+          <label for="reason" class="mb-[5px] block text-[11.5px] font-semibold text-(--text-2)">
+            Reject Reason
+          </label>
+          <textarea
+            id="reason"
+            formControlName="reason"
+            rows="3"
+            placeholder="Wajib diisi bila menolak"
+            class="mb-[14px] min-h-[70px] w-full rounded-lg border border-(--border) bg-(--surface) px-3 py-[9px] text-[13px] text-(--text) outline-none placeholder:text-(--text-3) focus:border-(--brand) focus:ring-3 focus:ring-(--brand-soft)"
+            [class.border-[var(--danger)]]="
+              form.controls.reason.touched && form.controls.reason.invalid
+            "
+          ></textarea>
+          @if (form.controls.reason.touched && form.controls.reason.invalid) {
+            <div class="-mt-2.5 mb-[14px] text-[11px] text-(--danger)">
+              @if (form.controls.reason.hasError('server')) {
+                {{ form.controls.reason.getError('server') }}
+              } @else {
+                Alasan wajib diisi untuk menolak.
+              }
+            </div>
+          }
+
+          <div class="flex flex-col gap-[9px]">
+            <button
+              type="button"
+              (click)="approve()"
+              [disabled]="approved() || submitting() !== null"
+              [title]="approved() ? approvedHint : ''"
+              class="h-10 rounded-lg bg-(--ok) text-[13px] font-semibold text-white disabled:opacity-60"
+            >
+              {{ submitting() === 'approve' ? 'Memproses…' : '✓ Setujui Perusahaan' }}
+            </button>
+            <button
+              type="button"
+              (click)="reject()"
+              [disabled]="approved() || submitting() !== null"
+              [title]="approved() ? approvedHint : ''"
+              class="h-10 rounded-lg border border-(--danger) text-[13px] font-semibold text-(--danger) disabled:opacity-60"
+            >
+              {{ submitting() === 'reject' ? 'Memproses…' : '✕ Tolak Pendaftaran' }}
+            </button>
+            <button
+              type="button"
+              (click)="back()"
+              class="h-[38px] rounded-lg border border-(--border-strong) text-[13px] font-semibold text-(--text-2)"
+            >
+              Kembali
+            </button>
+          </div>
+        </div>
+
+        <div
+          class="rounded-[11px] border border-(--border) bg-(--surface) p-4 shadow-[var(--shadow)]"
+        >
+          <div class="mb-3 text-[13.5px] font-bold text-(--text)">Riwayat</div>
+          @for (entry of history(); track entry.label) {
+            <div class="flex gap-[11px]">
+              <div class="flex w-[11px] flex-col items-center">
+                <div
+                  class="h-[9px] w-[9px] flex-none rounded-full"
+                  [style.background]="entry.dot"
+                ></div>
+                <div class="w-[1.5px] flex-1 bg-(--border)"></div>
+              </div>
+              <div class="flex-1 pb-[14px]">
+                <div
+                  class="text-[12.5px] font-semibold text-(--text)"
+                  [class.opacity-45]="entry.missing"
+                >
+                  {{ entry.label }}
+                </div>
+                <div class="mt-0.5 font-mono text-[11px] text-(--text-3)">{{ entry.time }}</div>
+              </div>
+            </div>
+          }
+        </div>
+      </form>
+    </div>
+  }
+</div>

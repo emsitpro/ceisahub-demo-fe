@@ -3,6 +3,7 @@
 
 export interface RegisterCompanyRequest {
   companyName?: string | null;
+  address?: string | null;
   picEmail?: string | null;
   picName?: string | null;
 }

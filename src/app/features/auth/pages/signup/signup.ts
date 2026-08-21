@@ -20,6 +20,7 @@ export class Signup {
 
   protected readonly form = this._fb.nonNullable.group({
     companyName: ['', [Validators.required, Validators.maxLength(200)]],
+    address: ['', [Validators.maxLength(100)]],
     picName: ['', [Validators.required, Validators.maxLength(100)]],
     picEmail: ['', [Validators.required, Validators.email, Validators.maxLength(100)]],
   });

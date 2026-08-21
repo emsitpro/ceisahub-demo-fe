@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import { Shell } from '@layout/shell';
 import { authGuard } from '@core/auth/auth.guard';
 import { guestGuard } from '@core/auth/guest.guard';
+import { adminHomeGuard } from '@core/auth/admin-home.guard';
 
 export const routes: Routes = [
   {
@@ -22,7 +23,12 @@ export const routes: Routes = [
       {
         path: '',
         pathMatch: 'full',
+        canActivate: [adminHomeGuard],
         loadChildren: () => import('@features/home/home.routes').then((m) => m.routes),
+      },
+      {
+        path: 'admin',
+        loadChildren: () => import('@features/admin/admin.routes').then((m) => m.routes),
       },
       {
         path: 'pabean/bc20',

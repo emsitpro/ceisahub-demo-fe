@@ -43,6 +43,32 @@
     </div>
 
     <div>
+      <label for="address" class="mb-1.5 block text-[12px] font-semibold text-[var(--text-2)]">
+        Alamat Perusahaan
+      </label>
+      <input
+        id="address"
+        type="text"
+        formControlName="address"
+        autocomplete="organization"
+        placeholder="Jln Contoh"
+        class="h-12 w-full rounded-[14px] border border-[var(--border)] bg-[var(--surface-2)] px-4 text-[13.5px] outline-none placeholder:text-[var(--text-3)] focus:border-[var(--brand)] focus:ring-3 focus:ring-[var(--brand-soft)]"
+        [class.border-[var(--danger)]]="
+          form.controls.address.touched && form.controls.address.invalid
+        "
+      />
+      @if (form.controls.address.touched && form.controls.address.invalid) {
+        <div class="mt-1.5 text-[11px] text-[var(--danger)]">
+          @if (form.controls.address.hasError('server')) {
+            {{ form.controls.address.getError('server') }}
+          } @else if (form.controls.address.hasError('maxlength')) {
+            Alamat Perusahaan maksimal 100 karakter.
+          }
+        </div>
+      }
+    </div>
+
+    <div>
       <label for="picName" class="mb-1.5 block text-[12px] font-semibold text-[var(--text-2)]">
         Nama PIC
       </label>

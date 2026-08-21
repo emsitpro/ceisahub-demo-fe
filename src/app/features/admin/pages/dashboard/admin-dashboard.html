@@ -1,0 +1,180 @@
+<div class=" min-w-[1180px] px-7 pt-[26px] pb-10">
+  <div class="mb-[22px] flex items-end gap-4">
+    <div class="flex-1">
+      <div class="mb-[3px] text-[12.5px] text-(--text-3)">{{ today }}</div>
+      <h1 class="text-[23px] font-bold tracking-[-.4px] text-(--text)">Beranda Admin</h1>
+    </div>
+    <button
+      type="button"
+      (click)="goCompanies()"
+      class="h-[38px] rounded-lg bg-(--brand) px-4 text-[13px] font-semibold text-(--on-brand) shadow-[var(--shadow)]"
+    >
+      Tinjau Pendaftaran
+    </button>
+  </div>
+
+  <div class="mb-5 grid grid-cols-4 gap-[14px]">
+    @for (card of cards(); track card.label) {
+      <div
+        class="rounded-[11px] border border-(--border) bg-(--surface) px-4 py-[15px] shadow-[var(--shadow)]"
+      >
+        <div class="mb-[9px] text-[12px] font-medium text-(--text-2)">{{ card.label }}</div>
+        <div class="flex items-baseline gap-2">
+          <div
+            class="font-mono text-[27px] font-bold tracking-[-.8px]"
+            [style.color]="card.color"
+            [title]="card.valueDummy ? dummyHint : ''"
+          >
+            {{ card.value }}
+          </div>
+          <div
+            class="text-[11.5px] text-(--text-3)"
+            [title]="card.subDummy ? dummyHint : ''"
+          >
+            {{ card.sub }}
+          </div>
+        </div>
+        <div
+          class="mt-[11px] h-[3px] overflow-hidden rounded-[3px] bg-(--surface-3)"
+          [title]="dummyHint"
+        >
+          <div
+            class="h-full rounded-[3px]"
+            [style.width]="card.bar"
+            [style.background]="card.color"
+          ></div>
+        </div>
+      </div>
+    }
+  </div>
+
+  @if (error()) {
+    <p
+      class="mb-5 rounded-lg border border-(--danger) bg-(--danger-soft) px-4 py-3 text-[12.5px] text-(--danger)"
+    >
+      {{ error() }}
+    </p>
+  }
+
+  <div class="grid grid-cols-[1fr_370px] items-start gap-4">
+    <div class="flex flex-col gap-4">
+      <div
+        class="overflow-hidden rounded-[11px] border border-(--border) bg-(--surface) shadow-[var(--shadow)]"
+      >
+        <div class="flex items-center gap-2.5 border-b border-(--border) px-4 py-[14px]">
+          <div class="h-1.5 w-1.5 rounded-full bg-(--warn)"></div>
+          <div class="text-[14px] font-bold text-(--text)">Menunggu Persetujuan</div>
+          <div
+            class="rounded-[20px] bg-(--surface-3) px-[7px] py-0.5 font-mono text-[11px] text-(--text-3)"
+          >
+            {{ awaitingTotal() ?? '—' }}
+          </div>
+          <div class="flex-1"></div>
+          <button
+            type="button"
+            (click)="goCompanies()"
+            class="text-[12px] font-semibold text-(--brand)"
+          >
+            Lihat semua →
+          </button>
+        </div>
+
+        @if (awaiting.isLoading()) {
+          <div class="flex justify-center py-10"><hlm-spinner /></div>
+        } @else if (queue().length === 0) {
+          <hlm-empty class="py-8">
+            <hlm-empty-header>
+              <div hlmEmptyTitle>Tidak ada pendaftaran baru</div>
+              <p hlmEmptyDescription>Semua pendaftaran sudah ditinjau.</p>
+            </hlm-empty-header>
+          </hlm-empty>
+        } @else {
+          @for (row of queue(); track row.id) {
+            <div class="flex items-center gap-[14px] border-b border-(--border) px-4 py-[13px]">
+              <div class="min-w-0 flex-1">
+                <div class="truncate text-[13.5px] font-semibold text-(--text)">
+                  {{ row.companyName ?? '—' }}
+                </div>
+                <div class="mt-0.5 truncate text-[11.5px] text-(--text-3)">
+                  {{ row.picName ?? '—' }} ·
+                  <span class="text-(--brand)">{{ row.picEmail ?? '—' }}</span>
+                </div>
+              </div>
+              <div
+                class="text-[11.5px] whitespace-nowrap"
+                [style.color]="urgentColor(row.registeredAt)"
+              >
+                {{ relative(row.registeredAt) }}
+              </div>
+              <button
+                type="button"
+                (click)="review(row)"
+                class="h-[30px] rounded-[7px] border border-(--border-strong) px-3 text-[12px] font-semibold whitespace-nowrap text-(--text-2)"
+              >
+                Tinjau
+              </button>
+            </div>
+          }
+        }
+      </div>
+
+      <div
+        class="overflow-hidden rounded-[11px] border border-(--border) bg-(--surface) shadow-[var(--shadow)]"
+      >
+        <div class="border-b border-(--border) px-4 py-[14px] text-[14px] font-bold text-(--text)">
+          Aktivitas Terakhir
+        </div>
+        @for (row of activityLog; track row.obj) {
+          <div
+            class="flex items-baseline gap-2.5 border-b border-(--border) px-4 py-[11px] text-[12.5px]"
+            [title]="dummyHint"
+          >
+            <span class="font-semibold text-(--text)">{{ row.who }}</span>
+            <span class="text-(--text-2)">{{ row.act }}</span>
+            <span class="min-w-0 flex-1 truncate text-(--text)">{{ row.obj }}</span>
+            <span class="text-[11.5px] whitespace-nowrap text-(--text-3)">{{ row.when }}</span>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div
+      class="overflow-hidden rounded-[11px] border border-(--border) bg-(--surface) shadow-[var(--shadow)]"
+    >
+      <div class="border-b border-(--border) px-4 py-[14px]">
+        <div class="text-[13.5px] font-bold text-(--text)">Masa Berlaku Akan Habis</div>
+        <div class="mt-[3px] text-[11.5px] text-(--text-3)">Perlu perpanjangan expired date</div>
+      </div>
+
+      @if (approved.isLoading()) {
+        <div class="flex justify-center py-10"><hlm-spinner /></div>
+      } @else if (expiring().length === 0) {
+        <hlm-empty class="py-8">
+          <hlm-empty-header>
+            <div hlmEmptyTitle>Belum ada yang perlu diperpanjang</div>
+            <p hlmEmptyDescription>Tidak ada perusahaan dengan masa berlaku terdekat.</p>
+          </hlm-empty-header>
+        </hlm-empty>
+      } @else {
+        @for (row of expiring(); track row.company.id) {
+          <div class="flex items-center gap-2.5 border-b border-(--border) px-4 py-3">
+            <div class="min-w-0 flex-1">
+              <div class="truncate text-[12.5px] font-semibold text-(--text)">
+                {{ row.company.companyName ?? '—' }}
+              </div>
+              <div class="mt-0.5 font-mono text-[11px] text-(--text-3)">
+                {{ isoDate(row.company.expiredDate) }}
+              </div>
+            </div>
+            <div
+              class="text-[11.5px] font-semibold whitespace-nowrap"
+              [style.color]="row.expiry.color"
+            >
+              {{ row.expiry.text }}
+            </div>
+          </div>
+        }
+      }
+    </div>
+  </div>
+</div>

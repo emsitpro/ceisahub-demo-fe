@@ -1,0 +1,189 @@
+<div class="min-w-[1180px] px-7 pt-[22px] pb-10">
+  <div class="mb-4 flex items-center gap-4">
+    <h1 class="text-[18px] font-bold tracking-[-.2px] text-(--text)">
+      Total Data
+      <span class="font-mono font-normal text-(--text-3)">[ {{ meta()?.totalCount ?? 0 }} ]</span>
+    </h1>
+    <div class="flex-1"></div>
+    <div class="flex items-center gap-2 text-[12.5px] text-(--text-2)">
+      <span class="h-[7px] w-[7px] rounded-full bg-(--warn)"></span>
+      <span
+        ><strong class="text-(--text)">{{ awaitingTotal() ?? '—' }}</strong> menunggu
+        persetujuan</span
+      >
+    </div>
+  </div>
+
+  <div
+    class="overflow-hidden rounded-[11px] border border-(--border) bg-(--surface) shadow-[var(--shadow)]"
+  >
+    <div class="flex items-center gap-[9px] border-b border-(--border) px-4 py-[13px]">
+      <div class="flex-1 text-[14px] font-bold text-(--text)">Daftar Perusahaan</div>
+
+      <div class="flex overflow-hidden rounded-[7px] border border-(--border) text-[12px]">
+        @for (tab of tabs; track tab.label) {
+          <button
+            type="button"
+            (click)="selectTab(tab.status)"
+            [class]="
+              query().status === tab.status
+                ? 'bg-(--surface-3) font-semibold text-(--text)'
+                : 'text-(--text-2)'
+            "
+            class="border-l border-(--border) px-3 py-1.5 first:border-l-0"
+          >
+            {{ tab.label }}
+          </button>
+        }
+      </div>
+
+      <div
+        class="flex h-8 w-[220px] items-center gap-[7px] rounded-[7px] border border-(--border) bg-(--surface-2) px-[11px]"
+      >
+        <ng-icon name="lucideSearch" class="text-[13px] text-(--text-3)" />
+        <input
+          type="search"
+          (change)="search($any($event.target).value)"
+          placeholder="Cari nama, PIC, email…"
+          class="min-w-0 flex-1 bg-transparent text-[12.5px] text-(--text) outline-none placeholder:text-(--text-3)"
+        />
+      </div>
+
+      <button
+        type="button"
+        disabled
+        title="Filter belum tersedia"
+        class="flex h-8 items-center gap-[7px] rounded-[7px] border border-(--border) px-3 text-[12.5px] font-semibold text-(--text-2) disabled:opacity-45"
+      >
+        <ng-icon name="lucideListFilter" class="text-[13px]" />
+        Filter
+      </button>
+    </div>
+
+    @if (page.isLoading()) {
+      <div class="flex justify-center py-14"><hlm-spinner /></div>
+    } @else if (errorMessage()) {
+      <hlm-empty class="py-10">
+        <hlm-empty-header>
+          <div hlmEmptyTitle>Gagal memuat data</div>
+          <p hlmEmptyDescription>{{ errorMessage() }}</p>
+        </hlm-empty-header>
+        <hlm-empty-content>
+          <button
+            type="button"
+            (click)="reload()"
+            class="h-9 rounded-lg bg-(--brand) px-4 text-[13px] font-semibold text-(--on-brand)"
+          >
+            Coba lagi
+          </button>
+        </hlm-empty-content>
+      </hlm-empty>
+    } @else if (rows().length === 0) {
+      <hlm-empty class="py-10">
+        <hlm-empty-header>
+          <div hlmEmptyTitle>Tidak ada perusahaan</div>
+          <p hlmEmptyDescription>Belum ada perusahaan pada penyaringan ini.</p>
+        </hlm-empty-header>
+      </hlm-empty>
+    } @else {
+      <div class="overflow-x-auto">
+        <div class="min-w-[1520px]">
+          <div
+            class="grid grid-cols-[44px_230px_minmax(240px,1fr)_156px_150px_210px_108px_150px_190px] border-b border-(--border) bg-(--surface-2) px-4 py-[9px] text-[10.5px] font-semibold tracking-[.4px] text-(--text-3)"
+          >
+            <div>NO</div>
+            <div>NAMA</div>
+            <div>ALAMAT</div>
+            <div>NPWP</div>
+            <div>PIC</div>
+            <div>EMAIL</div>
+            <div>EXP DATE</div>
+            <div>STATUS</div>
+            <div>REJECT REASON</div>
+          </div>
+
+          @for (row of rows(); track row.id; let i = $index) {
+            <div
+              (click)="open(row)"
+              (keydown.enter)="open(row)"
+              tabindex="0"
+              role="button"
+              class="grid cursor-pointer grid-cols-[44px_230px_minmax(240px,1fr)_156px_150px_210px_108px_150px_190px] items-center border-b border-(--border) px-4 py-[11px] text-[12.5px] hover:bg-(--surface-2)"
+            >
+              <div class="font-mono text-(--text-3)">{{ i + 1 }}</div>
+              <div class="truncate pr-3 font-semibold text-(--text)">
+                {{ row.companyName ?? '—' }}
+              </div>
+              <div class="truncate pr-[14px] text-(--text-2)">{{ row.address || '—' }}</div>
+              <div class="font-mono text-(--text-2)">{{ row.identityNumber || '—' }}</div>
+              <div class="truncate pr-2.5 text-(--text-2)">{{ row.picName ?? '—' }}</div>
+              <div class="truncate pr-3 text-(--brand)">{{ row.picEmail ?? '—' }}</div>
+              <div class="font-mono text-(--text-2)">{{ isoDate(row.expiredDate) }}</div>
+              <div>
+                <span
+                  class="rounded-[20px] px-[9px] py-[3px] text-[10.5px] font-bold tracking-[.3px] whitespace-nowrap"
+                  [style.background]="tone(row.status).background"
+                  [style.color]="tone(row.status).foreground"
+                >
+                  {{ statusLabel(row.status) }}
+                </span>
+              </div>
+              <div class="truncate pr-2.5 text-[11.5px] text-(--text-3)">
+                {{ row.rejectReason || '—' }}
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5 px-4 py-3 text-[12px] text-(--text-3)">
+        <span>Menampilkan</span>
+        <select
+          [value]="query().pageSize"
+          (change)="setPageSize($any($event.target).value)"
+          class="h-7 rounded-md border border-(--border) bg-(--surface) px-2 text-[12px] text-(--text)"
+        >
+          <option value="10">10</option>
+          <option value="20">20</option>
+          <option value="50">50</option>
+        </select>
+        <span>data per halaman · {{ rangeLabel() }}</span>
+        <div class="flex-1"></div>
+        <div class="flex gap-1">
+          <button
+            type="button"
+            (click)="step(-1)"
+            [disabled]="!canPrev()"
+            aria-label="Halaman sebelumnya"
+            class="grid h-7 min-w-7 place-items-center rounded-md border border-(--border) disabled:opacity-40"
+          >
+            ‹
+          </button>
+          @for (p of pages(); track p) {
+            <button
+              type="button"
+              (click)="goToPage(p)"
+              [class]="
+                p === meta()?.page
+                  ? 'bg-(--brand) font-semibold text-(--on-brand)'
+                  : 'border border-(--border) text-(--text-2)'
+              "
+              class="grid h-7 min-w-7 place-items-center rounded-md px-1.5 font-mono"
+            >
+              {{ p }}
+            </button>
+          }
+          <button
+            type="button"
+            (click)="step(1)"
+            [disabled]="!canNext()"
+            aria-label="Halaman berikutnya"
+            class="grid h-7 min-w-7 place-items-center rounded-md border border-(--border) disabled:opacity-40"
+          >
+            ›
+          </button>
+        </div>
+      </div>
+    }
+  </div>
+</div>
