@@ -8,6 +8,7 @@ import { formatLongDate, formatRelative } from '@shared/format/format';
 import { CompaniesApi } from '../../data/companies.api';
 import { expiringSoonest } from '../../models/expiry';
 import type { Company } from '../../models/company.model';
+import { HlmButtonImports } from '@spartan-ng/helm/button';
 
 const DUMMY_HINT = 'Angka contoh, datanya belum tersedia';
 
@@ -48,7 +49,7 @@ interface AdminCard {
 
 @Component({
   selector: 'app-admin-dashboard',
-  imports: [HlmSpinner, HlmEmptyImports],
+  imports: [HlmSpinner, HlmEmptyImports, HlmButtonImports],
   templateUrl: './admin-dashboard.html',
 })
 export class AdminDashboard {

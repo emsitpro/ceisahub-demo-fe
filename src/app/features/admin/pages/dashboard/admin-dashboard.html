@@ -6,8 +6,9 @@
     </div>
     <button
       type="button"
+      hlmBtn
       (click)="goCompanies()"
-      class="h-[38px] rounded-lg bg-(--brand) px-4 text-[13px] font-semibold text-(--on-brand) shadow-[var(--shadow)]"
+      class="h-[38px] px-4 text-[13px] font-semibold shadow-[var(--shadow)]"
     >
       Tinjau Pendaftaran
     </button>
@@ -72,8 +73,11 @@
           <div class="flex-1"></div>
           <button
             type="button"
+            hlmBtn
+            variant="link"
+            size="xs"
             (click)="goCompanies()"
-            class="text-[12px] font-semibold text-(--brand)"
+            class="h-auto p-0 text-[12px] font-semibold text-(--brand)"
           >
             Lihat semua →
           </button>
@@ -108,8 +112,11 @@
               </div>
               <button
                 type="button"
+                hlmBtn
+                variant="outline"
+                size="sm"
                 (click)="review(row)"
-                class="h-[30px] rounded-[7px] border border-(--border-strong) px-3 text-[12px] font-semibold whitespace-nowrap text-(--text-2)"
+                class="h-[30px] rounded-[7px] border-(--border-strong) px-3 text-[12px] font-semibold text-(--text-2)"
               >
                 Tinjau
               </button>

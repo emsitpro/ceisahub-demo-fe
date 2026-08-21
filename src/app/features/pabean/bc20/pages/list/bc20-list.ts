@@ -17,10 +17,11 @@ import {
   type Bc20Filter,
 } from '../../models/bc20-filter';
 import { Bc20FilterDialog } from './bc20-filter-dialog';
+import { HlmButtonImports } from '@spartan-ng/helm/button';
 
 @Component({
   selector: 'app-bc20-list',
-  imports: [NgIcon, HlmSpinner, HlmEmptyImports, Bc20FilterDialog],
+  imports: [NgIcon, HlmSpinner, HlmEmptyImports, Bc20FilterDialog, HlmButtonImports],
   viewProviders: [provideIcons({ lucideListFilter, lucideUpload, lucideDownload, lucidePlus })],
   templateUrl: './bc20-list.html',
 })

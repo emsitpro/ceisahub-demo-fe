@@ -7,6 +7,7 @@ import { problemMessage } from '@shared/validation/problem';
 import { formatLongDate, formatRelative } from '@shared/format/format';
 import { Bc20Api } from '@features/pabean/bc20/data/bc20.api';
 import { monthlyBars, toMonthKey } from '../../models/monthly-bars';
+import { HlmButtonImports } from '@spartan-ng/helm/button';
 
 const REJECT = '120';
 
@@ -44,7 +45,7 @@ interface ProgressRow {
 
 @Component({
   selector: 'app-home',
-  imports: [HlmSpinner, HlmEmptyImports],
+  imports: [HlmSpinner, HlmEmptyImports, HlmButtonImports],
   templateUrl: './home.html',
 })
 export class Home {

@@ -5,12 +5,13 @@ import { problemMessage } from '@shared/validation/problem';
 import { applyServerErrors, clearServerErrors } from '@shared/validation/server-errors';
 import { SignupApi } from '../../data/signup.api';
 import { AuthLayout } from '../../ui/auth-layout';
+import { HlmButtonImports } from '@spartan-ng/helm/button';
 
 const FALLBACK_NOTICE = 'Pendaftaran terkirim. Kami akan menghubungi Anda setelah verifikasi.';
 
 @Component({
   selector: 'app-signup',
-  imports: [ReactiveFormsModule, RouterLink, AuthLayout],
+  imports: [ReactiveFormsModule, RouterLink, AuthLayout, HlmButtonImports],
   templateUrl: './signup.html',
 })
 export class Signup {

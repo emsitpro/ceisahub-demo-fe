@@ -53,8 +53,11 @@
         <div class="flex-1"></div>
         <button
           type="button"
+          hlmBtn
+          variant="link"
+          size="xs"
           (click)="forgotHint.set(true)"
-          class="text-[12px] font-semibold text-[var(--brand)]"
+          class="h-auto p-0 text-[12px] font-semibold text-[var(--brand)] no-underline hover:no-underline"
         >
           Lupa kata sandi?
         </button>
@@ -76,8 +79,11 @@
         <button
           type="button"
           (click)="showPassword.set(!showPassword())"
+          hlmBtn
+          variant="ghost"
+          size="icon-sm"
           [attr.aria-label]="showPassword() ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'"
-          class="grid place-items-center text-[var(--text-3)] hover:text-[var(--text-2)]"
+          class="text-[var(--text-3)] hover:text-[var(--text-2)]"
         >
           <ng-icon [name]="showPassword() ? 'lucideEyeOff' : 'lucideEye'" class="text-[16px]" />
         </button>
@@ -103,8 +109,9 @@
 
     <button
       type="submit"
+      hlmBtn
       [disabled]="submitting()"
-      class="mt-1.5 flex h-[50px] items-center justify-center rounded-[14px] bg-[var(--brand)] text-[14.5px] font-semibold text-[var(--on-brand)] shadow-[0_6px_18px_rgba(47,159,220,.3)] disabled:opacity-60"
+      class="mt-1.5 h-[50px] rounded-[14px] text-[14.5px] font-semibold shadow-[0_6px_18px_rgba(47,159,220,.3)]"
     >
       {{ submitting() ? 'Memproses…' : 'Masuk' }}
     </button>

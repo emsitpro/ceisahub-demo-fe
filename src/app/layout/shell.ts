@@ -38,10 +38,11 @@ import { Session } from '@core/auth/session';
 import { isSuperAdmin, navFor } from './nav';
 import { Theme } from './theme';
 import { findActiveNav, isActivePath } from './active-route';
+import { HlmButtonImports } from '@spartan-ng/helm/button';
 
 @Component({
   selector: 'app-shell',
-  imports: [RouterOutlet, RouterLink, NgIcon, HlmSidebarImports],
+  imports: [RouterOutlet, RouterLink, NgIcon, HlmSidebarImports, HlmButtonImports],
   viewProviders: [
     provideIcons({
       lucideHouse,

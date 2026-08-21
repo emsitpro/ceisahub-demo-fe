@@ -125,6 +125,9 @@
     >
       <button
         type="button"
+        hlmBtn
+        variant="ghost"
+        size="icon"
         (click)="sidebar.toggleSidebar()"
         aria-label="Buka / tutup menu"
         class="grid h-8 w-8 shrink-0 place-items-center rounded-md text-(--text-2) hover:bg-(--surface-3)"
@@ -163,7 +166,10 @@
       <button
         type="button"
         aria-label="Notifikasi"
-        class="relative grid h-8.5 w-8.5 shrink-0 place-items-center rounded-lg text-(--text-2) hover:bg-(--surface-3)"
+        hlmBtn
+        variant="ghost"
+        size="icon"
+        class="relative h-8.5 w-8.5 shrink-0 rounded-lg text-(--text-2)"
       >
         <ng-icon name="lucideBell" class="text-[16px]" />
         <span class="absolute top-1.5 right-1.5 h-1.5 w-1.5 rounded-full bg-(--danger)"></span>
@@ -172,8 +178,11 @@
       <button
         type="button"
         (click)="theme.toggle()"
+        hlmBtn
+        variant="outline"
+        size="icon"
         [attr.aria-label]="theme.dark() ? 'Mode terang' : 'Mode gelap'"
-        class="grid h-8.5 w-8.5 shrink-0 place-items-center rounded-lg border border-border text-(--text-2) hover:bg-(--surface-3)"
+        class="h-8.5 w-8.5 shrink-0 rounded-lg text-(--text-2)"
       >
         <ng-icon [name]="theme.dark() ? 'lucideSun' : 'lucideMoon'" class="text-[16px]" />
       </button>
@@ -183,8 +192,10 @@
           type="button"
           [attr.aria-expanded]="userOpen()"
           aria-haspopup="menu"
+          hlmBtn
+          variant="outline"
           (click)="userOpen.set(!userOpen())"
-          class="flex h-8.5 items-center gap-2 rounded-full border border-border pr-3 pl-1 hover:bg-(--surface-3)"
+          class="h-8.5 gap-2 rounded-full pr-3 pl-1"
         >
           <span
             class="grid h-6.5 w-6.5 place-items-center rounded-full text-[10px] font-bold"
@@ -212,7 +223,9 @@
               <button
                 type="button"
                 role="menuitem"
-                class="flex w-full items-center gap-2.5 px-3 py-2 text-[12.5px] text-(--text) hover:bg-(--surface-2)"
+                hlmBtn
+                variant="ghost"
+                class="h-auto w-full justify-start gap-2.5 rounded-none px-3 py-2 text-[12.5px] font-normal text-(--text)"
               >
                 <ng-icon [name]="entry.icon" class="text-[14px] text-(--text-3)" />
                 {{ entry.label }}
@@ -222,8 +235,10 @@
             <button
               type="button"
               role="menuitem"
+              hlmBtn
+              variant="ghost"
               (click)="signOut()"
-              class="flex w-full items-center gap-2.5 px-3 py-2 text-[12.5px] text-(--danger) hover:bg-(--danger-soft)"
+              class="h-auto w-full justify-start gap-2.5 rounded-none px-3 py-2 text-[12.5px] font-normal text-(--danger) hover:bg-(--danger-soft)"
             >
               <ng-icon name="lucideLogOut" class="text-[14px]" />
               Keluar

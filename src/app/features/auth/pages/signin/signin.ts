@@ -7,10 +7,11 @@ import { Auth } from '@core/auth/auth.service';
 import { problemMessage } from '@shared/validation/problem';
 import { safeNextUrl } from '@core/auth/next-url';
 import { AuthLayout } from '../../ui/auth-layout';
+import { HlmButtonImports } from '@spartan-ng/helm/button';
 
 @Component({
   selector: 'app-signin',
-  imports: [ReactiveFormsModule, RouterLink, NgIcon, AuthLayout],
+  imports: [ReactiveFormsModule, RouterLink, NgIcon, AuthLayout, HlmButtonImports],
   viewProviders: [provideIcons({ lucideEye, lucideEyeOff })],
   templateUrl: './signin.html',
 })

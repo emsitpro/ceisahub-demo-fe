@@ -24,13 +24,11 @@
         @for (tab of tabs; track tab.label) {
           <button
             type="button"
+            hlmBtn
+            size="sm"
+            [variant]="query().status === tab.status ? 'secondary' : 'ghost'"
             (click)="selectTab(tab.status)"
-            [class]="
-              query().status === tab.status
-                ? 'bg-(--surface-3) font-semibold text-(--text)'
-                : 'text-(--text-2)'
-            "
-            class="border-l border-(--border) px-3 py-1.5 first:border-l-0"
+            class="rounded-none border-l border-(--border) px-3 text-[12px] first:border-l-0"
           >
             {{ tab.label }}
           </button>
@@ -52,8 +50,10 @@
       <button
         type="button"
         disabled
+        hlmBtn
+        variant="outline"
         title="Filter belum tersedia"
-        class="flex h-8 items-center gap-[7px] rounded-[7px] border border-(--border) px-3 text-[12.5px] font-semibold text-(--text-2) disabled:opacity-45"
+        class="h-8 gap-[7px] rounded-[7px] px-3 text-[12.5px] font-semibold text-(--text-2)"
       >
         <ng-icon name="lucideListFilter" class="text-[13px]" />
         Filter
@@ -71,8 +71,10 @@
         <hlm-empty-content>
           <button
             type="button"
+            hlmBtn
+            size="lg"
             (click)="reload()"
-            class="h-9 rounded-lg bg-(--brand) px-4 text-[13px] font-semibold text-(--on-brand)"
+            class="px-4 text-[13px] font-semibold"
           >
             Coba lagi
           </button>
@@ -154,21 +156,22 @@
             type="button"
             (click)="step(-1)"
             [disabled]="!canPrev()"
+            hlmBtn
+            variant="outline"
+            size="icon-sm"
             aria-label="Halaman sebelumnya"
-            class="grid h-7 min-w-7 place-items-center rounded-md border border-(--border) disabled:opacity-40"
+            class="h-7 min-w-7 rounded-md"
           >
             ‹
           </button>
           @for (p of pages(); track p) {
             <button
               type="button"
+              hlmBtn
+              size="icon-sm"
+              [variant]="p === meta()?.page ? 'default' : 'outline'"
               (click)="goToPage(p)"
-              [class]="
-                p === meta()?.page
-                  ? 'bg-(--brand) font-semibold text-(--on-brand)'
-                  : 'border border-(--border) text-(--text-2)'
-              "
-              class="grid h-7 min-w-7 place-items-center rounded-md px-1.5 font-mono"
+              class="h-7 min-w-7 rounded-md px-1.5 font-mono"
             >
               {{ p }}
             </button>
@@ -177,8 +180,11 @@
             type="button"
             (click)="step(1)"
             [disabled]="!canNext()"
+            hlmBtn
+            variant="outline"
+            size="icon-sm"
             aria-label="Halaman berikutnya"
-            class="grid h-7 min-w-7 place-items-center rounded-md border border-(--border) disabled:opacity-40"
+            class="h-7 min-w-7 rounded-md"
           >
             ›
           </button>

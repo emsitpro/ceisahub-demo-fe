@@ -11,8 +11,10 @@
       </p>
       <button
         type="button"
+        hlmBtn
+        size="lg"
         (click)="back()"
-        class="mt-4 h-9 rounded-lg bg-(--brand) px-4 text-[13px] font-semibold text-(--on-brand)"
+        class="mt-4 px-4 text-[13px] font-semibold"
       >
         Ke Daftar Perusahaan
       </button>
@@ -22,8 +24,11 @@
       <button
         type="button"
         (click)="back()"
+        hlmBtn
+        variant="outline"
+        size="icon"
         aria-label="Kembali"
-        class="grid h-[34px] w-[34px] place-items-center rounded-lg border border-(--border-strong) bg-(--surface) text-[13px] text-(--text-2)"
+        class="h-[34px] w-[34px] border-(--border-strong) text-[13px] text-(--text-2)"
       >
         ←
       </button>
@@ -93,9 +98,12 @@
           class="rounded-[11px] border border-(--border) bg-(--surface) p-4 shadow-[var(--shadow)]"
         >
           <div class="mb-1 text-[13.5px] font-bold text-(--text)">Keputusan</div>
-          @if (approved()) {
-            <p class="mb-[14px] text-[11.5px] leading-[1.5] text-(--ok)">
-              {{ approvedHint }}
+          @if (decidedHint(); as hint) {
+            <p
+              class="mb-[14px] text-[11.5px] leading-[1.5]"
+              [class]="approved() ? 'text-(--ok)' : 'text-(--danger)'"
+            >
+              {{ hint }}
             </p>
           } @else {
             <p class="mb-[14px] text-[11.5px] leading-[1.5] text-(--text-3)">
@@ -170,25 +178,30 @@
             <button
               type="button"
               (click)="approve()"
-              [disabled]="approved() || submitting() !== null"
-              [title]="approved() ? approvedHint : ''"
-              class="h-10 rounded-lg bg-(--ok) text-[13px] font-semibold text-white disabled:opacity-60"
+              [disabled]="decided() || submitting() !== null"
+              hlmBtn
+              [title]="decidedHint() ?? ''"
+              class="h-10 bg-(--ok) text-[13px] font-semibold text-white hover:bg-(--ok)/90"
             >
               {{ submitting() === 'approve' ? 'Memproses…' : '✓ Setujui Perusahaan' }}
             </button>
             <button
               type="button"
               (click)="reject()"
-              [disabled]="approved() || submitting() !== null"
-              [title]="approved() ? approvedHint : ''"
-              class="h-10 rounded-lg border border-(--danger) text-[13px] font-semibold text-(--danger) disabled:opacity-60"
+              [disabled]="decided() || submitting() !== null"
+              hlmBtn
+              variant="outline"
+              [title]="decidedHint() ?? ''"
+              class="h-10 border-(--danger) text-[13px] font-semibold text-(--danger)"
             >
               {{ submitting() === 'reject' ? 'Memproses…' : '✕ Tolak Pendaftaran' }}
             </button>
             <button
               type="button"
+              hlmBtn
+              variant="outline"
               (click)="back()"
-              class="h-[38px] rounded-lg border border-(--border-strong) text-[13px] font-semibold text-(--text-2)"
+              class="h-[38px] border-(--border-strong) text-[13px] font-semibold text-(--text-2)"
             >
               Kembali
             </button>

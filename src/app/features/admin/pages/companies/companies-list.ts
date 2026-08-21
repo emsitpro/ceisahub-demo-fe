@@ -13,6 +13,7 @@ import {
   COMPANY_LIST_DEFAULTS,
 } from '../../models/company.model';
 import type { Company, CompanyListQuery } from '../../models/company.model';
+import { HlmButtonImports } from '@spartan-ng/helm/button';
 
 const TABS = [
   { label: 'Semua', status: undefined },
@@ -23,7 +24,7 @@ const TABS = [
 
 @Component({
   selector: 'app-companies-list',
-  imports: [NgIcon, HlmSpinner, HlmEmptyImports],
+  imports: [NgIcon, HlmSpinner, HlmEmptyImports, HlmButtonImports],
   viewProviders: [provideIcons({ lucideSearch, lucideListFilter })],
   templateUrl: './companies-list.html',
 })

@@ -11,9 +11,11 @@ import { formatDate, splitInstant, toIsoDate, toIsoInstant } from '@shared/forma
 import { jenisIdentitasLabel } from '@shared/models/jenis-identitas';
 import { CompaniesApi } from '../../data/companies.api';
 import { companyStatusLabel, companyStatusTone } from '../../models/company.model';
+import { HlmButtonImports } from '@spartan-ng/helm/button';
 
 const UNAVAILABLE = 'Data ini belum tersedia';
 const ALREADY_APPROVED = 'Perusahaan sudah disetujui.';
+const ALREADY_REJECTED = 'Perusahaan sudah ditolak.';
 
 interface ApprovalField {
   label: string;
@@ -26,7 +28,7 @@ interface ApprovalField {
 
 @Component({
   selector: 'app-company-approval',
-  imports: [ReactiveFormsModule, HlmDatePickerImports, HlmInput, HlmSpinner],
+  imports: [ReactiveFormsModule, HlmDatePickerImports, HlmInput, HlmSpinner, HlmButtonImports],
   providers: [provideHlmDatePickerConfig<Date>({ formatDate: (date) => toIsoDate(date) })],
   templateUrl: './company-approval.html',
 })
@@ -59,7 +61,11 @@ export class CompanyApproval {
   });
 
   protected readonly approved = computed(() => this.company()?.status === 'APPROVED');
-  protected readonly approvedHint = ALREADY_APPROVED;
+  protected readonly rejected = computed(() => this.company()?.status === 'REJECTED');
+  protected readonly decided = computed(() => this.approved() || this.rejected());
+  protected readonly decidedHint = computed(() =>
+    this.approved() ? ALREADY_APPROVED : this.rejected() ? ALREADY_REJECTED : null,
+  );
 
   private _filled = false;
 
@@ -121,13 +127,13 @@ export class CompanyApproval {
         this.form.patchValue({ expiredDate: current.date, expiredTime: current.time });
       }
 
-      if (this.approved()) this.form.disable();
+      if (this.decided()) this.form.disable();
     });
   }
 
   protected approve(): void {
     const company = this.company();
-    if (!company || this.approved() || this.submitting()) return;
+    if (!company || this.decided() || this.submitting()) return;
 
     this.form.controls.expiredDate.markAsTouched();
     this.form.controls.expiredTime.markAsTouched();
@@ -152,7 +158,7 @@ export class CompanyApproval {
 
   protected reject(): void {
     const company = this.company();
-    if (!company || this.approved() || this.submitting()) return;
+    if (!company || this.decided() || this.submitting()) return;
 
     clearServerErrors(this.form);
     const reason = this.form.getRawValue().reason.trim();
