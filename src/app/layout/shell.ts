@@ -36,13 +36,14 @@ import { HlmSidebarImports, HlmSidebarService } from '@spartan-ng/helm/sidebar';
 import { Auth } from '@core/auth/auth.service';
 import { Session } from '@core/auth/session';
 import { isSuperAdmin, navFor } from './nav';
+import { NgxSonnerToaster } from 'ngx-sonner';
 import { Theme } from './theme';
 import { findActiveNav, isActivePath } from './active-route';
 import { HlmButtonImports } from '@spartan-ng/helm/button';
 
 @Component({
   selector: 'app-shell',
-  imports: [RouterOutlet, RouterLink, NgIcon, HlmSidebarImports, HlmButtonImports],
+  imports: [NgxSonnerToaster, RouterOutlet, RouterLink, NgIcon, HlmSidebarImports, HlmButtonImports],
   viewProviders: [
     provideIcons({
       lucideHouse,

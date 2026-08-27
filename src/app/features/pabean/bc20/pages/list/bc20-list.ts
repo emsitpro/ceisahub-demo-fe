@@ -69,6 +69,10 @@ export class Bc20List {
     this.page.reload();
   }
 
+  protected openUpload(): void {
+    void this._router.navigate(['/pabean/bc20/upload']);
+  }
+
   protected open(nomorAju: string): void {
     void this._router.navigate(['/pabean/bc20', nomorAju]);
   }

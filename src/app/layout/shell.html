@@ -253,3 +253,12 @@
     </div>
   </main>
 </hlm-sidebar-wrapper>
+
+<ngx-sonner-toaster
+  position="top-right"
+  [theme]="theme.dark() ? 'dark' : 'light'"
+  [offset]="'70px'"
+  [duration]="5000"
+  [closeButton]="true"
+  [visibleToasts]="3"
+/>

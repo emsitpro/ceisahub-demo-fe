@@ -5,6 +5,7 @@ import { HlmDatePickerImports, provideHlmDatePickerConfig } from '@spartan-ng/he
 import { HlmInput } from '@spartan-ng/helm/input';
 import { HlmSpinner } from '@spartan-ng/helm/spinner';
 import { rxResource } from '@angular/core/rxjs-interop';
+import { notifySuccess } from '@shared/ui/notify';
 import { problemMessage } from '@shared/validation/problem';
 import { applyServerErrors, clearServerErrors } from '@shared/validation/server-errors';
 import { formatDate, splitInstant, toIsoDate, toIsoInstant } from '@shared/format/format';
@@ -151,7 +152,7 @@ export class CompanyApproval {
     this.error.set(null);
 
     this._api.approve(company.id, expiredAt).subscribe({
-      next: () => this.done(),
+      next: () => this.done('Perusahaan disetujui.'),
       error: (err: unknown) => this.fail(err, 'Gagal menyetujui perusahaan.'),
     });
   }
@@ -172,7 +173,7 @@ export class CompanyApproval {
     this.error.set(null);
 
     this._api.reject(company.id, reason).subscribe({
-      next: () => this.done(),
+      next: () => this.done('Pendaftaran ditolak.'),
       error: (err: unknown) => this.fail(err, 'Gagal menolak pendaftaran.'),
     });
   }
@@ -181,8 +182,9 @@ export class CompanyApproval {
     void this._router.navigate(['/admin/perusahaan']);
   }
 
-  private done(): void {
+  private done(message: string): void {
     this.submitting.set(null);
+    notifySuccess(message);
     this.back();
   }
 

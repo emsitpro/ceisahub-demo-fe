@@ -1,0 +1,362 @@
+<div class="px-7 pt-[22px] pb-12">
+  <div class="mb-5 flex items-center gap-3">
+    <button
+      type="button"
+      hlmBtn
+      variant="outline"
+      (click)="goToList()"
+      aria-label="Kembali ke daftar"
+      class="h-[34px] w-[34px] rounded-lg border-[var(--border-strong)] bg-[var(--surface)] p-0 text-[13px] text-[var(--text)]"
+    >
+      ←
+    </button>
+    <div class="flex-1">
+      <h1 class="text-[19px] font-bold tracking-[-.3px] text-[var(--text)]">Upload Data BC 2.0</h1>
+      <div class="mt-[3px] text-[12px] text-[var(--text-3)]">Impor dari template Excel</div>
+    </div>
+    <button
+      type="button"
+      hlmBtn
+      variant="outline"
+      [disabled]="busy()"
+      (click)="downloadTemplate()"
+      class="h-[34px] rounded-[7px] border-[var(--border-strong)] px-[13px] text-[12.5px] font-semibold text-[var(--text)]"
+    >
+      ↧ Unduh Template Excel
+    </button>
+  </div>
+
+  <div
+    class="mb-5 flex items-center rounded-[11px] border border-[var(--border)] bg-[var(--surface)] px-4 py-3 shadow-[var(--shadow)]"
+  >
+    @for (item of steps(); track item.target) {
+      <div class="flex flex-1 items-center gap-2.5">
+        <button
+          type="button"
+          hlmBtn
+          variant="ghost"
+          disabled
+          class="h-auto gap-[9px] rounded-md p-0 hover:bg-transparent disabled:opacity-100"
+        >
+          <span
+            class="relative grid h-6 w-6 flex-none place-items-center rounded-full border font-mono text-[11px] font-bold"
+            [class]="
+              item.active
+                ? 'border-[var(--brand)] bg-[var(--brand)] text-[var(--on-brand)]'
+                : item.done
+                  ? 'border-[var(--ok-soft)] bg-[var(--ok-soft)] text-[var(--ok)]'
+                  : 'border-[var(--border)] text-[var(--text-3)]'
+            "
+          >
+            {{ item.n }}
+            @if (item.active && item.target > 1) {
+              <span class="step-burst pointer-events-none absolute inset-0" aria-hidden="true">
+                @for (angle of sparks; track angle) {
+                  <i class="step-spark" [style]="{ '--angle': angle + 'deg' }"></i>
+                }
+              </span>
+            }
+          </span>
+          <span
+            class="text-[13px] whitespace-nowrap"
+            [class]="
+              item.active ? 'font-semibold text-[var(--text)]' : 'font-medium text-[var(--text-3)]'
+            "
+            >{{ item.label }}</span
+          >
+        </button>
+        <div
+          class="min-w-5 flex-1 rounded-full"
+          [class]="
+            item.target === progressStep()
+              ? 'step-progress h-[3px]'
+              : 'h-px bg-[var(--border)]'
+          "
+        ></div>
+      </div>
+    }
+  </div>
+
+  @if (errorMessage(); as message) {
+    <div
+      class="mb-5 rounded-[9px] border border-[var(--danger)] bg-[var(--danger-soft)] px-4 py-3 text-[13px] text-[var(--danger)]"
+    >
+      {{ message }}
+    </div>
+  }
+
+  @switch (step()) {
+    @case (1) {
+      <div
+        class="rounded-[11px] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--shadow)]"
+      >
+        <label
+          (dragover)="dragOver($event)"
+          (dragleave)="dragging.set(false)"
+          (drop)="drop($event)"
+          class="block rounded-xl border-[1.5px] border-dashed bg-[var(--surface-2)] px-5 py-[52px] text-center"
+          [class]="
+            (busy() ? 'cursor-not-allowed ' : 'cursor-pointer ') +
+            (dragging() ? 'border-[var(--brand)]' : 'border-[var(--border-strong)]')
+          "
+        >
+          <input
+            type="file"
+            accept=".xlsx"
+            class="hidden"
+            [disabled]="busy()"
+            (change)="choose($event)"
+          />
+          @if (checking()) {
+            <hlm-spinner class="mx-auto" />
+          } @else {
+            <div class="mb-1.5 text-[15px] font-semibold text-[var(--text)]">
+              Tarik berkas ke sini atau klik untuk memilih
+            </div>
+            <div class="text-[12.5px] text-[var(--text-3)]">
+              Format .xlsx sesuai template · maksimal 10 MB · 1 dokumen per berkas
+            </div>
+          }
+        </label>
+        <div
+          class="mt-4 flex items-center gap-2.5 rounded-[9px] border border-[var(--border)] bg-[var(--surface-2)] px-3.5 py-3 text-[12.5px] leading-normal text-[var(--text-2)]"
+        >
+          Gunakan template terbaru. Berkas akan diperiksa lebih dulu — tidak ada data yang masuk
+          sebelum Anda menekan Impor.
+        </div>
+      </div>
+    }
+
+    @case (2) {
+      <div class="flex flex-col gap-4">
+        <div
+          class="flex items-center gap-3 rounded-[11px] border border-[var(--border)] bg-[var(--surface)] px-4 py-3.5 shadow-[var(--shadow)]"
+        >
+          <div class="min-w-0 flex-1">
+            <div class="truncate text-[13.5px] font-semibold text-[var(--text)]">
+              {{ file()?.name }}
+            </div>
+            <div class="mt-0.5 font-mono text-[11.5px] text-[var(--text-3)]">{{ fileLabel() }}</div>
+          </div>
+          <button
+            type="button"
+            hlmBtn
+            variant="outline"
+            [disabled]="busy()"
+            (click)="reset()"
+            class="h-8 rounded-[7px] border-[var(--border-strong)] px-3 text-[12.5px] font-semibold text-[var(--text)]"
+          >
+            Ganti berkas
+          </button>
+        </div>
+
+        @if (tally(); as counts) {
+          <div class="grid grid-cols-4 gap-3.5">
+            <div
+              class="rounded-[11px] border border-[var(--border)] bg-[var(--surface)] px-4 py-3.5 shadow-[var(--shadow)]"
+            >
+              <div class="mb-[7px] text-[12px] text-[var(--text-2)]">Baris terbaca</div>
+              <div
+                class="font-mono text-[25px] font-bold tracking-[-.6px] text-[var(--text)]"
+              >
+                {{ formatQuantity(counts.totalRows) }}
+              </div>
+            </div>
+            <div
+              class="rounded-[11px] border border-[var(--border)] bg-[var(--surface)] px-4 py-3.5 shadow-[var(--shadow)]"
+            >
+              <div class="mb-[7px] text-[12px] text-[var(--text-2)]">Siap diimpor</div>
+              <div class="font-mono text-[25px] font-bold tracking-[-.6px] text-[var(--ok)]">
+                {{ formatQuantity(counts.readyRows) }}
+              </div>
+            </div>
+            <div
+              class="rounded-[11px] border border-[var(--border)] bg-[var(--surface)] px-4 py-3.5 shadow-[var(--shadow)]"
+            >
+              <div class="mb-[7px] text-[12px] text-[var(--text-2)]">Perlu diperbaiki</div>
+              <div class="font-mono text-[25px] font-bold tracking-[-.6px] text-[var(--danger)]">
+                {{ formatQuantity(counts.brokenRows) }}
+              </div>
+            </div>
+            <div
+              class="rounded-[11px] border border-[var(--border)] bg-[var(--surface)] px-4 py-3.5 shadow-[var(--shadow)]"
+            >
+              <div class="mb-[7px] text-[12px] text-[var(--text-2)]">Peringatan</div>
+              <div class="font-mono text-[25px] font-bold tracking-[-.6px] text-[var(--warn)]">
+                {{ formatQuantity(counts.warnings) }}
+              </div>
+            </div>
+          </div>
+        }
+
+        <div class="grid grid-cols-[236px_1fr] items-start gap-4">
+          <div
+            class="overflow-hidden rounded-[11px] border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow)]"
+          >
+            <div
+              class="border-b border-[var(--border)] px-[15px] py-3 text-[13px] font-bold text-[var(--text)]"
+            >
+              Lembar
+            </div>
+            @for (sheet of sheets(); track sheet.name) {
+              <div class="border-b border-[var(--border)] px-[15px] py-[11px]">
+                <div class="flex items-center gap-2">
+                  <span class="flex-1 text-[12.5px] font-semibold text-[var(--text)]">
+                    {{ sheet.name }}
+                  </span>
+                  <span
+                    class="rounded-[20px] px-[7px] py-0.5 text-[10.5px] font-semibold whitespace-nowrap"
+                    [class]="
+                      sheetState(sheet).tone === 'danger'
+                        ? 'bg-[var(--danger-soft)] text-[var(--danger)]'
+                        : sheetState(sheet).tone === 'warn'
+                          ? 'bg-[var(--warn-soft)] text-[var(--warn)]'
+                          : 'bg-[var(--ok-soft)] text-[var(--ok)]'
+                    "
+                    >{{ sheetState(sheet).label }}</span
+                  >
+                </div>
+                <div class="mt-0.75 font-mono text-[11px] text-(--text-3)">
+                  {{ formatQuantity(sheet.rowCount) }} baris
+                </div>
+              </div>
+            }
+          </div>
+
+          <div
+            class="flex max-h-[43vh] flex-col overflow-hidden rounded-[11px] border border-border bg-(--surface) shadow-(--shadow)"
+          >
+            <div
+              class="flex flex-none items-center gap-2.5 border-b border-border px-4 py-3.25"
+            >
+              <div class="text-[14px] font-bold text-[var(--text)]">Daftar Temuan</div>
+              <div
+                class="rounded-[20px] bg-[var(--surface-3)] px-[7px] py-0.5 font-mono text-[11px] text-[var(--text-3)]"
+              >
+                {{ groups().length }}
+              </div>
+              <div class="flex-1"></div>
+              <div
+                class="flex overflow-hidden rounded-[7px] border border-[var(--border)] text-[12px]"
+              >
+                @for (option of severityOptions; track option.value) {
+                  <button
+                    type="button"
+                    hlmBtn
+                    variant="ghost"
+                    (click)="severity.set(option.value)"
+                    class="h-auto rounded-none px-[11px] py-[5px] text-[12px] not-first:border-l not-first:border-[var(--border)]"
+                    [class]="
+                      severity() === option.value
+                        ? 'bg-[var(--surface-3)] font-semibold text-[var(--text)]'
+                        : 'text-[var(--text-2)]'
+                    "
+                  >
+                    {{ option.label }}
+                  </button>
+                }
+              </div>
+            </div>
+
+            @if (groups().length === 0) {
+              <hlm-empty class="py-10">
+                <hlm-empty-header>
+                  <div hlmEmptyTitle>Tidak ada temuan</div>
+                  <p hlmEmptyDescription>Berkas ini siap diimpor.</p>
+                </hlm-empty-header>
+              </hlm-empty>
+            } @else {
+              <div
+                class="grid flex-none grid-cols-[104px_118px_118px_210px_1fr] border-b border-border bg-(--surface-2) px-4 py-2.25 text-[10.5px] font-semibold tracking-[.4px] text-(--text-3)"
+              >
+                <div>TINGKAT</div>
+                <div>LEMBAR</div>
+                <div>KOLOM</div>
+                <div>BARIS</div>
+                <div>MASALAH</div>
+              </div>
+
+              <div class="flex-1 overflow-y-auto overscroll-contain">
+                @for (group of groups(); track group.key) {
+                  <div
+                    class="grid grid-cols-[104px_118px_118px_210px_1fr] items-center border-b border-border px-4 py-3 text-[12.5px]"
+                  >
+                    <div>
+                      <span
+                        class="rounded-[20px] px-[7px] py-0.5 text-[10px] font-bold tracking-[.3px]"
+                        [class]="
+                          group.severity === 'Error'
+                            ? 'bg-[var(--danger-soft)] text-[var(--danger)]'
+                            : 'bg-[var(--warn-soft)] text-[var(--warn)]'
+                        "
+                        >{{ group.severity === 'Error' ? 'TIDAK VALID' : 'PERINGATAN' }}</span
+                      >
+                    </div>
+                    <div class="pr-3 text-[var(--text-2)]">{{ group.sheet }}</div>
+                    <div class="pr-3 text-[var(--text-2)]">{{ group.column }}</div>
+                    <div
+                      class="truncate pr-3.5 font-mono text-[11.5px] whitespace-nowrap text-[var(--text-2)]"
+                    >
+                      {{ group.rows }}
+                    </div>
+                    <div class="leading-snug font-semibold text-[var(--text)]">
+                      {{ group.rule }}
+                    </div>
+                  </div>
+                }
+              </div>
+            }
+          </div>
+        </div>
+
+        <div
+          class="flex items-center gap-3 rounded-[11px] border border-[var(--border)] bg-[var(--surface)] px-4 py-3.5 shadow-[var(--shadow)]"
+        >
+          <div class="flex-1"></div>
+          <button
+            type="button"
+            hlmBtn
+            [disabled]="busy() || (tally()?.readyRows ?? 0) === 0"
+            (click)="importNow()"
+            class="h-9 rounded-lg px-4 text-[12.5px] font-semibold whitespace-nowrap"
+          >
+            Impor {{ formatQuantity(tally()?.readyRows ?? 0) }} baris valid
+          </button>
+        </div>
+      </div>
+    }
+
+    @case (3) {
+      <div
+        class="rounded-[11px] border border-[var(--border)] bg-[var(--surface)] p-[34px] text-center shadow-[var(--shadow)]"
+      >
+        <div
+          class="mx-auto mb-3.5 grid h-[46px] w-[46px] place-items-center rounded-full bg-[var(--ok-soft)] text-[20px] text-[var(--ok)]"
+        >
+          ✓
+        </div>
+        <div class="mb-1.5 text-[17px] font-bold text-[var(--text)]">
+          Dokumen berhasil dibuat
+        </div>
+        <div class="mb-5 text-[13px] leading-normal text-[var(--text-2)]">
+          Dokumen berhasil dibuat dengan status Draft dan nomor aju {{ result()?.nomorAju }}.
+          @if (rejectedRows() > 0) {
+            <br />
+            {{ formatQuantity(rejectedRows()) }} baris ditolak dan tidak masuk.
+          }
+        </div>
+        <div class="flex justify-center gap-[9px]">
+          <button
+            type="button"
+            hlmBtn
+            variant="outline"
+            (click)="goToList()"
+            class="h-[38px] rounded-lg border-[var(--border-strong)] px-[15px] text-[13px] font-semibold text-[var(--text)]"
+          >
+            Kembali ke Daftar
+          </button>
+        </div>
+      </div>
+    }
+  }
+</div>
