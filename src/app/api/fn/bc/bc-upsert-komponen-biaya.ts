@@ -11,26 +11,23 @@ import { UpsertBc20KomponenBiayaRequest } from '../../models/upsert-bc-20-kompon
 
 export interface BcUpsertKomponenBiaya$Params {
   nomorAju: string;
-  body?: UpsertBc20KomponenBiayaRequest;
+      body?: UpsertBc20KomponenBiayaRequest
 }
 
-export function bcUpsertKomponenBiaya(
-  http: HttpClient,
-  rootUrl: string,
-  params: BcUpsertKomponenBiaya$Params,
-  context?: HttpContext,
-): Observable<StrictHttpResponse<void>> {
+export function bcUpsertKomponenBiaya(http: HttpClient, rootUrl: string, params: BcUpsertKomponenBiaya$Params, context?: HttpContext): Observable<StrictHttpResponse<void>> {
   const rb = new RequestBuilder(rootUrl, bcUpsertKomponenBiaya.PATH, 'put');
   if (params) {
-    rb.path('nomorAju', params.nomorAju, { style: 'simple' });
+    rb.path('nomorAju', params.nomorAju, {"style":"simple"});
     rb.body(params.body, 'application/*+json');
   }
 
-  return http.request(rb.build({ responseType: 'text', accept: '*/*', context })).pipe(
+  return http.request(
+    rb.build({ responseType: 'text', accept: '*/*', context })
+  ).pipe(
     filter((r: any): r is HttpResponse<any> => r instanceof HttpResponse),
     map((r: HttpResponse<any>) => {
       return (r as HttpResponse<any>).clone({ body: undefined }) as StrictHttpResponse<void>;
-    }),
+    })
   );
 }
 

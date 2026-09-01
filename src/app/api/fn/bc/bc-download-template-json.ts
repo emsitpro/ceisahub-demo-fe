@@ -7,26 +7,24 @@ import { filter, map } from 'rxjs/operators';
 import { StrictHttpResponse } from '../../strict-http-response';
 import { RequestBuilder } from '../../request-builder';
 
+
 export interface BcDownloadTemplate$Json$Params {
   sample?: boolean;
 }
 
-export function bcDownloadTemplate$Json(
-  http: HttpClient,
-  rootUrl: string,
-  params?: BcDownloadTemplate$Json$Params,
-  context?: HttpContext,
-): Observable<StrictHttpResponse<Blob>> {
+export function bcDownloadTemplate$Json(http: HttpClient, rootUrl: string, params?: BcDownloadTemplate$Json$Params, context?: HttpContext): Observable<StrictHttpResponse<Blob>> {
   const rb = new RequestBuilder(rootUrl, bcDownloadTemplate$Json.PATH, 'get');
   if (params) {
-    rb.query('sample', params.sample, { style: 'form' });
+    rb.query('sample', params.sample, {"style":"form"});
   }
 
-  return http.request(rb.build({ responseType: 'blob', accept: 'application/json', context })).pipe(
+  return http.request(
+    rb.build({ responseType: 'blob', accept: 'application/json', context })
+  ).pipe(
     filter((r: any): r is HttpResponse<any> => r instanceof HttpResponse),
     map((r: HttpResponse<any>) => {
       return r as StrictHttpResponse<Blob>;
-    }),
+    })
   );
 }
 

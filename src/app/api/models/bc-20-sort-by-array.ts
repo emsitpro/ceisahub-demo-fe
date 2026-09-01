@@ -6,4 +6,7 @@ import { Bc20SortBy } from './bc-20-sort-by';
 /**
  * Each possible value of `Bc20SortBy`
  */
-export const BC_20_SORT_BY: Bc20SortBy[] = [0, 1];
+export const BC_20_SORT_BY: Bc20SortBy[] = [
+  0,
+  1
+];

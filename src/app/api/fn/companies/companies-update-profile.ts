@@ -10,25 +10,22 @@ import { RequestBuilder } from '../../request-builder';
 import { UpdateCompanyProfileRequest } from '../../models/update-company-profile-request';
 
 export interface CompaniesUpdateProfile$Params {
-  body?: UpdateCompanyProfileRequest;
+      body?: UpdateCompanyProfileRequest
 }
 
-export function companiesUpdateProfile(
-  http: HttpClient,
-  rootUrl: string,
-  params?: CompaniesUpdateProfile$Params,
-  context?: HttpContext,
-): Observable<StrictHttpResponse<void>> {
+export function companiesUpdateProfile(http: HttpClient, rootUrl: string, params?: CompaniesUpdateProfile$Params, context?: HttpContext): Observable<StrictHttpResponse<void>> {
   const rb = new RequestBuilder(rootUrl, companiesUpdateProfile.PATH, 'put');
   if (params) {
     rb.body(params.body, 'application/*+json');
   }
 
-  return http.request(rb.build({ responseType: 'text', accept: '*/*', context })).pipe(
+  return http.request(
+    rb.build({ responseType: 'text', accept: '*/*', context })
+  ).pipe(
     filter((r: any): r is HttpResponse<any> => r instanceof HttpResponse),
     map((r: HttpResponse<any>) => {
       return (r as HttpResponse<any>).clone({ body: undefined }) as StrictHttpResponse<void>;
-    }),
+    })
   );
 }
 

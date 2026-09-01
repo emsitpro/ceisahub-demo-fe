@@ -11,26 +11,23 @@ import { UpdateBc20EntitasRequest } from '../../models/update-bc-20-entitas-requ
 
 export interface BcUpdateEntitas$Params {
   nomorAju: string;
-  body?: UpdateBc20EntitasRequest;
+      body?: UpdateBc20EntitasRequest
 }
 
-export function bcUpdateEntitas(
-  http: HttpClient,
-  rootUrl: string,
-  params: BcUpdateEntitas$Params,
-  context?: HttpContext,
-): Observable<StrictHttpResponse<void>> {
+export function bcUpdateEntitas(http: HttpClient, rootUrl: string, params: BcUpdateEntitas$Params, context?: HttpContext): Observable<StrictHttpResponse<void>> {
   const rb = new RequestBuilder(rootUrl, bcUpdateEntitas.PATH, 'put');
   if (params) {
-    rb.path('nomorAju', params.nomorAju, { style: 'simple' });
+    rb.path('nomorAju', params.nomorAju, {"style":"simple"});
     rb.body(params.body, 'application/*+json');
   }
 
-  return http.request(rb.build({ responseType: 'text', accept: '*/*', context })).pipe(
+  return http.request(
+    rb.build({ responseType: 'text', accept: '*/*', context })
+  ).pipe(
     filter((r: any): r is HttpResponse<any> => r instanceof HttpResponse),
     map((r: HttpResponse<any>) => {
       return (r as HttpResponse<any>).clone({ body: undefined }) as StrictHttpResponse<void>;
-    }),
+    })
   );
 }
 

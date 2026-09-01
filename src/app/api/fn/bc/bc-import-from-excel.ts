@@ -10,27 +10,24 @@ import { RequestBuilder } from '../../request-builder';
 import { ImportBc20FromExcelResponseApiResponse } from '../../models/import-bc-20-from-excel-response-api-response';
 
 export interface BcImportFromExcel$Params {
-  body?: {
-    file?: Blob;
-  };
+      body?: {
+'file'?: Blob;
+}
 }
 
-export function bcImportFromExcel(
-  http: HttpClient,
-  rootUrl: string,
-  params?: BcImportFromExcel$Params,
-  context?: HttpContext,
-): Observable<StrictHttpResponse<ImportBc20FromExcelResponseApiResponse>> {
+export function bcImportFromExcel(http: HttpClient, rootUrl: string, params?: BcImportFromExcel$Params, context?: HttpContext): Observable<StrictHttpResponse<ImportBc20FromExcelResponseApiResponse>> {
   const rb = new RequestBuilder(rootUrl, bcImportFromExcel.PATH, 'post');
   if (params) {
     rb.body(params.body, 'multipart/form-data');
   }
 
-  return http.request(rb.build({ responseType: 'json', accept: 'application/json', context })).pipe(
+  return http.request(
+    rb.build({ responseType: 'json', accept: 'application/json', context })
+  ).pipe(
     filter((r: any): r is HttpResponse<any> => r instanceof HttpResponse),
     map((r: HttpResponse<any>) => {
       return r as StrictHttpResponse<ImportBc20FromExcelResponseApiResponse>;
-    }),
+    })
   );
 }
 

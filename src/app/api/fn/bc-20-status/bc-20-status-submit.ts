@@ -14,23 +14,20 @@ export interface Bc20StatusSubmit$Params {
   isFinal?: boolean;
 }
 
-export function bc20StatusSubmit(
-  http: HttpClient,
-  rootUrl: string,
-  params: Bc20StatusSubmit$Params,
-  context?: HttpContext,
-): Observable<StrictHttpResponse<SubmitBc20ResponseApiResponse>> {
+export function bc20StatusSubmit(http: HttpClient, rootUrl: string, params: Bc20StatusSubmit$Params, context?: HttpContext): Observable<StrictHttpResponse<SubmitBc20ResponseApiResponse>> {
   const rb = new RequestBuilder(rootUrl, bc20StatusSubmit.PATH, 'post');
   if (params) {
-    rb.path('nomorAju', params.nomorAju, { style: 'simple' });
-    rb.query('isFinal', params.isFinal, { style: 'form' });
+    rb.path('nomorAju', params.nomorAju, {"style":"simple"});
+    rb.query('isFinal', params.isFinal, {"style":"form"});
   }
 
-  return http.request(rb.build({ responseType: 'json', accept: 'application/json', context })).pipe(
+  return http.request(
+    rb.build({ responseType: 'json', accept: 'application/json', context })
+  ).pipe(
     filter((r: any): r is HttpResponse<any> => r instanceof HttpResponse),
     map((r: HttpResponse<any>) => {
       return r as StrictHttpResponse<SubmitBc20ResponseApiResponse>;
-    }),
+    })
   );
 }
 

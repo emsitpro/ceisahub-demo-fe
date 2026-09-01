@@ -13,27 +13,24 @@ import { Bc20DetailSpesifikasiKhususResponseApiResponse } from '../../models/bc-
 export interface BcAddDetailSpecialSpec$Params {
   nomorAju: string;
   seri: number;
-  body?: Bc20DetailSpekKhususRequest;
+      body?: Bc20DetailSpekKhususRequest
 }
 
-export function bcAddDetailSpecialSpec(
-  http: HttpClient,
-  rootUrl: string,
-  params: BcAddDetailSpecialSpec$Params,
-  context?: HttpContext,
-): Observable<StrictHttpResponse<Bc20DetailSpesifikasiKhususResponseApiResponse>> {
+export function bcAddDetailSpecialSpec(http: HttpClient, rootUrl: string, params: BcAddDetailSpecialSpec$Params, context?: HttpContext): Observable<StrictHttpResponse<Bc20DetailSpesifikasiKhususResponseApiResponse>> {
   const rb = new RequestBuilder(rootUrl, bcAddDetailSpecialSpec.PATH, 'post');
   if (params) {
-    rb.path('nomorAju', params.nomorAju, { style: 'simple' });
-    rb.path('seri', params.seri, { style: 'simple' });
+    rb.path('nomorAju', params.nomorAju, {"style":"simple"});
+    rb.path('seri', params.seri, {"style":"simple"});
     rb.body(params.body, 'application/*+json');
   }
 
-  return http.request(rb.build({ responseType: 'json', accept: 'application/json', context })).pipe(
+  return http.request(
+    rb.build({ responseType: 'json', accept: 'application/json', context })
+  ).pipe(
     filter((r: any): r is HttpResponse<any> => r instanceof HttpResponse),
     map((r: HttpResponse<any>) => {
       return r as StrictHttpResponse<Bc20DetailSpesifikasiKhususResponseApiResponse>;
-    }),
+    })
   );
 }
 

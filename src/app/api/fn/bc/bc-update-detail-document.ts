@@ -13,28 +13,25 @@ export interface BcUpdateDetailDocument$Params {
   nomorAju: string;
   seri: number;
   id: number;
-  body?: Bc20DetailDokumenRequest;
+      body?: Bc20DetailDokumenRequest
 }
 
-export function bcUpdateDetailDocument(
-  http: HttpClient,
-  rootUrl: string,
-  params: BcUpdateDetailDocument$Params,
-  context?: HttpContext,
-): Observable<StrictHttpResponse<void>> {
+export function bcUpdateDetailDocument(http: HttpClient, rootUrl: string, params: BcUpdateDetailDocument$Params, context?: HttpContext): Observable<StrictHttpResponse<void>> {
   const rb = new RequestBuilder(rootUrl, bcUpdateDetailDocument.PATH, 'put');
   if (params) {
-    rb.path('nomorAju', params.nomorAju, { style: 'simple' });
-    rb.path('seri', params.seri, { style: 'simple' });
-    rb.path('id', params.id, { style: 'simple' });
+    rb.path('nomorAju', params.nomorAju, {"style":"simple"});
+    rb.path('seri', params.seri, {"style":"simple"});
+    rb.path('id', params.id, {"style":"simple"});
     rb.body(params.body, 'application/*+json');
   }
 
-  return http.request(rb.build({ responseType: 'text', accept: '*/*', context })).pipe(
+  return http.request(
+    rb.build({ responseType: 'text', accept: '*/*', context })
+  ).pipe(
     filter((r: any): r is HttpResponse<any> => r instanceof HttpResponse),
     map((r: HttpResponse<any>) => {
       return (r as HttpResponse<any>).clone({ body: undefined }) as StrictHttpResponse<void>;
-    }),
+    })
   );
 }
 

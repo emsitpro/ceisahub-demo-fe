@@ -13,22 +13,19 @@ export interface BcGetByNomorAju$Params {
   nomorAju: string;
 }
 
-export function bcGetByNomorAju(
-  http: HttpClient,
-  rootUrl: string,
-  params: BcGetByNomorAju$Params,
-  context?: HttpContext,
-): Observable<StrictHttpResponse<Bc20DetailResponseApiResponse>> {
+export function bcGetByNomorAju(http: HttpClient, rootUrl: string, params: BcGetByNomorAju$Params, context?: HttpContext): Observable<StrictHttpResponse<Bc20DetailResponseApiResponse>> {
   const rb = new RequestBuilder(rootUrl, bcGetByNomorAju.PATH, 'get');
   if (params) {
-    rb.path('nomorAju', params.nomorAju, { style: 'simple' });
+    rb.path('nomorAju', params.nomorAju, {"style":"simple"});
   }
 
-  return http.request(rb.build({ responseType: 'json', accept: 'application/json', context })).pipe(
+  return http.request(
+    rb.build({ responseType: 'json', accept: 'application/json', context })
+  ).pipe(
     filter((r: any): r is HttpResponse<any> => r instanceof HttpResponse),
     map((r: HttpResponse<any>) => {
       return r as StrictHttpResponse<Bc20DetailResponseApiResponse>;
-    }),
+    })
   );
 }
 

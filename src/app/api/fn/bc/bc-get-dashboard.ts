@@ -14,23 +14,20 @@ export interface BcGetDashboard$Params {
   kodeKantor?: string;
 }
 
-export function bcGetDashboard(
-  http: HttpClient,
-  rootUrl: string,
-  params?: BcGetDashboard$Params,
-  context?: HttpContext,
-): Observable<StrictHttpResponse<Bc20DashboardResponseApiResponse>> {
+export function bcGetDashboard(http: HttpClient, rootUrl: string, params?: BcGetDashboard$Params, context?: HttpContext): Observable<StrictHttpResponse<Bc20DashboardResponseApiResponse>> {
   const rb = new RequestBuilder(rootUrl, bcGetDashboard.PATH, 'get');
   if (params) {
-    rb.query('year', params.year, { style: 'form' });
-    rb.query('kodeKantor', params.kodeKantor, { style: 'form' });
+    rb.query('year', params.year, {"style":"form"});
+    rb.query('kodeKantor', params.kodeKantor, {"style":"form"});
   }
 
-  return http.request(rb.build({ responseType: 'json', accept: 'application/json', context })).pipe(
+  return http.request(
+    rb.build({ responseType: 'json', accept: 'application/json', context })
+  ).pipe(
     filter((r: any): r is HttpResponse<any> => r instanceof HttpResponse),
     map((r: HttpResponse<any>) => {
       return r as StrictHttpResponse<Bc20DashboardResponseApiResponse>;
-    }),
+    })
   );
 }
 

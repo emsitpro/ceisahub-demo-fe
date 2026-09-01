@@ -15,24 +15,21 @@ export interface CompaniesListCompanies$Params {
   pageSize?: number;
 }
 
-export function companiesListCompanies(
-  http: HttpClient,
-  rootUrl: string,
-  params?: CompaniesListCompanies$Params,
-  context?: HttpContext,
-): Observable<StrictHttpResponse<CompanyListItemResponsePagedResponse>> {
+export function companiesListCompanies(http: HttpClient, rootUrl: string, params?: CompaniesListCompanies$Params, context?: HttpContext): Observable<StrictHttpResponse<CompanyListItemResponsePagedResponse>> {
   const rb = new RequestBuilder(rootUrl, companiesListCompanies.PATH, 'get');
   if (params) {
-    rb.query('status', params.status, { style: 'form' });
-    rb.query('page', params.page, { style: 'form' });
-    rb.query('pageSize', params.pageSize, { style: 'form' });
+    rb.query('status', params.status, {"style":"form"});
+    rb.query('page', params.page, {"style":"form"});
+    rb.query('pageSize', params.pageSize, {"style":"form"});
   }
 
-  return http.request(rb.build({ responseType: 'json', accept: 'application/json', context })).pipe(
+  return http.request(
+    rb.build({ responseType: 'json', accept: 'application/json', context })
+  ).pipe(
     filter((r: any): r is HttpResponse<any> => r instanceof HttpResponse),
     map((r: HttpResponse<any>) => {
       return r as StrictHttpResponse<CompanyListItemResponsePagedResponse>;
-    }),
+    })
   );
 }
 

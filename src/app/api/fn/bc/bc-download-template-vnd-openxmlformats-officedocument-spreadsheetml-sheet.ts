@@ -7,40 +7,25 @@ import { filter, map } from 'rxjs/operators';
 import { StrictHttpResponse } from '../../strict-http-response';
 import { RequestBuilder } from '../../request-builder';
 
+
 export interface BcDownloadTemplate$VndOpenxmlformatsOfficedocumentSpreadsheetmlSheet$Params {
   sample?: boolean;
 }
 
-export function bcDownloadTemplate$VndOpenxmlformatsOfficedocumentSpreadsheetmlSheet(
-  http: HttpClient,
-  rootUrl: string,
-  params?: BcDownloadTemplate$VndOpenxmlformatsOfficedocumentSpreadsheetmlSheet$Params,
-  context?: HttpContext,
-): Observable<StrictHttpResponse<Blob>> {
-  const rb = new RequestBuilder(
-    rootUrl,
-    bcDownloadTemplate$VndOpenxmlformatsOfficedocumentSpreadsheetmlSheet.PATH,
-    'get',
-  );
+export function bcDownloadTemplate$VndOpenxmlformatsOfficedocumentSpreadsheetmlSheet(http: HttpClient, rootUrl: string, params?: BcDownloadTemplate$VndOpenxmlformatsOfficedocumentSpreadsheetmlSheet$Params, context?: HttpContext): Observable<StrictHttpResponse<Blob>> {
+  const rb = new RequestBuilder(rootUrl, bcDownloadTemplate$VndOpenxmlformatsOfficedocumentSpreadsheetmlSheet.PATH, 'get');
   if (params) {
-    rb.query('sample', params.sample, { style: 'form' });
+    rb.query('sample', params.sample, {"style":"form"});
   }
 
-  return http
-    .request(
-      rb.build({
-        responseType: 'blob',
-        accept: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-        context,
-      }),
-    )
-    .pipe(
-      filter((r: any): r is HttpResponse<any> => r instanceof HttpResponse),
-      map((r: HttpResponse<any>) => {
-        return r as StrictHttpResponse<Blob>;
-      }),
-    );
+  return http.request(
+    rb.build({ responseType: 'blob', accept: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', context })
+  ).pipe(
+    filter((r: any): r is HttpResponse<any> => r instanceof HttpResponse),
+    map((r: HttpResponse<any>) => {
+      return r as StrictHttpResponse<Blob>;
+    })
+  );
 }
 
-bcDownloadTemplate$VndOpenxmlformatsOfficedocumentSpreadsheetmlSheet.PATH =
-  '/api/v1/bc20/import-template/download';
+bcDownloadTemplate$VndOpenxmlformatsOfficedocumentSpreadsheetmlSheet.PATH = '/api/v1/bc20/import-template/download';

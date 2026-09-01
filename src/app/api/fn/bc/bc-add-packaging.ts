@@ -12,26 +12,23 @@ import { Bc20KemasanResponseApiResponse } from '../../models/bc-20-kemasan-respo
 
 export interface BcAddPackaging$Params {
   nomorAju: string;
-  body?: Bc20KemasanRequest;
+      body?: Bc20KemasanRequest
 }
 
-export function bcAddPackaging(
-  http: HttpClient,
-  rootUrl: string,
-  params: BcAddPackaging$Params,
-  context?: HttpContext,
-): Observable<StrictHttpResponse<Bc20KemasanResponseApiResponse>> {
+export function bcAddPackaging(http: HttpClient, rootUrl: string, params: BcAddPackaging$Params, context?: HttpContext): Observable<StrictHttpResponse<Bc20KemasanResponseApiResponse>> {
   const rb = new RequestBuilder(rootUrl, bcAddPackaging.PATH, 'post');
   if (params) {
-    rb.path('nomorAju', params.nomorAju, { style: 'simple' });
+    rb.path('nomorAju', params.nomorAju, {"style":"simple"});
     rb.body(params.body, 'application/*+json');
   }
 
-  return http.request(rb.build({ responseType: 'json', accept: 'application/json', context })).pipe(
+  return http.request(
+    rb.build({ responseType: 'json', accept: 'application/json', context })
+  ).pipe(
     filter((r: any): r is HttpResponse<any> => r instanceof HttpResponse),
     map((r: HttpResponse<any>) => {
       return r as StrictHttpResponse<Bc20KemasanResponseApiResponse>;
-    }),
+    })
   );
 }
 

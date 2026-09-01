@@ -5,4 +5,6 @@ import { Bc20CostComponentItemsResponse } from '../models/bc-20-cost-component-i
 export interface Bc20CostComponentResponse {
   estimation?: Bc20CostComponentItemsResponse;
   fix?: Bc20CostComponentItemsResponse;
+  kodeAsuransi?: string | null;
+  kodeIncoterm?: string | null;
 }

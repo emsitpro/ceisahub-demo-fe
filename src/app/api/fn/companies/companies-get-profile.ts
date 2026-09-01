@@ -9,23 +9,21 @@ import { RequestBuilder } from '../../request-builder';
 
 import { CompanyProfileResponseApiResponse } from '../../models/company-profile-response-api-response';
 
-export interface CompaniesGetProfile$Params {}
+export interface CompaniesGetProfile$Params {
+}
 
-export function companiesGetProfile(
-  http: HttpClient,
-  rootUrl: string,
-  params?: CompaniesGetProfile$Params,
-  context?: HttpContext,
-): Observable<StrictHttpResponse<CompanyProfileResponseApiResponse>> {
+export function companiesGetProfile(http: HttpClient, rootUrl: string, params?: CompaniesGetProfile$Params, context?: HttpContext): Observable<StrictHttpResponse<CompanyProfileResponseApiResponse>> {
   const rb = new RequestBuilder(rootUrl, companiesGetProfile.PATH, 'get');
   if (params) {
   }
 
-  return http.request(rb.build({ responseType: 'json', accept: 'application/json', context })).pipe(
+  return http.request(
+    rb.build({ responseType: 'json', accept: 'application/json', context })
+  ).pipe(
     filter((r: any): r is HttpResponse<any> => r instanceof HttpResponse),
     map((r: HttpResponse<any>) => {
       return r as StrictHttpResponse<CompanyProfileResponseApiResponse>;
-    }),
+    })
   );
 }
 

@@ -13,22 +13,19 @@ export interface UsersGetUser$Params {
   id: number;
 }
 
-export function usersGetUser(
-  http: HttpClient,
-  rootUrl: string,
-  params: UsersGetUser$Params,
-  context?: HttpContext,
-): Observable<StrictHttpResponse<UserResponseApiResponse>> {
+export function usersGetUser(http: HttpClient, rootUrl: string, params: UsersGetUser$Params, context?: HttpContext): Observable<StrictHttpResponse<UserResponseApiResponse>> {
   const rb = new RequestBuilder(rootUrl, usersGetUser.PATH, 'get');
   if (params) {
-    rb.path('id', params.id, { style: 'simple' });
+    rb.path('id', params.id, {"style":"simple"});
   }
 
-  return http.request(rb.build({ responseType: 'json', accept: 'application/json', context })).pipe(
+  return http.request(
+    rb.build({ responseType: 'json', accept: 'application/json', context })
+  ).pipe(
     filter((r: any): r is HttpResponse<any> => r instanceof HttpResponse),
     map((r: HttpResponse<any>) => {
       return r as StrictHttpResponse<UserResponseApiResponse>;
-    }),
+    })
   );
 }
 

@@ -11,25 +11,22 @@ import { AuthResponseApiResponse } from '../../models/auth-response-api-response
 import { LoginRequest } from '../../models/login-request';
 
 export interface AuthLogin$Params {
-  body?: LoginRequest;
+      body?: LoginRequest
 }
 
-export function authLogin(
-  http: HttpClient,
-  rootUrl: string,
-  params?: AuthLogin$Params,
-  context?: HttpContext,
-): Observable<StrictHttpResponse<AuthResponseApiResponse>> {
+export function authLogin(http: HttpClient, rootUrl: string, params?: AuthLogin$Params, context?: HttpContext): Observable<StrictHttpResponse<AuthResponseApiResponse>> {
   const rb = new RequestBuilder(rootUrl, authLogin.PATH, 'post');
   if (params) {
     rb.body(params.body, 'application/*+json');
   }
 
-  return http.request(rb.build({ responseType: 'json', accept: 'application/json', context })).pipe(
+  return http.request(
+    rb.build({ responseType: 'json', accept: 'application/json', context })
+  ).pipe(
     filter((r: any): r is HttpResponse<any> => r instanceof HttpResponse),
     map((r: HttpResponse<any>) => {
       return r as StrictHttpResponse<AuthResponseApiResponse>;
-    }),
+    })
   );
 }
 

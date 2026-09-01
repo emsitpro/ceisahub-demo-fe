@@ -4,6 +4,6 @@
 export interface ViolationTarget {
   cell?: string | null;
   column?: string | null;
-  row?: number;
+  row?: number | null;
   sheet?: string | null;
 }

@@ -11,26 +11,23 @@ import { ChangePasswordRequest } from '../../models/change-password-request';
 
 export interface UsersChangePassword$Params {
   id: number;
-  body?: ChangePasswordRequest;
+      body?: ChangePasswordRequest
 }
 
-export function usersChangePassword(
-  http: HttpClient,
-  rootUrl: string,
-  params: UsersChangePassword$Params,
-  context?: HttpContext,
-): Observable<StrictHttpResponse<void>> {
+export function usersChangePassword(http: HttpClient, rootUrl: string, params: UsersChangePassword$Params, context?: HttpContext): Observable<StrictHttpResponse<void>> {
   const rb = new RequestBuilder(rootUrl, usersChangePassword.PATH, 'put');
   if (params) {
-    rb.path('id', params.id, { style: 'simple' });
+    rb.path('id', params.id, {"style":"simple"});
     rb.body(params.body, 'application/*+json');
   }
 
-  return http.request(rb.build({ responseType: 'text', accept: '*/*', context })).pipe(
+  return http.request(
+    rb.build({ responseType: 'text', accept: '*/*', context })
+  ).pipe(
     filter((r: any): r is HttpResponse<any> => r instanceof HttpResponse),
     map((r: HttpResponse<any>) => {
       return (r as HttpResponse<any>).clone({ body: undefined }) as StrictHttpResponse<void>;
-    }),
+    })
   );
 }
 

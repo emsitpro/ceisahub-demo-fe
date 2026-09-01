@@ -12,6 +12,5 @@ export interface Bc20ImportValidationProblemDetails {
   type?: string | null;
   violations?: Array<Violation> | null;
 
-  [key: string]:
-    Array<Violation> | null | ImportSummary | any | number | null | string | null | undefined;
+  [key: string]: Array<Violation> | null | ImportSummary | any | number | null | string | null | undefined;
 }

@@ -8,28 +8,22 @@ import { StrictHttpResponse } from '../../strict-http-response';
 import { RequestBuilder } from '../../request-builder';
 
 import { AuthResponseApiResponse } from '../../models/auth-response-api-response';
-import { RefreshTokenRequest } from '../../models/refresh-token-request';
 
 export interface AuthRefresh$Params {
-  body?: RefreshTokenRequest;
 }
 
-export function authRefresh(
-  http: HttpClient,
-  rootUrl: string,
-  params?: AuthRefresh$Params,
-  context?: HttpContext,
-): Observable<StrictHttpResponse<AuthResponseApiResponse>> {
+export function authRefresh(http: HttpClient, rootUrl: string, params?: AuthRefresh$Params, context?: HttpContext): Observable<StrictHttpResponse<AuthResponseApiResponse>> {
   const rb = new RequestBuilder(rootUrl, authRefresh.PATH, 'post');
   if (params) {
-    rb.body(params.body, 'application/*+json');
   }
 
-  return http.request(rb.build({ responseType: 'json', accept: 'application/json', context })).pipe(
+  return http.request(
+    rb.build({ responseType: 'json', accept: 'application/json', context })
+  ).pipe(
     filter((r: any): r is HttpResponse<any> => r instanceof HttpResponse),
     map((r: HttpResponse<any>) => {
       return r as StrictHttpResponse<AuthResponseApiResponse>;
-    }),
+    })
   );
 }
 

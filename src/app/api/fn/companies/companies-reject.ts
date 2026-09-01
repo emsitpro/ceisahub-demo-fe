@@ -11,26 +11,23 @@ import { RejectCompanyRequest } from '../../models/reject-company-request';
 
 export interface CompaniesReject$Params {
   companyId: number;
-  body?: RejectCompanyRequest;
+      body?: RejectCompanyRequest
 }
 
-export function companiesReject(
-  http: HttpClient,
-  rootUrl: string,
-  params: CompaniesReject$Params,
-  context?: HttpContext,
-): Observable<StrictHttpResponse<void>> {
+export function companiesReject(http: HttpClient, rootUrl: string, params: CompaniesReject$Params, context?: HttpContext): Observable<StrictHttpResponse<void>> {
   const rb = new RequestBuilder(rootUrl, companiesReject.PATH, 'put');
   if (params) {
-    rb.path('companyId', params.companyId, { style: 'simple' });
+    rb.path('companyId', params.companyId, {"style":"simple"});
     rb.body(params.body, 'application/*+json');
   }
 
-  return http.request(rb.build({ responseType: 'text', accept: '*/*', context })).pipe(
+  return http.request(
+    rb.build({ responseType: 'text', accept: '*/*', context })
+  ).pipe(
     filter((r: any): r is HttpResponse<any> => r instanceof HttpResponse),
     map((r: HttpResponse<any>) => {
       return (r as HttpResponse<any>).clone({ body: undefined }) as StrictHttpResponse<void>;
-    }),
+    })
   );
 }
 

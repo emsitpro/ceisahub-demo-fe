@@ -13,22 +13,19 @@ export interface BcGetCostComponent$Params {
   nomorAju: string;
 }
 
-export function bcGetCostComponent(
-  http: HttpClient,
-  rootUrl: string,
-  params: BcGetCostComponent$Params,
-  context?: HttpContext,
-): Observable<StrictHttpResponse<Bc20CostComponentResponseApiResponse>> {
+export function bcGetCostComponent(http: HttpClient, rootUrl: string, params: BcGetCostComponent$Params, context?: HttpContext): Observable<StrictHttpResponse<Bc20CostComponentResponseApiResponse>> {
   const rb = new RequestBuilder(rootUrl, bcGetCostComponent.PATH, 'get');
   if (params) {
-    rb.path('nomorAju', params.nomorAju, { style: 'simple' });
+    rb.path('nomorAju', params.nomorAju, {"style":"simple"});
   }
 
-  return http.request(rb.build({ responseType: 'json', accept: 'application/json', context })).pipe(
+  return http.request(
+    rb.build({ responseType: 'json', accept: 'application/json', context })
+  ).pipe(
     filter((r: any): r is HttpResponse<any> => r instanceof HttpResponse),
     map((r: HttpResponse<any>) => {
       return r as StrictHttpResponse<Bc20CostComponentResponseApiResponse>;
-    }),
+    })
   );
 }
 

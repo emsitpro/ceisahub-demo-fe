@@ -11,25 +11,22 @@ import { AuthResponseApiResponse } from '../../models/auth-response-api-response
 import { RegisterRequest } from '../../models/register-request';
 
 export interface UsersRegister$Params {
-  body?: RegisterRequest;
+      body?: RegisterRequest
 }
 
-export function usersRegister(
-  http: HttpClient,
-  rootUrl: string,
-  params?: UsersRegister$Params,
-  context?: HttpContext,
-): Observable<StrictHttpResponse<AuthResponseApiResponse>> {
+export function usersRegister(http: HttpClient, rootUrl: string, params?: UsersRegister$Params, context?: HttpContext): Observable<StrictHttpResponse<AuthResponseApiResponse>> {
   const rb = new RequestBuilder(rootUrl, usersRegister.PATH, 'post');
   if (params) {
     rb.body(params.body, 'application/*+json');
   }
 
-  return http.request(rb.build({ responseType: 'json', accept: 'application/json', context })).pipe(
+  return http.request(
+    rb.build({ responseType: 'json', accept: 'application/json', context })
+  ).pipe(
     filter((r: any): r is HttpResponse<any> => r instanceof HttpResponse),
     map((r: HttpResponse<any>) => {
       return r as StrictHttpResponse<AuthResponseApiResponse>;
-    }),
+    })
   );
 }
 

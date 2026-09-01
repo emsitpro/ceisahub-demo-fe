@@ -8,8 +8,6 @@ export interface AuthResponse {
   forcePasswordReset?: boolean;
   id?: number;
   lastName?: string | null;
-  refreshToken?: string | null;
-  refreshTokenExpiry?: string;
   role?: string | null;
   username?: string | null;
 }

@@ -12,26 +12,23 @@ import { Bc20DetailItemResponseApiResponse } from '../../models/bc-20-detail-ite
 
 export interface BcAddDetail$Params {
   nomorAju: string;
-  body?: Bc20BarangRequest;
+      body?: Bc20BarangRequest
 }
 
-export function bcAddDetail(
-  http: HttpClient,
-  rootUrl: string,
-  params: BcAddDetail$Params,
-  context?: HttpContext,
-): Observable<StrictHttpResponse<Bc20DetailItemResponseApiResponse>> {
+export function bcAddDetail(http: HttpClient, rootUrl: string, params: BcAddDetail$Params, context?: HttpContext): Observable<StrictHttpResponse<Bc20DetailItemResponseApiResponse>> {
   const rb = new RequestBuilder(rootUrl, bcAddDetail.PATH, 'post');
   if (params) {
-    rb.path('nomorAju', params.nomorAju, { style: 'simple' });
+    rb.path('nomorAju', params.nomorAju, {"style":"simple"});
     rb.body(params.body, 'application/*+json');
   }
 
-  return http.request(rb.build({ responseType: 'json', accept: 'application/json', context })).pipe(
+  return http.request(
+    rb.build({ responseType: 'json', accept: 'application/json', context })
+  ).pipe(
     filter((r: any): r is HttpResponse<any> => r instanceof HttpResponse),
     map((r: HttpResponse<any>) => {
       return r as StrictHttpResponse<Bc20DetailItemResponseApiResponse>;
-    }),
+    })
   );
 }
 

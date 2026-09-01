@@ -15,24 +15,21 @@ export interface BcGetDetails$Params {
   pageSize?: number;
 }
 
-export function bcGetDetails(
-  http: HttpClient,
-  rootUrl: string,
-  params: BcGetDetails$Params,
-  context?: HttpContext,
-): Observable<StrictHttpResponse<Bc20DetailItemResponsePagedResponse>> {
+export function bcGetDetails(http: HttpClient, rootUrl: string, params: BcGetDetails$Params, context?: HttpContext): Observable<StrictHttpResponse<Bc20DetailItemResponsePagedResponse>> {
   const rb = new RequestBuilder(rootUrl, bcGetDetails.PATH, 'get');
   if (params) {
-    rb.path('nomorAju', params.nomorAju, { style: 'simple' });
-    rb.query('page', params.page, { style: 'form' });
-    rb.query('pageSize', params.pageSize, { style: 'form' });
+    rb.path('nomorAju', params.nomorAju, {"style":"simple"});
+    rb.query('page', params.page, {"style":"form"});
+    rb.query('pageSize', params.pageSize, {"style":"form"});
   }
 
-  return http.request(rb.build({ responseType: 'json', accept: 'application/json', context })).pipe(
+  return http.request(
+    rb.build({ responseType: 'json', accept: 'application/json', context })
+  ).pipe(
     filter((r: any): r is HttpResponse<any> => r instanceof HttpResponse),
     map((r: HttpResponse<any>) => {
       return r as StrictHttpResponse<Bc20DetailItemResponsePagedResponse>;
-    }),
+    })
   );
 }
 

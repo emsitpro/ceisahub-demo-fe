@@ -12,27 +12,24 @@ import { Bc20KemasanRequest } from '../../models/bc-20-kemasan-request';
 export interface BcUpdatePackaging$Params {
   nomorAju: string;
   pubid: string;
-  body?: Bc20KemasanRequest;
+      body?: Bc20KemasanRequest
 }
 
-export function bcUpdatePackaging(
-  http: HttpClient,
-  rootUrl: string,
-  params: BcUpdatePackaging$Params,
-  context?: HttpContext,
-): Observable<StrictHttpResponse<void>> {
+export function bcUpdatePackaging(http: HttpClient, rootUrl: string, params: BcUpdatePackaging$Params, context?: HttpContext): Observable<StrictHttpResponse<void>> {
   const rb = new RequestBuilder(rootUrl, bcUpdatePackaging.PATH, 'put');
   if (params) {
-    rb.path('nomorAju', params.nomorAju, { style: 'simple' });
-    rb.path('pubid', params.pubid, { style: 'simple' });
+    rb.path('nomorAju', params.nomorAju, {"style":"simple"});
+    rb.path('pubid', params.pubid, {"style":"simple"});
     rb.body(params.body, 'application/*+json');
   }
 
-  return http.request(rb.build({ responseType: 'text', accept: '*/*', context })).pipe(
+  return http.request(
+    rb.build({ responseType: 'text', accept: '*/*', context })
+  ).pipe(
     filter((r: any): r is HttpResponse<any> => r instanceof HttpResponse),
     map((r: HttpResponse<any>) => {
       return (r as HttpResponse<any>).clone({ body: undefined }) as StrictHttpResponse<void>;
-    }),
+    })
   );
 }
 

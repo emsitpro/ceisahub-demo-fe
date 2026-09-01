@@ -17,26 +17,23 @@ export interface AdminSearchCeisaLogs$Params {
   pageSize?: number;
 }
 
-export function adminSearchCeisaLogs(
-  http: HttpClient,
-  rootUrl: string,
-  params?: AdminSearchCeisaLogs$Params,
-  context?: HttpContext,
-): Observable<StrictHttpResponse<CeisaApiLogResponsePagedResponse>> {
+export function adminSearchCeisaLogs(http: HttpClient, rootUrl: string, params?: AdminSearchCeisaLogs$Params, context?: HttpContext): Observable<StrictHttpResponse<CeisaApiLogResponsePagedResponse>> {
   const rb = new RequestBuilder(rootUrl, adminSearchCeisaLogs.PATH, 'get');
   if (params) {
-    rb.query('nomorAju', params.nomorAju, { style: 'form' });
-    rb.query('action', params.action, { style: 'form' });
-    rb.query('companyId', params.companyId, { style: 'form' });
-    rb.query('page', params.page, { style: 'form' });
-    rb.query('pageSize', params.pageSize, { style: 'form' });
+    rb.query('nomorAju', params.nomorAju, {"style":"form"});
+    rb.query('action', params.action, {"style":"form"});
+    rb.query('companyId', params.companyId, {"style":"form"});
+    rb.query('page', params.page, {"style":"form"});
+    rb.query('pageSize', params.pageSize, {"style":"form"});
   }
 
-  return http.request(rb.build({ responseType: 'json', accept: 'application/json', context })).pipe(
+  return http.request(
+    rb.build({ responseType: 'json', accept: 'application/json', context })
+  ).pipe(
     filter((r: any): r is HttpResponse<any> => r instanceof HttpResponse),
     map((r: HttpResponse<any>) => {
       return r as StrictHttpResponse<CeisaApiLogResponsePagedResponse>;
-    }),
+    })
   );
 }
 

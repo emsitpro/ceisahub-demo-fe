@@ -14,23 +14,20 @@ export interface BcGetStatusSummary$Params {
   kodeKantor?: string;
 }
 
-export function bcGetStatusSummary(
-  http: HttpClient,
-  rootUrl: string,
-  params?: BcGetStatusSummary$Params,
-  context?: HttpContext,
-): Observable<StrictHttpResponse<Bc20StatusSummaryResponseApiResponse>> {
+export function bcGetStatusSummary(http: HttpClient, rootUrl: string, params?: BcGetStatusSummary$Params, context?: HttpContext): Observable<StrictHttpResponse<Bc20StatusSummaryResponseApiResponse>> {
   const rb = new RequestBuilder(rootUrl, bcGetStatusSummary.PATH, 'get');
   if (params) {
-    rb.query('date', params.date, { style: 'form' });
-    rb.query('kodeKantor', params.kodeKantor, { style: 'form' });
+    rb.query('date', params.date, {"style":"form"});
+    rb.query('kodeKantor', params.kodeKantor, {"style":"form"});
   }
 
-  return http.request(rb.build({ responseType: 'json', accept: 'application/json', context })).pipe(
+  return http.request(
+    rb.build({ responseType: 'json', accept: 'application/json', context })
+  ).pipe(
     filter((r: any): r is HttpResponse<any> => r instanceof HttpResponse),
     map((r: HttpResponse<any>) => {
       return r as StrictHttpResponse<Bc20StatusSummaryResponseApiResponse>;
-    }),
+    })
   );
 }
 

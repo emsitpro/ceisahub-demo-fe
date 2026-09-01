@@ -11,26 +11,23 @@ import { UpdateBc20HeaderRequest } from '../../models/update-bc-20-header-reques
 
 export interface BcUpdateHeader$Params {
   nomorAju: string;
-  body?: UpdateBc20HeaderRequest;
+      body?: UpdateBc20HeaderRequest
 }
 
-export function bcUpdateHeader(
-  http: HttpClient,
-  rootUrl: string,
-  params: BcUpdateHeader$Params,
-  context?: HttpContext,
-): Observable<StrictHttpResponse<void>> {
+export function bcUpdateHeader(http: HttpClient, rootUrl: string, params: BcUpdateHeader$Params, context?: HttpContext): Observable<StrictHttpResponse<void>> {
   const rb = new RequestBuilder(rootUrl, bcUpdateHeader.PATH, 'put');
   if (params) {
-    rb.path('nomorAju', params.nomorAju, { style: 'simple' });
+    rb.path('nomorAju', params.nomorAju, {"style":"simple"});
     rb.body(params.body, 'application/*+json');
   }
 
-  return http.request(rb.build({ responseType: 'text', accept: '*/*', context })).pipe(
+  return http.request(
+    rb.build({ responseType: 'text', accept: '*/*', context })
+  ).pipe(
     filter((r: any): r is HttpResponse<any> => r instanceof HttpResponse),
     map((r: HttpResponse<any>) => {
       return (r as HttpResponse<any>).clone({ body: undefined }) as StrictHttpResponse<void>;
-    }),
+    })
   );
 }
 

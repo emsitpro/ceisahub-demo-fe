@@ -14,6 +14,8 @@ export interface UpsertBc20KomponenBiayaRequest {
   diskon?: number | null;
   garansi?: number | null;
   hargaInvoice?: number | null;
+  kodeAsuransi?: string | null;
+  kodeIncoterm?: string | null;
   komisiPenjualan?: number | null;
   pajakInternal?: number | null;
   pascaImpor?: number | null;

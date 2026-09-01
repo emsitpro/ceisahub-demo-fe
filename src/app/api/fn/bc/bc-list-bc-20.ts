@@ -22,30 +22,27 @@ export interface BcListBc20$Params {
   pageSize?: number;
 }
 
-export function bcListBc20(
-  http: HttpClient,
-  rootUrl: string,
-  params?: BcListBc20$Params,
-  context?: HttpContext,
-): Observable<StrictHttpResponse<Bc20ListItemResponsePagedResponse>> {
+export function bcListBc20(http: HttpClient, rootUrl: string, params?: BcListBc20$Params, context?: HttpContext): Observable<StrictHttpResponse<Bc20ListItemResponsePagedResponse>> {
   const rb = new RequestBuilder(rootUrl, bcListBc20.PATH, 'get');
   if (params) {
-    rb.query('kodeKantor', params.kodeKantor, { style: 'form' });
-    rb.query('status', params.status, { style: 'form' });
-    rb.query('tanggalMulai', params.tanggalMulai, { style: 'form' });
-    rb.query('tanggalAkhir', params.tanggalAkhir, { style: 'form' });
-    rb.query('searchNomorAju', params.searchNomorAju, { style: 'form' });
-    rb.query('sortBy', params.sortBy, { style: 'form' });
-    rb.query('sortDescending', params.sortDescending, { style: 'form' });
-    rb.query('page', params.page, { style: 'form' });
-    rb.query('pageSize', params.pageSize, { style: 'form' });
+    rb.query('kodeKantor', params.kodeKantor, {"style":"form"});
+    rb.query('status', params.status, {"style":"form"});
+    rb.query('tanggalMulai', params.tanggalMulai, {"style":"form"});
+    rb.query('tanggalAkhir', params.tanggalAkhir, {"style":"form"});
+    rb.query('searchNomorAju', params.searchNomorAju, {"style":"form"});
+    rb.query('sortBy', params.sortBy, {"style":"form"});
+    rb.query('sortDescending', params.sortDescending, {"style":"form"});
+    rb.query('page', params.page, {"style":"form"});
+    rb.query('pageSize', params.pageSize, {"style":"form"});
   }
 
-  return http.request(rb.build({ responseType: 'json', accept: 'application/json', context })).pipe(
+  return http.request(
+    rb.build({ responseType: 'json', accept: 'application/json', context })
+  ).pipe(
     filter((r: any): r is HttpResponse<any> => r instanceof HttpResponse),
     map((r: HttpResponse<any>) => {
       return r as StrictHttpResponse<Bc20ListItemResponsePagedResponse>;
-    }),
+    })
   );
 }
 

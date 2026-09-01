@@ -12,26 +12,23 @@ import { Bc20KontainerResponseApiResponse } from '../../models/bc-20-kontainer-r
 
 export interface BcAddContainer$Params {
   nomorAju: string;
-  body?: Bc20KontainerRequest;
+      body?: Bc20KontainerRequest
 }
 
-export function bcAddContainer(
-  http: HttpClient,
-  rootUrl: string,
-  params: BcAddContainer$Params,
-  context?: HttpContext,
-): Observable<StrictHttpResponse<Bc20KontainerResponseApiResponse>> {
+export function bcAddContainer(http: HttpClient, rootUrl: string, params: BcAddContainer$Params, context?: HttpContext): Observable<StrictHttpResponse<Bc20KontainerResponseApiResponse>> {
   const rb = new RequestBuilder(rootUrl, bcAddContainer.PATH, 'post');
   if (params) {
-    rb.path('nomorAju', params.nomorAju, { style: 'simple' });
+    rb.path('nomorAju', params.nomorAju, {"style":"simple"});
     rb.body(params.body, 'application/*+json');
   }
 
-  return http.request(rb.build({ responseType: 'json', accept: 'application/json', context })).pipe(
+  return http.request(
+    rb.build({ responseType: 'json', accept: 'application/json', context })
+  ).pipe(
     filter((r: any): r is HttpResponse<any> => r instanceof HttpResponse),
     map((r: HttpResponse<any>) => {
       return r as StrictHttpResponse<Bc20KontainerResponseApiResponse>;
-    }),
+    })
   );
 }
 

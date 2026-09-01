@@ -11,6 +11,8 @@ export type { AuthRevoke$Params as AuthRevoke$Params } from './fn/auth/auth-revo
 export { authRevoke as authRevoke } from './fn/auth/auth-revoke';
 export type { BcImportFromExcel$Params as BcImportFromExcel$Params } from './fn/bc/bc-import-from-excel';
 export { bcImportFromExcel as bcImportFromExcel } from './fn/bc/bc-import-from-excel';
+export type { BcValidateExcel$Params as BcValidateExcel$Params } from './fn/bc/bc-validate-excel';
+export { bcValidateExcel as bcValidateExcel } from './fn/bc/bc-validate-excel';
 export type { BcDownloadTemplate$VndOpenxmlformatsOfficedocumentSpreadsheetmlSheet$Params as BcDownloadTemplate$VndOpenxmlformatsOfficedocumentSpreadsheetmlSheet$Params } from './fn/bc/bc-download-template-vnd-openxmlformats-officedocument-spreadsheetml-sheet';
 export { bcDownloadTemplate$VndOpenxmlformatsOfficedocumentSpreadsheetmlSheet as bcDownloadTemplate$VndOpenxmlformatsOfficedocumentSpreadsheetmlSheet } from './fn/bc/bc-download-template-vnd-openxmlformats-officedocument-spreadsheetml-sheet';
 export type { BcDownloadTemplate$Json$Params as BcDownloadTemplate$Json$Params } from './fn/bc/bc-download-template-json';
@@ -103,8 +105,8 @@ export type { CompaniesRegisterCompany$Params as CompaniesRegisterCompany$Params
 export { companiesRegisterCompany as companiesRegisterCompany } from './fn/companies/companies-register-company';
 export type { CompaniesListCompanies$Params as CompaniesListCompanies$Params } from './fn/companies/companies-list-companies';
 export { companiesListCompanies as companiesListCompanies } from './fn/companies/companies-list-companies';
-export type { CompaniesGetCompany$Params as CompaniesGetCompany$Params } from './fn/companies/companies-get-company';
-export { companiesGetCompany as companiesGetCompany } from './fn/companies/companies-get-company';
+export type { CompaniesGetCompanyDetail$Params as CompaniesGetCompanyDetail$Params } from './fn/companies/companies-get-company-detail';
+export { companiesGetCompanyDetail as companiesGetCompanyDetail } from './fn/companies/companies-get-company-detail';
 export type { CompaniesGetProfile$Params as CompaniesGetProfile$Params } from './fn/companies/companies-get-profile';
 export { companiesGetProfile as companiesGetProfile } from './fn/companies/companies-get-profile';
 export type { CompaniesUpdateProfile$Params as CompaniesUpdateProfile$Params } from './fn/companies/companies-update-profile';
@@ -115,6 +117,10 @@ export type { CompaniesApprove$Params as CompaniesApprove$Params } from './fn/co
 export { companiesApprove as companiesApprove } from './fn/companies/companies-approve';
 export type { CompaniesReject$Params as CompaniesReject$Params } from './fn/companies/companies-reject';
 export { companiesReject as companiesReject } from './fn/companies/companies-reject';
+export type { ReferenceGetIncoterms$Params as ReferenceGetIncoterms$Params } from './fn/reference/reference-get-incoterms';
+export { referenceGetIncoterms as referenceGetIncoterms } from './fn/reference/reference-get-incoterms';
+export type { ReferenceGetInsuranceCodes$Params as ReferenceGetInsuranceCodes$Params } from './fn/reference/reference-get-insurance-codes';
+export { referenceGetInsuranceCodes as referenceGetInsuranceCodes } from './fn/reference/reference-get-insurance-codes';
 export type { UsersRegister$Params as UsersRegister$Params } from './fn/users/users-register';
 export { usersRegister as usersRegister } from './fn/users/users-register';
 export type { UsersGetUser$Params as UsersGetUser$Params } from './fn/users/users-get-user';

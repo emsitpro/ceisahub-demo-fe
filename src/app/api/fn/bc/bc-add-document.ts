@@ -12,26 +12,23 @@ import { Bc20DokumenResponseApiResponse } from '../../models/bc-20-dokumen-respo
 
 export interface BcAddDocument$Params {
   nomorAju: string;
-  body?: Bc20DokumenRequest;
+      body?: Bc20DokumenRequest
 }
 
-export function bcAddDocument(
-  http: HttpClient,
-  rootUrl: string,
-  params: BcAddDocument$Params,
-  context?: HttpContext,
-): Observable<StrictHttpResponse<Bc20DokumenResponseApiResponse>> {
+export function bcAddDocument(http: HttpClient, rootUrl: string, params: BcAddDocument$Params, context?: HttpContext): Observable<StrictHttpResponse<Bc20DokumenResponseApiResponse>> {
   const rb = new RequestBuilder(rootUrl, bcAddDocument.PATH, 'post');
   if (params) {
-    rb.path('nomorAju', params.nomorAju, { style: 'simple' });
+    rb.path('nomorAju', params.nomorAju, {"style":"simple"});
     rb.body(params.body, 'application/*+json');
   }
 
-  return http.request(rb.build({ responseType: 'json', accept: 'application/json', context })).pipe(
+  return http.request(
+    rb.build({ responseType: 'json', accept: 'application/json', context })
+  ).pipe(
     filter((r: any): r is HttpResponse<any> => r instanceof HttpResponse),
     map((r: HttpResponse<any>) => {
       return r as StrictHttpResponse<Bc20DokumenResponseApiResponse>;
-    }),
+    })
   );
 }
 
