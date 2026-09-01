@@ -1,0 +1,55 @@
+<div class="grid grid-cols-[1fr_320px] items-start gap-4">
+  <div
+    class="overflow-hidden rounded-[11px] border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow)]"
+  >
+    <div
+      class="border-b border-[var(--border)] px-4 py-[13px] text-[14px] font-bold text-[var(--text)]"
+    >
+      Pungutan
+    </div>
+    <div
+      class="grid grid-cols-[88px_repeat(6,1fr)] border-b border-[var(--border)] bg-[var(--surface-2)] px-4 py-[9px] text-[10.5px] font-semibold tracking-[.3px] text-[var(--text-3)]"
+    >
+      <div>JENIS</div>
+      @for (column of fasilitas; track column.code) {
+        <div class="text-right">{{ column.label }}</div>
+      }
+    </div>
+    @for (row of rows(); track row.name) {
+      <div
+        [class]="row.total ? 'bg-(--surface-2) font-bold' : 'font-medium'"
+        class="grid grid-cols-[88px_repeat(6,1fr)] border-b border-[var(--border)] px-4 py-3 text-[12.5px]"
+      >
+        <div>{{ row.name }}</div>
+        @for (value of row.values; track $index) {
+          <div
+            [class]="value === 0 ? 'text-(--text-3)' : 'text-(--text)'"
+            class="text-right font-mono"
+          >
+            {{ formatAmount(value) }}
+          </div>
+        }
+      </div>
+    }
+  </div>
+
+  <div
+    class="rounded-[11px] border border-[var(--border)] bg-[var(--surface)] p-4 shadow-[var(--shadow)]"
+  >
+    <div class="mb-3 text-[13.5px] font-bold text-[var(--text)]">Ringkasan</div>
+    @for (row of ringkasan(); track row.label) {
+      <div class="flex items-baseline justify-between border-b border-[var(--border)] py-2">
+        <span class="text-[12.5px] text-[var(--text-2)]">{{ row.label }}</span>
+        <span
+          [class]="row.strong ? 'font-bold text-(--brand-strong)' : 'font-medium text-(--text)'"
+          class="font-mono text-[13px]"
+        >
+          {{ row.value }}
+        </span>
+      </div>
+    }
+    <div class="mt-3.5 text-[11.5px] leading-relaxed text-[var(--text-3)]">
+      Nilai dihitung ulang otomatis setiap kali data Barang atau Transaksi berubah.
+    </div>
+  </div>
+</div>

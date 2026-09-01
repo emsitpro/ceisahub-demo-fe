@@ -16,7 +16,6 @@ export const EMPTY_BC20_FILTER: Bc20Filter = {
   status: '',
 };
 
-
 export function bc20QueryToFilter(query: Bc20ListQuery): Bc20Filter {
   return {
     searchNomorAju: query.searchNomorAju ?? '',
@@ -26,7 +25,6 @@ export function bc20QueryToFilter(query: Bc20ListQuery): Bc20Filter {
     status: query.status ?? '',
   };
 }
-
 
 export function activeFilterCount(query: Bc20ListQuery): number {
   const set = (value: string | undefined): boolean => !!value?.trim();

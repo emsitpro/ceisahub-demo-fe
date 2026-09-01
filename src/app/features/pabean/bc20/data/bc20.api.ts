@@ -12,6 +12,16 @@ import type {
   Bc20StatusSummaryQuery,
 } from '../models/bc20-dashboard.model';
 import type { Bc20ImportReport, Bc20ImportResult } from '../models/bc20-import.model';
+import type { Bc20CostComponentResponse } from '@api/models/bc-20-cost-component-response';
+import type { ReferenceCodeResponse } from '@api/models/reference-code-response';
+import type { Bc20DetailResponse } from '@api/models/bc-20-detail-response';
+import type { UpsertBc20KomponenBiayaRequest } from '@api/models/upsert-bc-20-komponen-biaya-request';
+
+export type Bc20ChildPath = 'documents' | 'packagings' | 'containers' | 'details';
+
+export type Bc20SectionPath = 'header' | 'entities' | 'carrier' | 'transaction' | 'declaration';
+
+export const CHILD_PAGE_SIZE = 20;
 
 @Injectable({ providedIn: 'root' })
 export class Bc20Api {
@@ -20,6 +30,56 @@ export class Bc20Api {
 
   list(query: Bc20ListQuery): Observable<PagedResponse<Bc20ListItem>> {
     return this._http.get<PagedResponse<Bc20ListItem>>(this._base, { params: toParams(query) });
+  }
+
+  detail(nomorAju: string): Observable<Bc20DetailResponse> {
+    return this._http
+      .get<{ data: Bc20DetailResponse }>(`${this._base}/${encodeURIComponent(nomorAju)}`)
+      .pipe(map((response) => response.data));
+  }
+
+  updateSection(nomorAju: string, path: Bc20SectionPath, body: object): Observable<void> {
+    return this._http.put<void>(`${this._base}/${encodeURIComponent(nomorAju)}/${path}`, body);
+  }
+
+  incoterms(): Observable<ReferenceCodeResponse[]> {
+    return this._reference('incoterms');
+  }
+
+  insuranceCodes(): Observable<ReferenceCodeResponse[]> {
+    return this._reference('insurance-codes');
+  }
+
+  private _reference(path: string): Observable<ReferenceCodeResponse[]> {
+    return this._http
+      .get<{ data: ReferenceCodeResponse[] }>(`${environment.apiBaseUrl}/api/v1/reference/${path}`)
+      .pipe(map((response) => response.data));
+  }
+
+  costComponent(nomorAju: string): Observable<Bc20CostComponentResponse> {
+    return this._http
+      .get<{
+        data: Bc20CostComponentResponse;
+      }>(`${this._base}/${encodeURIComponent(nomorAju)}/cost-component`)
+      .pipe(map((response) => response.data));
+  }
+
+  upsertCostComponent(
+    nomorAju: string,
+    body: UpsertBc20KomponenBiayaRequest,
+  ): Observable<Bc20CostComponentResponse> {
+    return this._http
+      .put<{
+        data: Bc20CostComponentResponse;
+      }>(`${this._base}/${encodeURIComponent(nomorAju)}/cost-component`, body)
+      .pipe(map((response) => response.data));
+  }
+
+  children<T>(nomorAju: string, path: Bc20ChildPath, page: number): Observable<PagedResponse<T>> {
+    return this._http.get<PagedResponse<T>>(
+      `${this._base}/${encodeURIComponent(nomorAju)}/${path}`,
+      { params: toParams({ page, pageSize: CHILD_PAGE_SIZE }) },
+    );
   }
 
   statusSummary(query: Bc20StatusSummaryQuery): Observable<Bc20StatusSummary> {

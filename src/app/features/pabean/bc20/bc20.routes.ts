@@ -7,10 +7,12 @@ export const routes: Routes = [
   },
   {
     path: 'upload',
+    data: { crumb: 'Upload Data' },
     loadComponent: () => import('./pages/upload/bc20-upload').then((m) => m.Bc20Upload),
   },
   {
     path: ':nomorAju',
-    loadComponent: () => import('@shared/ui/placeholder').then((m) => m.Placeholder),
+    data: { crumb: 'Perekaman Dokumen' },
+    loadComponent: () => import('./pages/detail/bc20-detail').then((m) => m.Bc20Detail),
   },
 ];

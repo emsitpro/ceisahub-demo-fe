@@ -51,7 +51,8 @@ describe('Auth', () => {
 
     const req = http.expectOne('/api/v1/auth/revoke');
     expect(req.request.headers.get('Authorization')).toBe('Bearer access-1');
-    expect(req.request.body).toEqual({ refreshToken: 'refresh-1' });
+    expect(req.request.body).toBeNull();
+    expect(req.request.withCredentials).toBe(true);
 
     expect(session.isAuthenticated()).toBe(false);
     req.flush(null);
@@ -82,8 +83,9 @@ describe('Auth', () => {
     service.refreshOnce().subscribe((r) => (second = r.accessToken));
 
     const req = http.expectOne('/api/v1/auth/refresh');
-    expect(req.request.body).toEqual({ refreshToken: 'refresh-1' });
-    req.flush(envelope(authWith({ accessToken: 'access-2', refreshToken: 'refresh-2' })));
+    expect(req.request.body).toBeNull();
+    expect(req.request.withCredentials).toBe(true);
+    req.flush(envelope(authWith({ accessToken: 'access-2' })));
 
     expect(first).toBe('access-2');
     expect(second).toBe('access-2');
@@ -96,12 +98,12 @@ describe('Auth', () => {
     service.refreshOnce().subscribe();
     http
       .expectOne('/api/v1/auth/refresh')
-      .flush(envelope(authWith({ accessToken: 'access-2', refreshToken: 'refresh-2' })));
+      .flush(envelope(authWith({ accessToken: 'access-2' })));
 
     service.refreshOnce().subscribe();
     const second = http.expectOne('/api/v1/auth/refresh');
-    expect(second.request.body).toEqual({ refreshToken: 'refresh-2' });
-    second.flush(envelope(authWith({ accessToken: 'access-3', refreshToken: 'refresh-3' })));
+    expect(second.request.body).toBeNull();
+    second.flush(envelope(authWith({ accessToken: 'access-3' })));
 
     expect(session.accessToken()).toBe('access-3');
   });

@@ -38,7 +38,7 @@ import { Session } from '@core/auth/session';
 import { isSuperAdmin, navFor } from './nav';
 import { NgxSonnerToaster } from 'ngx-sonner';
 import { Theme } from './theme';
-import { findActiveNav, isActivePath } from './active-route';
+import { findActiveNav, isActivePath, routeCrumb } from './active-route';
 import { HlmButtonImports } from '@spartan-ng/helm/button';
 
 @Component({
@@ -102,6 +102,14 @@ export class Shell {
     { initialValue: false },
   );
 
+  private readonly _routeCrumb = toSignal(
+    this._router.events.pipe(
+      filter((e) => e instanceof NavigationEnd),
+      map(() => routeCrumb(this._router.routerState.snapshot.root)),
+    ),
+    { initialValue: routeCrumb(this._router.routerState.snapshot.root) },
+  );
+
   protected readonly user = this._session.user;
 
   protected readonly nav = computed(() => navFor(this.user()?.role));
@@ -152,7 +160,10 @@ export class Shell {
   protected readonly crumbs = computed(() => {
     const active = this.active();
     if (!active) return ['Home'];
-    return active.child ? [active.item.label, active.child.label] : [active.item.label];
+
+    const base = active.child ? [active.item.label, active.child.label] : [active.item.label];
+    const crumb = this._routeCrumb();
+    return crumb ? [...base, crumb] : base;
   });
 
   protected readonly collapsed = computed(() => this.sidebar.state() === 'collapsed');

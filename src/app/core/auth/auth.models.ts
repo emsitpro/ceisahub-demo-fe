@@ -15,7 +15,4 @@ export interface AuthResponse {
 
   forcePasswordReset: boolean;
   accessToken: string;
-  refreshToken: string;
-  refreshTokenExpiry: string;
 }
-

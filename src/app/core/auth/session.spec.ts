@@ -80,7 +80,7 @@ describe('Session', () => {
   it('replaces tokens on renew without moving to the other storage', () => {
     const session = create();
     session.signIn(AUTH, false);
-    session.renew(authWith({ accessToken: 'access-2', refreshToken: 'refresh-2' }));
+    session.renew(authWith({ accessToken: 'access-2' }));
 
     expect(session.accessToken()).toBe('access-2');
     expect(tab.getItem('ceisahub-access-token')).toBe('access-2');

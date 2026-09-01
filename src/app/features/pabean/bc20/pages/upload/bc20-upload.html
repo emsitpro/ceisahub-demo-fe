@@ -68,9 +68,7 @@
         <div
           class="min-w-5 flex-1 rounded-full"
           [class]="
-            item.target === progressStep()
-              ? 'step-progress h-[3px]'
-              : 'h-px bg-[var(--border)]'
+            item.target === progressStep() ? 'step-progress h-[3px]' : 'h-px bg-[var(--border)]'
           "
         ></div>
       </div>
@@ -156,9 +154,7 @@
               class="rounded-[11px] border border-[var(--border)] bg-[var(--surface)] px-4 py-3.5 shadow-[var(--shadow)]"
             >
               <div class="mb-[7px] text-[12px] text-[var(--text-2)]">Baris terbaca</div>
-              <div
-                class="font-mono text-[25px] font-bold tracking-[-.6px] text-[var(--text)]"
-              >
+              <div class="font-mono text-[25px] font-bold tracking-[-.6px] text-[var(--text)]">
                 {{ formatQuantity(counts.totalRows) }}
               </div>
             </div>
@@ -226,9 +222,7 @@
           <div
             class="flex max-h-[43vh] flex-col overflow-hidden rounded-[11px] border border-border bg-(--surface) shadow-(--shadow)"
           >
-            <div
-              class="flex flex-none items-center gap-2.5 border-b border-border px-4 py-3.25"
-            >
+            <div class="flex flex-none items-center gap-2.5 border-b border-border px-4 py-3.25">
               <div class="text-[14px] font-bold text-[var(--text)]">Daftar Temuan</div>
               <div
                 class="rounded-[20px] bg-[var(--surface-3)] px-[7px] py-0.5 font-mono text-[11px] text-[var(--text-3)]"
@@ -335,9 +329,7 @@
         >
           ✓
         </div>
-        <div class="mb-1.5 text-[17px] font-bold text-[var(--text)]">
-          Dokumen berhasil dibuat
-        </div>
+        <div class="mb-1.5 text-[17px] font-bold text-[var(--text)]">Dokumen berhasil dibuat</div>
         <div class="mb-5 text-[13px] leading-normal text-[var(--text-2)]">
           Dokumen berhasil dibuat dengan status Draft dan nomor aju {{ result()?.nomorAju }}.
           @if (rejectedRows() > 0) {

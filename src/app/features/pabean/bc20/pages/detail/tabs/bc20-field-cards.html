@@ -1,0 +1,67 @@
+<div class="grid grid-cols-3 items-start gap-4" [formGroup]="form()">
+  @for (card of cards(); track card.title) {
+    <div
+      class="overflow-hidden rounded-[11px] border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow)]"
+    >
+      <div class="flex items-center gap-2 border-b border-[var(--border)] px-[15px] py-3">
+        <div class="text-[13.5px] font-bold text-[var(--text)]">{{ card.title }}</div>
+        <div class="flex-1"></div>
+        @if (card.action; as action) {
+          <button
+            type="button"
+            hlmBtn
+            variant="link"
+            (click)="actionClick.emit(card.title)"
+            class="h-auto p-0 text-[11.5px] font-semibold text-(--brand)"
+          >
+            {{ action }}
+          </button>
+        }
+      </div>
+      <div class="flex flex-col gap-[13px] px-[15px] py-3.5">
+        @for (f of card.fields; track f.label) {
+          <div>
+            <div class="mb-[5px] flex items-baseline gap-1.5">
+              <span class="text-[11.5px] font-semibold text-[var(--text-2)]">{{ f.label }}</span>
+              @if (f.required) {
+                <span class="text-[11px] text-(--danger)">*</span>
+              }
+              <div class="flex-1"></div>
+              @if (f.hint) {
+                <span class="text-[10.5px] text-[var(--text-3)]">{{ f.hint }}</span>
+              }
+            </div>
+
+            @if (f.control; as name) {
+              <input
+                hlmInput
+                [type]="f.kind === 'date' ? 'date' : f.kind === 'number' ? 'number' : 'text'"
+                [formControlName]="name"
+                [placeholder]="f.placeholder"
+                [attr.aria-label]="f.label"
+                [class]="
+                  (f.mono ? 'font-mono ' : '') +
+                  (errorFor(name) ? 'border-(--danger) ' : '') +
+                  'min-h-9 w-full rounded-[7px] px-[11px] py-2 text-[13px]'
+                "
+              />
+              @if (errorFor(name); as message) {
+                <div class="mt-1 text-[11px] text-(--danger)">{{ message }}</div>
+              }
+            } @else {
+              <div
+                class="flex min-h-9 items-center rounded-[7px] border border-[var(--border)] bg-[var(--surface-3)] px-[11px] py-2 text-[13px]"
+              >
+                <span
+                  [class]="f.mono ? 'font-mono' : ''"
+                  class="flex-1 break-words text-(--text)"
+                  >{{ f.value }}</span
+                >
+              </div>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  }
+</div>

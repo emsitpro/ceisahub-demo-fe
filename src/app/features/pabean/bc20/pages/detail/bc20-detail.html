@@ -1,0 +1,185 @@
+<div class="min-w-[1180px]" [(brnTabs)]="section">
+  <div class="sticky top-0 z-[15] border-b border-[var(--border)] bg-[var(--surface)] px-7 pt-4">
+    <div class="flex max-w-[1560px] items-start gap-[18px]">
+      <div class="min-w-0 flex-1">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <h1 class="text-[19px] font-bold tracking-[-.3px] text-[var(--text)]">
+            BC 2.0 — Pemberitahuan Impor Barang
+          </h1>
+          @if (doc.value()) {
+            <span
+              class="rounded-[20px] bg-(--surface-3) px-2.5 py-[3px] text-[11.5px] font-semibold text-(--text-2)"
+            >
+              {{ statusLabel() }}
+            </span>
+          }
+        </div>
+
+        <div class="mt-[7px] flex items-center gap-3.5 text-[12px] text-[var(--text-3)]">
+          <span class="font-mono text-(--text-2)">{{ nomorAju() }}</span>
+          @if (doc.value()?.namaImportir; as importir) {
+            <span>·</span>
+            <span>{{ importir }}</span>
+          }
+          @if (updatedLabel(); as updated) {
+            <span>·</span>
+            <span class="flex items-center gap-[5px] text-(--ok)">
+              <span class="h-[5px] w-[5px] rounded-full bg-(--ok)"></span>{{ updated }}
+            </span>
+          }
+        </div>
+      </div>
+
+      <div class="flex items-center gap-[9px] pt-0.5">
+        <button
+          type="button"
+          hlmBtn
+          variant="outline"
+          (click)="back()"
+          class="h-[34px] px-[13px] text-[12.5px] font-semibold text-[var(--text-2)]"
+        >
+          ← Kembali
+        </button>
+        <button
+          type="button"
+          disabled
+          hlmBtn
+          variant="outline"
+          title="Cetak dokumen belum tersedia"
+          class="h-[34px] px-[13px] text-[12.5px] font-semibold text-[var(--text-2)]"
+        >
+          ⎙ Cetak
+        </button>
+        <button
+          type="button"
+          hlmBtn
+          variant="secondary"
+          [disabled]="!session.canSave() || session.saving()"
+          [title]="
+            editable() ? 'Simpan bagian ini' : 'Dokumen tidak lagi bisa diubah pada status ini'
+          "
+          (click)="save()"
+          class="h-[34px] px-3.5 text-[12.5px] font-semibold text-[var(--text)]"
+        >
+          {{ session.saving() ? 'Menyimpan…' : 'Simpan' }}
+        </button>
+        <button
+          type="button"
+          disabled
+          hlmBtn
+          title="Pengiriman ke CEISA belum tersedia"
+          class="h-[34px] px-4 text-[12.5px] font-semibold shadow-[var(--shadow)]"
+        >
+          Kirim ke CEISA
+        </button>
+      </div>
+    </div>
+
+    <div brnTabsList class="mt-4 flex items-stretch justify-start">
+      @for (s of sections; track s.id) {
+        <button
+          [brnTabsTrigger]="s.id"
+          hlmBtn
+          variant="ghost"
+          [class]="
+            section() === s.id
+              ? 'bg-(--brand) font-semibold text-(--on-brand) hover:bg-(--brand)'
+              : 'bg-transparent font-[450] text-(--text-2)'
+          "
+          class="mb-2.5 h-auto shrink-0 gap-[7px] rounded-lg px-3.5 py-[9px] text-[12.5px] tracking-[-.1px] whitespace-nowrap"
+        >
+          {{ s.short }}
+        </button>
+      }
+    </div>
+  </div>
+
+  <div class="min-h-[calc(100vh-190px)] px-7 pt-4 pb-12">
+    @if (doc.isLoading()) {
+      <div class="flex justify-center py-24">
+        <hlm-spinner />
+      </div>
+    } @else if (errorMessage()) {
+      <hlm-empty class="py-20">
+        <hlm-empty-header>
+          <div hlmEmptyTitle>Gagal memuat dokumen</div>
+          <p hlmEmptyDescription>{{ errorMessage() }}</p>
+        </hlm-empty-header>
+        <hlm-empty-content>
+          <button
+            type="button"
+            hlmBtn
+            size="lg"
+            (click)="reload()"
+            class="px-4 text-[13px] font-semibold"
+          >
+            Coba lagi
+          </button>
+        </hlm-empty-content>
+      </hlm-empty>
+    } @else if (doc.value(); as doc) {
+      @if (!editable()) {
+        <div
+          class="mb-4 flex items-center gap-2.5 rounded-[9px] border border-[var(--border)] bg-[var(--surface-2)] px-3.5 py-[11px] text-[12.5px] font-medium text-[var(--text-2)]"
+        >
+          <span>🔒</span>
+          <span>
+            Dokumen berstatus {{ statusLabel() }} — sudah dikirim ke CEISA dan tidak bisa diubah.
+          </span>
+        </div>
+      }
+      @for (s of sections; track s.id) {
+        <div [brnTabsContent]="s.id" class="outline-none">
+          @if (section() === s.id) {
+            @switch (s.id) {
+              @case ('header') {
+                <app-bc20-header-tab [doc]="doc" (saved)="reload()" />
+              }
+              @case ('entitas') {
+                <app-bc20-entitas-tab [doc]="doc" (saved)="reload()" />
+              }
+              @case ('dokumen') {
+                <app-bc20-dokumen-tab [nomorAju]="nomorAju()" />
+              }
+              @case ('pengangkut') {
+                <app-bc20-pengangkut-tab [doc]="doc" (saved)="reload()" />
+              }
+              @case ('kemasan') {
+                <app-bc20-kemasan-tab [nomorAju]="nomorAju()" />
+              }
+              @case ('transaksi') {
+                <app-bc20-transaksi-tab [doc]="doc" (saved)="reload()" />
+              }
+              @case ('barang') {
+                <app-bc20-barang-tab [nomorAju]="nomorAju()" />
+              }
+              @case ('pungutan') {
+                <app-bc20-pungutan-tab [doc]="doc" />
+              }
+              @case ('pernyataan') {
+                <app-bc20-pernyataan-tab [doc]="doc" (saved)="reload()" />
+              }
+            }
+          }
+        </div>
+      }
+
+      <div class="mt-[22px] flex items-center gap-2.5">
+        <div class="flex-1"></div>
+        <div class="text-[12px] text-[var(--text-3)]">
+          Bagian {{ sectionPosition() }} dari {{ sections.length }}
+        </div>
+        <button
+          type="button"
+          hlmBtn
+          variant="outline"
+          [disabled]="sectionPosition() === sections.length"
+          (click)="goNext()"
+          class="h-9 px-[15px] text-[12.5px] font-semibold"
+        >
+          Lanjut ke {{ nextSection().label }} →
+        </button>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,67 @@
+<div
+  class="overflow-hidden rounded-[11px] border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow)]"
+>
+  <div class="flex items-center gap-3 border-b border-[var(--border)] px-4 py-[13px]">
+    <div class="text-[14px] font-bold text-[var(--text)]">Barang</div>
+    @if (rows.value(); as paged) {
+      <div
+        class="rounded-[20px] bg-(--surface-3) px-[7px] py-0.5 font-mono text-[11px] text-(--text-3)"
+      >
+        {{ paged.meta.totalCount }}
+      </div>
+    }
+  </div>
+
+  @if (rows.isLoading()) {
+    <div class="flex justify-center py-14"><hlm-spinner /></div>
+  } @else if (rows.error()) {
+    <div class="px-4 py-[34px] text-center">
+      <div class="text-[13px] font-semibold text-[var(--text-2)]">Gagal memuat barang</div>
+      <button
+        type="button"
+        hlmBtn
+        variant="outline"
+        (click)="rows.reload()"
+        class="mt-3 h-8 px-3 text-[12.5px] font-semibold"
+      >
+        Coba lagi
+      </button>
+    </div>
+  } @else if (rows.value(); as paged) {
+    @if (paged.data.length === 0) {
+      <div class="px-4 py-[34px] text-center">
+        <div class="text-[13px] font-semibold text-[var(--text-2)]">Belum ada barang</div>
+      </div>
+    } @else {
+      <div
+        class="grid grid-cols-[40px_108px_1fr_150px_118px_72px] border-b border-[var(--border)] bg-[var(--surface-2)] px-4 py-[9px] text-[11px] font-semibold tracking-[.4px] text-[var(--text-3)]"
+      >
+        <div>#</div>
+        <div>HS</div>
+        <div>URAIAN</div>
+        <div class="text-right">NILAI PABEAN (IDR)</div>
+        <div class="text-right">JUMLAH</div>
+        <div>SATUAN</div>
+      </div>
+      @for (row of paged.data; track $index) {
+        <div
+          class="grid grid-cols-[40px_108px_1fr_150px_118px_72px] items-center border-b border-[var(--border)] px-4 py-[11px] text-[12.5px]"
+        >
+          <div class="font-mono text-(--text-3)">{{ row.seriBarang ?? $index + 1 }}</div>
+          <div class="font-mono text-(--brand)">{{ row.noHs ?? EMPTY }}</div>
+          <div class="truncate pr-2.5">{{ row.uraianBarang ?? EMPTY }}</div>
+          <div class="pr-2.5 text-right font-mono">{{ formatAmount(row.cifRupiah) }}</div>
+          <div class="pr-2.5 text-right font-mono text-(--text-2)">
+            {{ formatQuantity(row.jmlSatuan) }}
+          </div>
+          <div class="font-mono text-(--text-2)">{{ row.kodeSatuan ?? EMPTY }}</div>
+        </div>
+      }
+      <app-bc20-table-pager
+        [meta]="paged.meta"
+        [shown]="paged.data.length"
+        (pageChange)="page.set($event)"
+      />
+    }
+  }
+</div>

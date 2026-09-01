@@ -51,3 +51,9 @@ export function bc20StatusLabel(code: string | null | undefined): string {
   if (!code) return '—';
   return BC20_STATUS_LABELS[code] ?? code;
 }
+
+export const BC20_EDITABLE_STATUSES = ['000'] as const;
+
+export function isBc20Editable(code: string | null | undefined): boolean {
+  return !!code && (BC20_EDITABLE_STATUSES as readonly string[]).includes(code);
+}

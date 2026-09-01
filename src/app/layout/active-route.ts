@@ -1,3 +1,4 @@
+import type { ActivatedRouteSnapshot } from '@angular/router';
 import type { NavChild, NavGroup, NavItem } from './nav';
 
 export function isActivePath(url: string, link: string): boolean {
@@ -31,4 +32,15 @@ export function findActiveNav(nav: NavGroup[], url: string): ActiveNav | null {
   }
 
   return best;
+}
+
+export function routeCrumb(root: ActivatedRouteSnapshot | null): string | null {
+  let crumb: string | null = null;
+
+  for (let route = root; route; route = route.firstChild) {
+    const value = route.data['crumb'];
+    if (typeof value === 'string') crumb = value;
+  }
+
+  return crumb;
 }

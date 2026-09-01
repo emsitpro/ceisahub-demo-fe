@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { findActiveNav, isActivePath } from './active-route';
+import { findActiveNav, isActivePath, routeCrumb } from './active-route';
 import { ADMIN_NAV, TENANT_NAV, navFor } from './nav';
 
 describe('isActivePath', () => {
@@ -84,5 +84,32 @@ describe('navFor', () => {
     const active = findActiveNav(ADMIN_NAV, '/admin/perusahaan');
     expect(active?.item.label).toBe('Admin Panel');
     expect(active?.child?.label).toBe('Daftar Perusahaan');
+  });
+});
+
+describe('routeCrumb', () => {
+  const snapshot = (...crumbs: (string | undefined)[]) => {
+    let node: unknown = null;
+    for (const crumb of [...crumbs].reverse()) {
+      node = { data: crumb === undefined ? {} : { crumb }, firstChild: node };
+    }
+    return node as Parameters<typeof routeCrumb>[0];
+  };
+
+  it('returns nothing when no route carries a crumb', () => {
+    expect(routeCrumb(snapshot(undefined, undefined))).toBeNull();
+    expect(routeCrumb(null)).toBeNull();
+  });
+
+  it('reads the crumb of a lazily loaded leaf', () => {
+    expect(routeCrumb(snapshot(undefined, undefined, 'Upload Data'))).toBe('Upload Data');
+  });
+
+  it('lets the deepest crumb win', () => {
+    expect(routeCrumb(snapshot('BC 2.0', 'Perekaman Dokumen'))).toBe('Perekaman Dokumen');
+  });
+
+  it('keeps a parent crumb when the leaf has none', () => {
+    expect(routeCrumb(snapshot('Upload Data', undefined))).toBe('Upload Data');
   });
 });

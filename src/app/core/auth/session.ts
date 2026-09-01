@@ -2,8 +2,8 @@ import { DOCUMENT, Injectable, computed, inject, signal } from '@angular/core';
 import type { AuthResponse } from './auth.models';
 
 const ACCESS_KEY = 'ceisahub-access-token';
-const REFRESH_KEY = 'ceisahub-refresh-token';
 const USER_KEY = 'ceisahub-user';
+const LEGACY_REFRESH_KEY = 'ceisahub-refresh-token';
 
 export interface SessionUser {
   id: number;
@@ -22,11 +22,9 @@ export class Session {
   private readonly _sessionStore = this._window?.sessionStorage ?? null;
 
   private readonly _accessToken = signal<string | null>(this.read(ACCESS_KEY));
-  private readonly _refreshToken = signal<string | null>(this.read(REFRESH_KEY));
   private readonly _user = signal<SessionUser | null>(this.readUser());
 
   readonly accessToken = this._accessToken.asReadonly();
-  readonly refreshToken = this._refreshToken.asReadonly();
   readonly user = this._user.asReadonly();
   readonly isAuthenticated = computed(() => this._accessToken() !== null);
 
@@ -41,34 +39,29 @@ export class Session {
       forcePasswordReset: auth.forcePasswordReset,
     };
     this._accessToken.set(auth.accessToken);
-    this._refreshToken.set(auth.refreshToken);
     this._user.set(user);
 
     const store = remember ? this._local : this._sessionStore;
     this.clearStores();
     store?.setItem(ACCESS_KEY, auth.accessToken);
-    store?.setItem(REFRESH_KEY, auth.refreshToken);
     store?.setItem(USER_KEY, JSON.stringify(user));
   }
 
   renew(auth: AuthResponse): void {
     this._accessToken.set(auth.accessToken);
-    this._refreshToken.set(auth.refreshToken);
     const store = this._local?.getItem(ACCESS_KEY) ? this._local : this._sessionStore;
     store?.setItem(ACCESS_KEY, auth.accessToken);
-    store?.setItem(REFRESH_KEY, auth.refreshToken);
   }
 
   signOut(): void {
     this._accessToken.set(null);
-    this._refreshToken.set(null);
     this._user.set(null);
     this.clearStores();
   }
 
   private clearStores(): void {
     for (const store of [this._local, this._sessionStore]) {
-      for (const key of [ACCESS_KEY, REFRESH_KEY, USER_KEY]) store?.removeItem(key);
+      for (const key of [ACCESS_KEY, USER_KEY, LEGACY_REFRESH_KEY]) store?.removeItem(key);
     }
   }
 

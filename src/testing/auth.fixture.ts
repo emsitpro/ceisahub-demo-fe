@@ -9,8 +9,6 @@ export const AUTH: AuthResponse = {
   role: 'superadmin',
   forcePasswordReset: false,
   accessToken: 'access-1',
-  refreshToken: 'refresh-1',
-  refreshTokenExpiry: '2026-12-31T00:00:00Z',
 };
 
 export function authWith(overrides: Partial<AuthResponse>): AuthResponse {

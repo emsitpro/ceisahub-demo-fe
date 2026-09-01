@@ -60,7 +60,7 @@ export class Bc20List {
   });
 
   protected readonly filterOpen = signal(false);
-  
+
   protected readonly filter = computed(() => bc20QueryToFilter(this.query()));
 
   protected readonly activeFilters = computed(() => activeFilterCount(this.query()));

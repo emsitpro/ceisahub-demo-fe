@@ -48,7 +48,7 @@ describe('errorInterceptor', () => {
 
     backend
       .expectOne('/api/v1/auth/refresh')
-      .flush(envelope(authWith({ accessToken: 'access-2', refreshToken: 'refresh-2' })));
+      .flush(envelope(authWith({ accessToken: 'access-2' })));
 
     const replayed = backend.expectOne('/api/v1/bc20');
     expect(replayed.request.headers.get('Authorization')).toBe('Bearer access-2');
@@ -109,7 +109,7 @@ describe('errorInterceptor', () => {
 
     backend
       .expectOne('/api/v1/auth/refresh')
-      .flush(envelope(authWith({ accessToken: 'access-2', refreshToken: 'refresh-2' })));
+      .flush(envelope(authWith({ accessToken: 'access-2' })));
 
     backend.expectOne('/api/v1/bc20').flush('list');
     backend.expectOne('/api/v1/bc20/dashboard').flush('dashboard');
@@ -126,7 +126,7 @@ describe('errorInterceptor', () => {
     backend.expectOne('/api/v1/bc20').flush(null, { status: 401, statusText: 'Unauthorized' });
     backend
       .expectOne('/api/v1/auth/refresh')
-      .flush(envelope(authWith({ accessToken: 'access-2', refreshToken: 'refresh-2' })));
+      .flush(envelope(authWith({ accessToken: 'access-2' })));
     backend.expectOne('/api/v1/bc20').flush(null, { status: 400, statusText: 'Bad Request' });
 
     expect(status).toBe(400);
@@ -142,7 +142,7 @@ describe('errorInterceptor', () => {
     backend.expectOne('/api/v1/bc20').flush(null, { status: 401, statusText: 'Unauthorized' });
     backend
       .expectOne('/api/v1/auth/refresh')
-      .flush(envelope(authWith({ accessToken: 'access-2', refreshToken: 'refresh-2' })));
+      .flush(envelope(authWith({ accessToken: 'access-2' })));
     backend.expectOne('/api/v1/bc20').flush(null, { status: 401, statusText: 'Unauthorized' });
 
     expect(session.isAuthenticated()).toBe(false);

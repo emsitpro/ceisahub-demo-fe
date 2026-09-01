@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { Observable, finalize, map, shareReplay, throwError } from 'rxjs';
+import { Observable, finalize, map, shareReplay } from 'rxjs';
 import { environment } from '@env';
 import { Session } from './session';
 import type { ApiResponse, AuthResponse } from './auth.models';
@@ -13,7 +13,11 @@ export class Auth {
 
   login(email: string, password: string, remember: boolean): Observable<AuthResponse> {
     return this._http
-      .post<ApiResponse<AuthResponse>>(`${this._base}/login`, { email, password })
+      .post<ApiResponse<AuthResponse>>(
+        `${this._base}/login`,
+        { email, password },
+        { withCredentials: true },
+      )
       .pipe(
         map((res) => {
           this._session.signIn(res.data, remember);
@@ -22,9 +26,9 @@ export class Auth {
       );
   }
 
-  refresh(refreshToken: string): Observable<AuthResponse> {
+  refresh(): Observable<AuthResponse> {
     return this._http
-      .post<ApiResponse<AuthResponse>>(`${this._base}/refresh`, { refreshToken })
+      .post<ApiResponse<AuthResponse>>(`${this._base}/refresh`, null, { withCredentials: true })
       .pipe(
         map((res) => {
           this._session.renew(res.data);
@@ -38,10 +42,7 @@ export class Auth {
   refreshOnce(): Observable<AuthResponse> {
     if (this._inFlight) return this._inFlight;
 
-    const refreshToken = this._session.refreshToken();
-    if (!refreshToken) return throwError(() => new Error('No refresh token'));
-
-    this._inFlight = this.refresh(refreshToken).pipe(
+    this._inFlight = this.refresh().pipe(
       finalize(() => (this._inFlight = null)),
       shareReplay({ bufferSize: 1, refCount: false }),
     );
@@ -49,13 +50,11 @@ export class Auth {
   }
 
   signOut(): void {
-    const refreshToken = this._session.refreshToken();
-    if (refreshToken) {
-      this._http.post<void>(`${this._base}/revoke`, { refreshToken }).subscribe({
-        error: () => {},
-      });
+    if (this._session.isAuthenticated()) {
+      this._http
+        .post<void>(`${this._base}/revoke`, null, { withCredentials: true })
+        .subscribe({ error: () => {} });
     }
     this._session.signOut();
   }
 }
-

@@ -21,13 +21,20 @@ function violation(partial: Partial<Violation> & { code: string; row?: number })
     target:
       row === undefined
         ? null
-        : { sheet: rest.target?.sheet ?? 'Barang', cell: `C${row}`, column: rest.field ?? 'Kode Satuan', row },
+        : {
+            sheet: rest.target?.sheet ?? 'Barang',
+            cell: `C${row}`,
+            column: rest.field ?? 'Kode Satuan',
+            row,
+          },
   };
 }
 
 describe('groupViolations', () => {
   it('collapses one rule into one row with a count and four sample rows', () => {
-    const violations = [12, 19, 27, 31, 44, 58].map((row) => violation({ code: 'InvalidUnit', row }));
+    const violations = [12, 19, 27, 31, 44, 58].map((row) =>
+      violation({ code: 'InvalidUnit', row }),
+    );
 
     expect(groupViolations(violations)).toEqual([
       {
@@ -81,7 +88,13 @@ describe('groupViolations', () => {
 
   it('still shows a violation that has no target at all', () => {
     const groups = groupViolations([
-      { code: 'EmptyItems', field: '', message: 'Sheet Barang kosong', severity: 'Error', target: null },
+      {
+        code: 'EmptyItems',
+        field: '',
+        message: 'Sheet Barang kosong',
+        severity: 'Error',
+        target: null,
+      },
     ]);
 
     expect(groups[0]).toMatchObject({ sheet: '—', column: '—', rows: '—', count: 1 });
@@ -103,7 +116,11 @@ describe('groupViolations', () => {
 });
 
 describe('importTally', () => {
-  const report = (violations: Violation[], totalRows: number, totalWarnings: number): Bc20ImportReport => ({
+  const report = (
+    violations: Violation[],
+    totalRows: number,
+    totalWarnings: number,
+  ): Bc20ImportReport => ({
     isValid: violations.every((v) => v.severity !== 'Error'),
     violations,
     summary: {
@@ -149,7 +166,9 @@ describe('importTally', () => {
 
 describe('sheetState', () => {
   it('reports errors ahead of warnings', () => {
-    expect(sheetState({ name: 'Barang', rowCount: 1000, errorCount: 700, warningCount: 3 })).toEqual({
+    expect(
+      sheetState({ name: 'Barang', rowCount: 1000, errorCount: 700, warningCount: 3 }),
+    ).toEqual({
       label: '700 Tidak Valid',
       tone: 'danger',
     });
@@ -179,8 +198,7 @@ describe('formatFileSize', () => {
 });
 
 describe('fileRejection', () => {
-  const fileOf = (name: string, size: number): File =>
-    ({ name, size }) as File;
+  const fileOf = (name: string, size: number): File => ({ name, size }) as File;
 
   it('accepts an .xlsx under the limit', () => {
     expect(fileRejection(fileOf('PIB-MIDJOC-306.xlsx', 254_000))).toBeNull();
@@ -218,9 +236,7 @@ describe('importRejection', () => {
   });
 
   it('leaves a file-level 400 to the plain banner', () => {
-    expect(
-      importRejection(httpError(400, { title: 'Format berkas tidak dikenali.' })),
-    ).toBeNull();
+    expect(importRejection(httpError(400, { title: 'Format berkas tidak dikenali.' }))).toBeNull();
   });
 
   it('ignores a 422 whose violations came back empty', () => {
