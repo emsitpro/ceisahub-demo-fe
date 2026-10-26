@@ -99,7 +99,7 @@
                             <hlm-select-value />
                           </hlm-select-trigger>
                           <hlm-select-content *hlmSelectPortal="let ctx" class="max-h-[320px]">
-                            @for (option of incoterms.value() ?? []; track option.code) {
+                            @for (option of incotermOptions() ?? []; track option.code) {
                               <hlm-select-item [value]="option.code ?? ''" class="text-[12.5px]">
                                 {{ option.code }} — {{ option.name }}
                               </hlm-select-item>
@@ -117,7 +117,7 @@
                             <hlm-select-value />
                           </hlm-select-trigger>
                           <hlm-select-content *hlmSelectPortal="let ctx">
-                            @for (option of asuransiOptions.value() ?? []; track option.code) {
+                            @for (option of insuranceOptions() ?? []; track option.code) {
                               <hlm-select-item [value]="option.code ?? ''" class="text-[12.5px]">
                                 {{ option.code }} — {{ option.name }}
                               </hlm-select-item>

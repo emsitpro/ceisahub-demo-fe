@@ -95,11 +95,19 @@ export class Bc20CostComponentDialog {
     stream: () => this._api.insuranceCodes(),
   });
 
+  protected readonly incotermOptions = computed(() =>
+    this.incoterms.hasValue() ? this.incoterms.value() : undefined,
+  );
+
+  protected readonly insuranceOptions = computed(() =>
+    this.asuransiOptions.hasValue() ? this.asuransiOptions.value() : undefined,
+  );
+
   protected readonly incotermLabel = (code: string): string =>
-    referenceLabel(this.incoterms.value(), code);
+    referenceLabel(this.incotermOptions(), code);
 
   protected readonly asuransiLabel = (code: string): string =>
-    referenceLabel(this.asuransiOptions.value(), code);
+    referenceLabel(this.insuranceOptions(), code);
 
   protected readonly form = this._fb.nonNullable.group({
     ...(Object.fromEntries(ALL_FIELDS.map((f) => [f, this._fb.nonNullable.control('')])) as Record<
@@ -117,8 +125,12 @@ export class Bc20CostComponentDialog {
     stream: ({ params }) => this._api.costComponent(params),
   });
 
-  protected readonly fix = computed(() => this.data.value()?.fix ?? null);
-  protected readonly estimation = computed(() => this.data.value()?.estimation ?? null);
+  protected readonly dataValue = computed(() =>
+    this.data.hasValue() ? this.data.value() : undefined,
+  );
+
+  protected readonly fix = computed(() => this.dataValue()?.fix ?? null);
+  protected readonly estimation = computed(() => this.dataValue()?.estimation ?? null);
 
   private readonly _value = toSignal(this.form.valueChanges, {
     initialValue: this.form.getRawValue(),
@@ -213,7 +225,7 @@ export class Bc20CostComponentDialog {
       const fix = this.fix();
       const editable = this.editable();
 
-      const data = this.data.value();
+      const data = this.dataValue();
 
       this.form.reset(
         {

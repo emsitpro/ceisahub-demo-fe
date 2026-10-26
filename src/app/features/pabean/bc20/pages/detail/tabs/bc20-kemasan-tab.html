@@ -4,7 +4,7 @@
   >
     <div class="flex items-center gap-3 border-b border-[var(--border)] px-4 py-[13px]">
       <div class="text-[14px] font-bold text-[var(--text)]">Kemasan</div>
-      @if (kemasans.value(); as paged) {
+      @if (kemasans.hasValue() ? kemasans.value() : undefined; as paged) {
         <div
           class="rounded-[20px] bg-(--surface-3) px-[7px] py-0.5 font-mono text-[11px] text-(--text-3)"
         >
@@ -66,7 +66,7 @@
   >
     <div class="flex items-center gap-3 border-b border-[var(--border)] px-4 py-[13px]">
       <div class="text-[14px] font-bold text-[var(--text)]">Peti Kemas</div>
-      @if (kontainers.value(); as paged) {
+      @if (kontainers.hasValue() ? kontainers.value() : undefined; as paged) {
         <div
           class="rounded-[20px] bg-(--surface-3) px-[7px] py-0.5 font-mono text-[11px] text-(--text-3)"
         >

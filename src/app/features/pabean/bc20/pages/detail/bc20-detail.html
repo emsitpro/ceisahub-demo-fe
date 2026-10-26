@@ -6,7 +6,7 @@
           <h1 class="text-[19px] font-bold tracking-[-.3px] text-[var(--text)]">
             BC 2.0 — Pemberitahuan Impor Barang
           </h1>
-          @if (doc.value()) {
+          @if (docValue()) {
             <span
               class="rounded-[20px] bg-(--surface-3) px-2.5 py-[3px] text-[11.5px] font-semibold text-(--text-2)"
             >
@@ -17,7 +17,7 @@
 
         <div class="mt-[7px] flex items-center gap-3.5 text-[12px] text-[var(--text-3)]">
           <span class="font-mono text-(--text-2)">{{ nomorAju() }}</span>
-          @if (doc.value()?.namaImportir; as importir) {
+          @if (docValue()?.namaImportir; as importir) {
             <span>·</span>
             <span>{{ importir }}</span>
           }
@@ -75,19 +75,29 @@
       </div>
     </div>
 
-    <div brnTabsList class="mt-4 flex items-stretch justify-start">
+    <div brnTabsList class="relative mt-4 mb-3.5 flex gap-[3px] rounded-[12px] bg-(--surface-3) p-1">
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute top-1 bottom-1 rounded-[9px] bg-(--surface) shadow-[0_1px_3px_rgba(16,32,48,.14),0_0_0_1px_rgba(16,32,48,.04)]"
+        [style.left.px]="thumb().left"
+        [style.width.px]="thumb().width"
+        [style.opacity]="thumb().width ? 1 : 0"
+        [style.transition]="thumbTransition()"
+      ></div>
       @for (s of sections; track s.id) {
         <button
+          #sectionItem
           [brnTabsTrigger]="s.id"
           hlmBtn
           variant="ghost"
-          [class]="
-            section() === s.id
-              ? 'bg-(--brand) font-semibold text-(--on-brand) hover:bg-(--brand)'
-              : 'bg-transparent font-[450] text-(--text-2)'
-          "
-          class="mb-2.5 h-auto shrink-0 gap-[7px] rounded-lg px-3.5 py-[9px] text-[12.5px] tracking-[-.1px] whitespace-nowrap"
+          [class]="section() === s.id ? 'text-(--text)' : 'text-(--text-3)'"
+          class="relative z-[1] h-auto flex-auto gap-[5px] rounded-[9px] px-1.5 py-2 text-[12.5px] font-semibold whitespace-nowrap transition-colors duration-300 ease-[ease]"
         >
+          <ng-icon
+            [name]="s.icon"
+            [class]="section() === s.id ? 'text-(--brand)' : 'text-(--text-3)'"
+            class="text-[14px] transition-colors duration-300 ease-[ease]"
+          />
           {{ s.short }}
         </button>
       }
@@ -117,7 +127,7 @@
           </button>
         </hlm-empty-content>
       </hlm-empty>
-    } @else if (doc.value(); as doc) {
+    } @else if (docValue(); as doc) {
       @if (!editable()) {
         <div
           class="mb-4 flex items-center gap-2.5 rounded-[9px] border border-[var(--border)] bg-[var(--surface-2)] px-3.5 py-[11px] text-[12.5px] font-medium text-[var(--text-2)]"
