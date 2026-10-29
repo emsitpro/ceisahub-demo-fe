@@ -6,6 +6,7 @@ import {
   effect,
   inject,
   input,
+  linkedSignal,
   signal,
   viewChildren,
 } from '@angular/core';
@@ -89,10 +90,14 @@ export class Bc20Detail {
   protected readonly session = inject(Bc20EditSession);
 
   readonly nomorAju = input.required<string>();
+  readonly tab = input<string>();
 
   protected readonly sections = BC20_SECTIONS;
 
-  protected readonly section = signal(BC20_SECTIONS[0].id);
+  protected readonly section = linkedSignal(() => {
+    const tab = this.tab();
+    return tab && BC20_SECTIONS.some((s) => s.id === tab) ? tab : BC20_SECTIONS[0].id;
+  });
 
   protected readonly doc = rxResource({
     params: () => this.nomorAju(),

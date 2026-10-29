@@ -1,0 +1,611 @@
+@if (loading()) {
+  <div class="flex justify-center py-20"><hlm-spinner /></div>
+} @else if (errorMessage(); as message) {
+  <div class="px-7 py-20 text-center">
+    <div class="text-[13px] font-semibold text-(--text-2)">{{ message }}</div>
+    <button
+      type="button"
+      hlmBtn
+      variant="outline"
+      (click)="doc.reload(); item.reload()"
+      class="mt-3 h-8 px-3 text-[12.5px] font-semibold"
+    >
+      Coba lagi
+    </button>
+  </div>
+} @else {
+  <div class="px-7 pt-[22px] pb-12">
+    <div class="mb-[14px] flex items-center gap-3">
+      <button
+        type="button"
+        hlmBtn
+        variant="outline"
+        (click)="close()"
+        aria-label="Kembali"
+        class="h-[34px] w-[34px] rounded-[9px] p-0 text-[13px]"
+      >
+        ←
+      </button>
+      <div class="flex-1">
+        <h1 class="text-[19px] font-bold tracking-[-.3px] text-(--text)">
+          @if (seriNumber() === null) {
+            Barang baru
+          } @else {
+            Barang #{{ seriNumber() }}
+          }
+        </h1>
+        <div class="mt-[3px] text-[12px] text-(--text-3)">
+          <span class="font-mono">{{ nomorAju() }}</span>
+          @if (seriNumber() !== null && docValue()?.jmlBarang; as total) {
+            · {{ seriNumber() }} dari {{ total }} barang
+          }
+        </div>
+      </div>
+      <div class="flex gap-2">
+        <button
+          type="button"
+          hlmBtn
+          variant="ghost"
+          (click)="close()"
+          class="h-[34px] px-[13px] text-[12.5px] font-semibold text-(--text-2)"
+        >
+          Tutup
+        </button>
+        <button
+          type="button"
+          hlmBtn
+          variant="outline"
+          [disabled]="!editable() || saving()"
+          (click)="save(true)"
+          class="h-[34px] px-[13px] text-[12.5px] font-semibold text-(--text-2)"
+        >
+          Simpan &amp; Tambah Lagi
+        </button>
+        <button
+          type="button"
+          hlmBtn
+          [disabled]="!editable() || saving()"
+          (click)="save(false)"
+          class="h-[34px] px-4 text-[12.5px] font-semibold"
+        >
+          Simpan Barang
+        </button>
+      </div>
+    </div>
+
+    @if (cifMismatch(); as mismatch) {
+      <div
+        class="mb-4 flex items-center gap-2.5 rounded-[10px] border border-(--warn) bg-(--warn-soft) px-[14px] py-2.5 text-[12.5px] text-(--text)"
+      >
+        <span
+          class="flex h-[18px] w-[18px] flex-none items-center justify-center rounded-full bg-(--warn) text-[11px] font-bold text-white"
+          >!</span
+        >
+        <span class="flex-1">
+          CIF barang <b class="font-mono">{{ formatAmount(mismatch.barang) }}</b> belum sama dengan
+          CIF transaksi <b class="font-mono">{{ formatAmount(mismatch.transaksi) }}</b>. Selisih
+          ditutup oleh {{ mismatch.others }} barang lainnya.
+        </span>
+      </div>
+    }
+
+    <div class="grid grid-cols-[minmax(0,1fr)_300px] items-start gap-4" [formGroup]="form">
+      <div class="flex min-w-0 flex-col gap-4">
+        <div
+          data-bsec="klas"
+          class="rounded-[12px] border border-(--border) bg-(--surface) shadow-(--shadow)"
+        >
+          <div class="border-b border-(--border) px-[18px] py-[13px]">
+            <div class="text-[13.5px] font-bold text-(--text)">Klasifikasi</div>
+          </div>
+          <div class="grid grid-cols-3 gap-x-4 gap-y-[14px] p-[18px]">
+            <div class="col-span-3">
+              <div class="mb-[5px] flex min-h-[18px] items-center gap-1.5">
+                <span class="text-[11.5px] font-semibold text-(--text-2)">Pos Tarif / HS</span>
+                <span class="text-[11px] text-(--danger)">*</span>
+              </div>
+              <input
+                hlmInput
+                formControlName="noHs"
+                placeholder="3304.99.90"
+                aria-label="Pos Tarif / HS"
+                [class]="
+                  (errorFor('noHs') ? 'border-(--danger) ' : '') +
+                  'h-9 w-full rounded-[8px] px-[11px] font-mono text-[13px]'
+                "
+              />
+              @if (errorFor('noHs'); as message) {
+                <div class="mt-1 text-[11px] text-(--danger)">{{ message }}</div>
+              }
+            </div>
+            <div>
+              <div class="mb-[5px] text-[11.5px] font-semibold text-(--text-2)">Kode Barang</div>
+              <div
+                class="flex h-9 items-center rounded-[8px] border border-(--border) bg-(--surface-3) px-[11px] font-mono text-[13px] text-(--text-2)"
+              >
+                {{ barang()?.kodeBarang ?? EMPTY }}
+              </div>
+            </div>
+            <div class="col-span-2">
+              <div class="mb-[5px] text-[11.5px] font-semibold text-(--text-2)">
+                Pernyataan Lartas
+              </div>
+              <div
+                class="flex h-9 items-center rounded-[8px] border border-(--border) bg-(--surface-3) px-[11px] text-[13px] text-(--text-2)"
+              >
+                {{ barang()?.kategoriLartas || barang()?.flagLartas || EMPTY }}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          data-bsec="uraian"
+          class="rounded-[12px] border border-(--border) bg-(--surface) shadow-(--shadow)"
+        >
+          <div class="border-b border-(--border) px-[18px] py-[13px]">
+            <div class="text-[13.5px] font-bold text-(--text)">Uraian &amp; Spesifikasi</div>
+          </div>
+          <div class="grid grid-cols-2 gap-x-4 gap-y-[14px] p-[18px]">
+            <div class="col-span-2">
+              <div class="mb-[5px] flex min-h-[18px] items-center gap-1.5">
+                <span class="text-[11.5px] font-semibold text-(--text-2)">Uraian Barang</span>
+                <span class="text-[11px] text-(--danger)">*</span>
+              </div>
+              <textarea
+                hlmTextarea
+                formControlName="uraianBarang"
+                aria-label="Uraian Barang"
+                [class]="
+                  (errorFor('uraianBarang') ? 'border-(--danger) ' : '') +
+                  'min-h-[58px] w-full rounded-[8px] px-3 py-[9px] text-[13px] leading-[1.5]'
+                "
+              ></textarea>
+              @if (errorFor('uraianBarang'); as message) {
+                <div class="mt-1 text-[11px] text-(--danger)">{{ message }}</div>
+              }
+            </div>
+            <div>
+              <div class="mb-[5px] min-h-[18px] text-[11.5px] font-semibold text-(--text-2)">
+                Merk
+              </div>
+              <input
+                hlmInput
+                formControlName="merk"
+                aria-label="Merk"
+                class="h-9 w-full rounded-[8px] px-[11px] text-[13px]"
+              />
+            </div>
+            <div>
+              <div class="mb-[5px] min-h-[18px] text-[11.5px] font-semibold text-(--text-2)">
+                Tipe
+              </div>
+              <input
+                hlmInput
+                formControlName="tipe"
+                aria-label="Tipe"
+                class="h-9 w-full rounded-[8px] px-[11px] text-[13px]"
+              />
+            </div>
+            <div>
+              <div class="mb-[5px] min-h-[18px] text-[11.5px] font-semibold text-(--text-2)">
+                Ukuran
+              </div>
+              <div
+                class="flex h-9 items-center rounded-[8px] border border-(--border) bg-(--surface-3) px-[11px] text-[13px] text-(--text-2)"
+              >
+                {{ barang()?.ukuran ?? EMPTY }}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          data-bsec="qty"
+          class="rounded-[12px] border border-(--border) bg-(--surface) shadow-(--shadow)"
+        >
+          <div class="border-b border-(--border) px-[18px] py-[13px]">
+            <div class="text-[13.5px] font-bold text-(--text)">Jumlah, Kemasan &amp; Asal</div>
+          </div>
+          <div class="grid grid-cols-3 gap-x-4 gap-y-[14px] p-[18px]">
+            <div>
+              <div class="mb-[5px] flex min-h-[18px] items-center gap-1.5">
+                <span class="text-[11.5px] font-semibold text-(--text-2)">Kondisi Barang</span>
+                <span class="text-[11px] text-(--danger)">*</span>
+              </div>
+              <hlm-select
+                formControlName="flagBarangBaru"
+                placeholder="Pilih kondisi"
+                [itemToString]="kondisiLabel"
+                class="block w-full"
+              >
+                <hlm-select-trigger class="h-9 w-full rounded-[8px] text-[13px]">
+                  <hlm-select-value />
+                </hlm-select-trigger>
+                <hlm-select-content *hlmSelectPortal="let ctx" class="max-h-[320px]">
+                  @for (option of kondisiOptions() ?? []; track option.code) {
+                    <hlm-select-item [value]="option.code ?? ''" class="text-[12.5px]">
+                      {{ option.code }} — {{ option.name }}
+                    </hlm-select-item>
+                  }
+                </hlm-select-content>
+              </hlm-select>
+            </div>
+            <div>
+              <div class="mb-[5px] flex min-h-[18px] items-center gap-1.5">
+                <span class="text-[11.5px] font-semibold text-(--text-2)">Negara Asal</span>
+                <span class="text-[11px] text-(--danger)">*</span>
+              </div>
+              <hlm-select
+                formControlName="kdNegaraAsal"
+                placeholder="Pilih negara"
+                [itemToString]="negaraLabel"
+                class="block w-full"
+              >
+                <hlm-select-trigger class="h-9 w-full rounded-[8px] text-[13px]">
+                  <hlm-select-value />
+                </hlm-select-trigger>
+                <hlm-select-content *hlmSelectPortal="let ctx" class="max-h-[320px]">
+                  @for (option of negaraOptions() ?? []; track option.code) {
+                    <hlm-select-item [value]="option.code ?? ''" class="text-[12.5px]">
+                      {{ option.code }} — {{ option.name }}
+                    </hlm-select-item>
+                  }
+                </hlm-select-content>
+              </hlm-select>
+            </div>
+            <div>
+              <div class="mb-[5px] min-h-[18px] text-[11.5px] font-semibold text-(--text-2)">
+                Berat Bersih
+              </div>
+              <div
+                class="flex h-9 items-center gap-2 rounded-[8px] border border-(--border) bg-(--surface-3) px-[11px] text-[13px] text-(--text-2)"
+              >
+                <span class="flex-1 text-right font-mono">{{
+                  formatQuantity(barang()?.netto)
+                }}</span>
+                <span class="font-mono text-[11px] text-(--text-3)">KGM</span>
+              </div>
+            </div>
+            <div>
+              <div class="mb-[5px] flex min-h-[18px] items-center gap-1.5">
+                <span class="text-[11.5px] font-semibold text-(--text-2)">Jumlah Satuan</span>
+                <span class="text-[11px] text-(--danger)">*</span>
+              </div>
+              <input
+                hlmInput
+                type="number"
+                step="any"
+                formControlName="qty"
+                placeholder="0,0000"
+                aria-label="Jumlah Satuan"
+                [class]="
+                  (errorFor('qty') ? 'border-(--danger) ' : '') +
+                  'h-9 w-full rounded-[8px] px-[11px] text-right font-mono text-[13px]'
+                "
+              />
+              @if (errorFor('qty'); as message) {
+                <div class="mt-1 text-[11px] text-(--danger)">{{ message }}</div>
+              }
+            </div>
+            <div class="col-span-2">
+              <div class="mb-[5px] flex min-h-[18px] items-center gap-1.5">
+                <span class="text-[11.5px] font-semibold text-(--text-2)">Kode Satuan</span>
+                <span class="text-[11px] text-(--danger)">*</span>
+              </div>
+              <hlm-select
+                formControlName="kodeSatuan"
+                placeholder="Pilih satuan"
+                [itemToString]="satuanLabel"
+                class="block w-full"
+              >
+                <hlm-select-trigger class="h-9 w-full rounded-[8px] text-[13px]">
+                  <hlm-select-value />
+                </hlm-select-trigger>
+                <hlm-select-content *hlmSelectPortal="let ctx" class="max-h-[320px]">
+                  @for (option of satuanOptions() ?? []; track option.code) {
+                    <hlm-select-item [value]="option.code ?? ''" class="text-[12.5px]">
+                      {{ option.code }} — {{ option.name }}
+                    </hlm-select-item>
+                  }
+                </hlm-select-content>
+              </hlm-select>
+            </div>
+            <div>
+              <div class="mb-[5px] min-h-[18px] text-[11.5px] font-semibold text-(--text-2)">
+                Jumlah Kemasan
+              </div>
+              <div
+                class="flex h-9 items-center rounded-[8px] border border-(--border) bg-(--surface-3) px-[11px] text-[13px] text-(--text-2)"
+              >
+                <span class="flex-1 text-right font-mono">{{
+                  formatQuantity(barang()?.jmlKemasan)
+                }}</span>
+              </div>
+            </div>
+            <div class="col-span-2">
+              <div class="mb-[5px] min-h-[18px] text-[11.5px] font-semibold text-(--text-2)">
+                Jenis Kemasan
+              </div>
+              <div
+                class="flex h-9 items-center rounded-[8px] border border-(--border) bg-(--surface-3) px-[11px] text-[13px] text-(--text-2)"
+              >
+                {{ barang()?.jenisKemasan ?? EMPTY }}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          data-bsec="nilai"
+          class="rounded-[12px] border border-(--border) bg-(--surface) shadow-(--shadow)"
+        >
+          <div class="border-b border-(--border) px-[18px] py-[13px]">
+            <div class="text-[13.5px] font-bold text-(--text)">Nilai</div>
+            <div class="mt-0.5 text-[11.5px] text-(--text-3)">
+              Freight dan asuransi dibagi proporsional dari header transaksi
+            </div>
+          </div>
+          <div class="flex flex-col gap-4 p-[18px]">
+            <div class="grid grid-cols-3 gap-x-4 gap-y-[14px]">
+              <div>
+                <div class="mb-[5px] flex min-h-[18px] items-center gap-1.5">
+                  <span class="text-[11.5px] font-semibold text-(--text-2)">Harga Invoice</span>
+                  <span class="text-[11px] text-(--danger)">*</span>
+                  <div class="flex-1"></div>
+                  @if (invoiceHint(); as hint) {
+                    <span class="text-[10.5px] text-(--text-3)">{{ hint }}</span>
+                  }
+                </div>
+                <input
+                  hlmInput
+                  type="number"
+                  step="any"
+                  formControlName="nilaiBarang"
+                  placeholder="0,00"
+                  aria-label="Harga Invoice"
+                  [class]="
+                    (errorFor('nilaiBarang') ? 'border-(--danger) ' : '') +
+                    'h-9 w-full rounded-[8px] px-[11px] text-right font-mono text-[13px]'
+                  "
+                />
+                @if (errorFor('nilaiBarang'); as message) {
+                  <div class="mt-1 text-[11px] text-(--danger)">{{ message }}</div>
+                }
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 overflow-hidden rounded-[10px] border border-(--border)">
+              @for (cell of nilaiCalc(); track cell.label) {
+                <div [class]="cell.classes">
+                  <span class="text-[11px] text-(--text-3)">{{ cell.label }}</span>
+                  <span
+                    [class]="
+                      cell.highlight
+                        ? 'font-mono text-[14.5px] font-semibold text-(--brand)'
+                        : 'font-mono text-[13px] font-semibold text-(--text)'
+                    "
+                    >{{ cell.value }}</span
+                  >
+                </div>
+              }
+            </div>
+
+            <div class="grid grid-cols-3 items-end gap-x-4 gap-y-[14px]">
+              <div class="col-span-2">
+                <div class="mb-[5px] text-[11.5px] font-semibold text-(--text-2)">
+                  Metode Penentuan Nilai Pabean
+                </div>
+                <hlm-select
+                  formControlName="mtdPenentuanNilai"
+                  placeholder="Pilih metode"
+                  [itemToString]="metodeLabel"
+                  class="block w-full"
+                >
+                  <hlm-select-trigger class="h-9 w-full rounded-[8px] text-[13px]">
+                    <hlm-select-value />
+                  </hlm-select-trigger>
+                  <hlm-select-content *hlmSelectPortal="let ctx" class="max-h-[320px]">
+                    @for (option of metodeOptions() ?? []; track option.code) {
+                      <hlm-select-item [value]="option.code ?? ''" class="text-[12.5px]">
+                        {{ option.code }} — {{ option.name }}
+                      </hlm-select-item>
+                    }
+                  </hlm-select-content>
+                </hlm-select>
+              </div>
+              <div>
+                <div class="mb-[5px] text-[11.5px] font-semibold text-(--text-2)">
+                  Perbedaan Harga
+                </div>
+                <div class="inline-flex gap-[3px] rounded-[9px] bg-(--surface-3) p-[3px]">
+                  @for (option of perbedaanOptions; track option.value) {
+                    <button
+                      type="button"
+                      hlmBtn
+                      variant="ghost"
+                      [disabled]="!editable()"
+                      (click)="setPerbedaan(option.value)"
+                      [class]="
+                        (form.controls.statePerbedaanHarga.value === option.value
+                          ? 'bg-(--surface) text-(--text) shadow-[0_1px_3px_rgba(16,32,48,.14)] '
+                          : 'text-(--text-3) ') +
+                        'h-auto rounded-[7px] px-3 py-1.5 text-[12px] font-semibold'
+                      "
+                    >
+                      {{ option.label }}
+                    </button>
+                  }
+                </div>
+              </div>
+              @if (showAlasan()) {
+                <div class="col-span-2">
+                  <div class="mb-[5px] flex min-h-[18px] items-center gap-1.5">
+                    <span class="text-[11.5px] font-semibold text-(--text-2)">Alasan</span>
+                    <span class="text-[11px] text-(--danger)">*</span>
+                  </div>
+                  <hlm-select
+                    formControlName="alasanPenentuanNilai"
+                    placeholder="Pilih alasan tidak menggunakan Metode 1"
+                    [itemToString]="alasanLabel"
+                    class="block w-full"
+                  >
+                    <hlm-select-trigger
+                      [class]="
+                        (errorFor('alasanPenentuanNilai') ? 'border-(--danger) ' : '') +
+                        'h-9 w-full rounded-[8px] text-[13px]'
+                      "
+                    >
+                      <hlm-select-value />
+                    </hlm-select-trigger>
+                    <hlm-select-content *hlmSelectPortal="let ctx" class="max-h-[320px]">
+                      @for (option of alasanOptions() ?? []; track option.code) {
+                        <hlm-select-item [value]="option.code ?? ''" class="text-[12.5px]">
+                          {{ option.code }} — {{ option.name }}
+                        </hlm-select-item>
+                      }
+                    </hlm-select-content>
+                  </hlm-select>
+                  @if (errorFor('alasanPenentuanNilai'); as message) {
+                    <div class="mt-1 text-[11px] text-(--danger)">{{ message }}</div>
+                  }
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+
+        <div
+          data-bsec="pungutan"
+          class="rounded-[12px] border border-(--border) bg-(--surface) shadow-(--shadow)"
+        >
+          <div class="border-b border-(--border) px-[18px] py-[13px]">
+            <div class="text-[13.5px] font-bold text-(--text)">Tarif &amp; Fasilitas</div>
+            <div class="mt-0.5 text-[11.5px] text-(--text-3)">
+              Terisi dari pos tarif; fasilitas "1 — Dibayar" mengunci persentase ke 100% ·
+              <span class="text-(--warn)">tidak dikembalikan API</span>
+            </div>
+          </div>
+          <div class="px-[18px] pt-1.5 pb-[18px]">
+            <div
+              class="grid grid-cols-[70px_minmax(0,1fr)_120px_minmax(0,1fr)_120px] gap-x-3 border-b border-(--border) bg-(--surface-2) px-3 py-[9px] text-[10.5px] font-semibold tracking-[.4px] text-(--text-3)"
+            >
+              <div>Pungutan</div>
+              <div>Jenis Tarif</div>
+              <div class="text-right">Tarif</div>
+              <div>Fasilitas</div>
+              <div class="text-right">% Fasilitas</div>
+            </div>
+            @for (row of tarifRows; track row.code) {
+              <div
+                class="grid grid-cols-[70px_minmax(0,1fr)_120px_minmax(0,1fr)_120px] items-center gap-x-3 border-b border-(--border) px-3 py-2.5"
+              >
+                <div class="text-[12.5px] font-bold text-(--text)">{{ row.code }}</div>
+                <div>
+                  @if (row.jenis; as jenis) {
+                    <input
+                      hlmInput
+                      [formControlName]="jenis"
+                      placeholder="1 — Advalorum"
+                      aria-label="Jenis Tarif"
+                      class="h-[34px] w-full rounded-[8px] px-2.5 text-[12.5px]"
+                    />
+                  }
+                </div>
+                <div>
+                  <input
+                    hlmInput
+                    type="number"
+                    step="any"
+                    [formControlName]="row.tarif"
+                    placeholder="0,00"
+                    [attr.aria-label]="'Tarif ' + row.code"
+                    class="h-[34px] w-full rounded-[8px] px-2.5 text-right font-mono text-[12.5px]"
+                  />
+                </div>
+                <div>
+                  <hlm-select
+                    [formControlName]="row.fasilitas"
+                    placeholder="Pilih fasilitas"
+                    [itemToString]="fasilitasLabel"
+                    class="block w-full"
+                  >
+                    <hlm-select-trigger class="h-[34px] w-full rounded-[8px] text-[12.5px]">
+                      <hlm-select-value />
+                    </hlm-select-trigger>
+                    <hlm-select-content *hlmSelectPortal="let ctx" class="max-h-[320px]">
+                      @for (option of fasilitasOptions() ?? []; track option.code) {
+                        <hlm-select-item [value]="option.code ?? ''" class="text-[12.5px]">
+                          {{ option.code }} — {{ option.name }}
+                        </hlm-select-item>
+                      }
+                    </hlm-select-content>
+                  </hlm-select>
+                </div>
+                <div>
+                  <input
+                    hlmInput
+                    type="number"
+                    step="any"
+                    [formControlName]="row.persen"
+                    placeholder="100"
+                    [attr.aria-label]="'Persen fasilitas ' + row.code"
+                    class="h-[34px] w-full rounded-[8px] bg-(--surface-3) px-2.5 text-right font-mono text-[12.5px]"
+                  />
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="sticky top-4 flex flex-col gap-[14px]">
+        <div
+          class="rounded-[12px] border border-(--border) bg-(--surface) p-2 shadow-(--shadow)"
+        >
+          @for (section of sections; track section.id) {
+            <button
+              type="button"
+              hlmBtn
+              variant="ghost"
+              (click)="scrollTo(section.id)"
+              class="h-auto w-full justify-start gap-2.5 rounded-[8px] px-2.5 py-2 text-[12.5px] font-medium text-(--text-2)"
+            >
+              <span class="h-1.5 w-1.5 flex-none rounded-full bg-(--border-strong)"></span>
+              <span class="flex-1 text-left">{{ section.label }}</span>
+            </button>
+          }
+        </div>
+        <div
+          class="rounded-[12px] border border-(--border) bg-(--surface) p-4 shadow-(--shadow)"
+        >
+          <div class="text-[13.5px] font-bold text-(--text)">Estimasi Pungutan</div>
+          <div class="mt-0.5 mb-2.5 text-[11.5px] text-(--text-3)">Dari nilai pabean barang ini</div>
+          @for (row of estimasi(); track row.label; let first = $first) {
+            <div
+              class="flex items-baseline justify-between py-[7px]"
+              [class]="first ? '' : 'border-t border-(--border)'"
+            >
+              <span
+                [class]="
+                  row.total
+                    ? 'text-[12.5px] font-bold text-(--text-2)'
+                    : 'text-[12.5px] font-medium text-(--text-2)'
+                "
+                >{{ row.label }}</span
+              >
+              <span
+                [class]="
+                  row.total
+                    ? 'font-mono text-[13px] font-bold text-(--brand)'
+                    : 'font-mono text-[13px] font-medium text-(--text)'
+                "
+                >{{ formatQuantity(row.value) }}</span
+              >
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+}

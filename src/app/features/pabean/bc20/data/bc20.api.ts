@@ -15,6 +15,9 @@ import type { Bc20ImportReport, Bc20ImportResult } from '../models/bc20-import.m
 import type { Bc20CostComponentResponse } from '@api/models/bc-20-cost-component-response';
 import type { ReferenceCodeResponse } from '@api/models/reference-code-response';
 import type { Bc20DetailResponse } from '@api/models/bc-20-detail-response';
+import type { Bc20BarangRequest } from '@api/models/bc-20-barang-request';
+import type { Bc20BarangResponse } from '@api/models/bc-20-barang-response';
+import type { Bc20DetailItemResponse } from '@api/models/bc-20-detail-item-response';
 import type { UpsertBc20KomponenBiayaRequest } from '@api/models/upsert-bc-20-komponen-biaya-request';
 
 export type Bc20ChildPath = 'documents' | 'packagings' | 'containers' | 'details';
@@ -40,6 +43,37 @@ export class Bc20Api {
 
   updateSection(nomorAju: string, path: Bc20SectionPath, body: object): Observable<void> {
     return this._http.put<void>(`${this._base}/${encodeURIComponent(nomorAju)}/${path}`, body);
+  }
+
+  barang(nomorAju: string, seri: number): Observable<Bc20BarangResponse> {
+    return this._http
+      .get<{
+        data: Bc20BarangResponse;
+      }>(`${this._base}/${encodeURIComponent(nomorAju)}/details/${seri}`)
+      .pipe(map((response) => response.data));
+  }
+
+  createBarang(nomorAju: string, body: Bc20BarangRequest): Observable<Bc20DetailItemResponse> {
+    return this._http
+      .post<{
+        data: Bc20DetailItemResponse;
+      }>(`${this._base}/${encodeURIComponent(nomorAju)}/details`, body)
+      .pipe(map((response) => response.data));
+  }
+
+  updateBarang(nomorAju: string, seri: number, body: Bc20BarangRequest): Observable<void> {
+    return this._http.put<void>(
+      `${this._base}/${encodeURIComponent(nomorAju)}/details/${seri}`,
+      body,
+    );
+  }
+
+  deleteBarang(nomorAju: string, seri: number): Observable<void> {
+    return this._http.delete<void>(`${this._base}/${encodeURIComponent(nomorAju)}/details/${seri}`);
+  }
+
+  codes(kind: string): Observable<ReferenceCodeResponse[]> {
+    return this._reference(kind);
   }
 
   incoterms(): Observable<ReferenceCodeResponse[]> {

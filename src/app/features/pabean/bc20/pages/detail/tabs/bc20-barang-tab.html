@@ -10,6 +10,16 @@
         {{ paged.meta.totalCount }}
       </div>
     }
+    <div class="flex-1"></div>
+    <button
+      type="button"
+      hlmBtn
+      [disabled]="!session.editable()"
+      (click)="add()"
+      class="h-8 px-[13px] text-[12.5px] font-semibold whitespace-nowrap"
+    >
+      + Tambah
+    </button>
   </div>
 
   @if (rows.isLoading()) {
@@ -34,7 +44,7 @@
       </div>
     } @else {
       <div
-        class="grid grid-cols-[40px_108px_1fr_150px_118px_72px] border-b border-[var(--border)] bg-[var(--surface-2)] px-4 py-[9px] text-[11px] font-semibold tracking-[.4px] text-[var(--text-3)]"
+        class="grid grid-cols-[40px_108px_1fr_150px_118px_72px_70px] border-b border-[var(--border)] bg-[var(--surface-2)] px-4 py-[9px] text-[11px] font-semibold tracking-[.4px] text-[var(--text-3)]"
       >
         <div>#</div>
         <div>HS</div>
@@ -42,10 +52,11 @@
         <div class="text-right">NILAI PABEAN (IDR)</div>
         <div class="text-right">JUMLAH</div>
         <div>SATUAN</div>
+        <div></div>
       </div>
       @for (row of paged.data; track $index) {
         <div
-          class="grid grid-cols-[40px_108px_1fr_150px_118px_72px] items-center border-b border-[var(--border)] px-4 py-[11px] text-[12.5px]"
+          class="grid grid-cols-[40px_108px_1fr_150px_118px_72px_70px] items-center border-b border-[var(--border)] px-4 py-[11px] text-[12.5px]"
         >
           <div class="font-mono text-(--text-3)">{{ row.seriBarang ?? $index + 1 }}</div>
           <div class="font-mono text-(--brand)">{{ row.noHs ?? EMPTY }}</div>
@@ -55,6 +66,29 @@
             {{ formatQuantity(row.jmlSatuan) }}
           </div>
           <div class="font-mono text-(--text-2)">{{ row.kodeSatuan ?? EMPTY }}</div>
+          <div class="flex justify-end gap-1.5">
+            <button
+              type="button"
+              hlmBtn
+              variant="outline"
+              (click)="open(row.seriBarang)"
+              [attr.aria-label]="'Ubah barang ' + (row.seriBarang ?? '')"
+              class="h-[27px] w-[27px] rounded-md p-0 text-[11px] text-(--text-2)"
+            >
+              ✎
+            </button>
+            <button
+              type="button"
+              hlmBtn
+              variant="outline"
+              [disabled]="!session.editable() || deleting() !== null"
+              (click)="remove(row)"
+              [attr.aria-label]="'Hapus barang ' + (row.seriBarang ?? '')"
+              class="h-[27px] w-[27px] rounded-md p-0 text-[11px] text-(--danger)"
+            >
+              🗑
+            </button>
+          </div>
         </div>
       }
       <app-bc20-table-pager
