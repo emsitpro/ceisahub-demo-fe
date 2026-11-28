@@ -18,6 +18,6 @@ export const appConfig: ApplicationConfig = {
 
     provideApiConfiguration(environment.apiBaseUrl),
 
-    provideHlmSidebarConfig({ sidebarWidth: '236px', sidebarWidthIcon: '68px' }),
+    provideHlmSidebarConfig({ sidebarWidth: '236px', sidebarWidthIcon: '80px' }),
   ],
 };

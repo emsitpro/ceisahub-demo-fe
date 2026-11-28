@@ -32,6 +32,7 @@
   --side-text: #c3ced9;
   --side-text-2: #7d8b98;
   --shadow: 0 1px 2px rgba(16, 32, 48, 0.06), 0 1px 3px rgba(16, 32, 48, 0.04);
+  --topbar-h: 54px;
 
   --font-sans: 'Public Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
@@ -95,6 +96,10 @@
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
 }
 
+[data-slot='sidebar-wrapper'] {
+  background: linear-gradient(var(--surface) 0 var(--topbar-h), var(--bg) var(--topbar-h));
+}
+
 [data-slot='sidebar-container'] {
   z-index: 2;
   overflow: hidden;
@@ -110,6 +115,10 @@
   padding: 9px 10px;
   border-radius: 7px;
   font-size: 13.5px;
+}
+
+[data-collapsible='icon'] [data-slot='sidebar-menu-button'] {
+  margin-inline: auto;
 }
 
 [data-slot='sidebar-menu-button'][data-active='true'] {

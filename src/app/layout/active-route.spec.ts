@@ -35,18 +35,25 @@ describe('findActiveNav', () => {
   it('finds parent and child for a child link', () => {
     const active = findActiveNav(TENANT_NAV, '/pabean/bc20');
     expect(active?.item.label).toBe('Dokumen Pabean');
-    expect(active?.child?.label).toBe('Doc. Impor (BC 2.0)');
+    expect(active?.child?.label).toBe('Impor · BC 2.0');
   });
 
   it('keeps the parent and child on a detail route', () => {
     const active = findActiveNav(TENANT_NAV, '/pabean/bc20/203239-202026-02200000-32');
     expect(active?.item.label).toBe('Dokumen Pabean');
-    expect(active?.child?.label).toBe('Doc. Impor (BC 2.0)');
+    expect(active?.child?.label).toBe('Impor · BC 2.0');
   });
 
-  it('prefers the deepest match over a shorter catch-all', () => {
-    expect(findActiveNav(TENANT_NAV, '/referensi/kantor')?.child?.label).toBe('Kantor');
-    expect(findActiveNav(TENANT_NAV, '/referensi')?.child?.label).toBe('Semua referensi (32) →');
+  it('prefers the deepest match when an item and a child both match', () => {
+    const active = findActiveNav(ADMIN_NAV, '/admin/perusahaan');
+    expect(active?.item.label).toBe('Admin Panel');
+    expect(active?.child?.label).toBe('Daftar Perusahaan');
+  });
+
+  it('lights a childless item from a route below it', () => {
+    const active = findActiveNav(TENANT_NAV, '/referensi/kantor');
+    expect(active?.item.label).toBe('Referensi Pabean');
+    expect(active?.child).toBeUndefined();
   });
 
   it('returns null for a route outside the menu', () => {
