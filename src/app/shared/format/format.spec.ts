@@ -105,8 +105,6 @@ describe('parseDateRange', () => {
     expect(parseDateRange(formatDateRange(range))).toEqual(range);
   });
 
-  /* dd-MM-yyyy contains dashes itself, so splitting on the separator is what
-     breaks; the dates are matched by pattern instead. */
   it('is not confused by the dashes inside each date', () => {
     expect(parseDateRange('01-08-2026 — 15-08-2026')).toEqual([
       new Date(2026, 7, 1),

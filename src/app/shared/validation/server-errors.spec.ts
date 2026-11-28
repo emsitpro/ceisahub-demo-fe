@@ -38,11 +38,6 @@ describe('applyServerErrors', () => {
     expect(form.get('barang.0.hsCode')?.errors?.['server']).toBe('HS tidak valid.');
   });
 
-  /*
-   * The backend validates things the form has no input for — tenant scoping
-   * rejects a missing CompanyId. Dropping those would leave the screen looking
-   * like the submit did nothing.
-   */
   it('returns messages that belong to no field instead of discarding them', () => {
     const form = fb.group({ status: [''] });
 

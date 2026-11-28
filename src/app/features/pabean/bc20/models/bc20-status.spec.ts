@@ -12,7 +12,6 @@ describe('bc20StatusLabel', () => {
     expect(bc20StatusLabel('120')).toBe('Reject');
   });
 
-  /* A code CEISA adds before we regenerate must still render, not vanish. */
   it('falls back to the raw code for an unknown status', () => {
     expect(bc20StatusLabel('999')).toBe('999');
   });
