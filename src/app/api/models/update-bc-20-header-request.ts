@@ -6,5 +6,4 @@ export interface UpdateBc20HeaderRequest {
   kodeJenisImpor?: string | null;
   kodeJenisPib?: number | null;
   kodeKantor?: string | null;
-  kodePelTujuan?: string | null;
 }

@@ -6,10 +6,12 @@ export interface Bc20BarangRequest {
   fasBm?: number | null;
   fasPph?: number | null;
   fasPpn?: number | null;
+  fasPpnbm?: number | null;
   flagBarangBaru?: string | null;
   kdFasBm?: string | null;
   kdFasPph?: string | null;
   kdFasPpn?: string | null;
+  kdFasPpnbm?: string | null;
   kdNegaraAsal?: string | null;
   kodeSatuan?: string | null;
   kodeTarifBm?: string | null;
@@ -22,6 +24,7 @@ export interface Bc20BarangRequest {
   tarifBm?: number | null;
   tarifPph?: number | null;
   tarifPpn?: number | null;
+  tarifPpnbm?: number | null;
   tipe?: string | null;
   uraianBarang?: string | null;
 }

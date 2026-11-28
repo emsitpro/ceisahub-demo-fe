@@ -29,7 +29,6 @@ export class Bc20HeaderTab {
   readonly saved = output<void>();
 
   protected readonly form = this._fb.nonNullable.group({
-    kodePelTujuan: ['', [Validators.required, Validators.maxLength(6)]],
     kodeKantor: ['', [Validators.required, Validators.maxLength(6)]],
     kodeJenisPib: ['', [Validators.required]],
     kodeJenisImpor: ['', [Validators.required, Validators.maxLength(2)]],
@@ -44,7 +43,6 @@ export class Bc20HeaderTab {
     patch: (doc) =>
       this.form.patchValue(
         {
-          kodePelTujuan: doc.kodePelTujuan ?? '',
           kodeKantor: doc.kodeKantor ?? '',
           kodeJenisPib: doc.kodeJenisPib == null ? '' : String(doc.kodeJenisPib),
           kodeJenisImpor: doc.kodeJenisImpor ?? '',
@@ -55,7 +53,6 @@ export class Bc20HeaderTab {
     body: () => {
       const value = this.form.getRawValue();
       return {
-        kodePelTujuan: value.kodePelTujuan,
         kodeKantor: value.kodeKantor,
         kodeJenisPib: value.kodeJenisPib === '' ? null : Number(value.kodeJenisPib),
         kodeJenisImpor: value.kodeJenisImpor,
@@ -76,11 +73,7 @@ export class Bc20HeaderTab {
       {
         title: 'Kantor Pabean',
         fields: [
-          field('Pelabuhan Tujuan', 'kodePelTujuan', {
-            required: true,
-            mono: true,
-            placeholder: 'Kode pelabuhan tujuan',
-          }),
+          text('Pelabuhan Tujuan', doc.kodePelTujuan, true),
           field('Kantor Pabean', 'kodeKantor', {
             required: true,
             mono: true,

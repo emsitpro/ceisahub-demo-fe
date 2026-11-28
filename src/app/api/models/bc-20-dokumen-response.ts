@@ -4,10 +4,12 @@
 export interface Bc20DokumenResponse {
   fasilitasDokumen?: string | null;
   fileName?: string | null;
+  flagKirimFile?: string | null;
   jenisDokumen?: string | null;
   kodeIjin?: string | null;
   nomorDokumen?: string | null;
   pubid?: string | null;
   seriDokumen?: number | null;
   tanggalDokumen?: string | null;
+  wkKirimFile?: string | null;
 }

@@ -6,6 +6,7 @@ export interface UpdateBc20PengangkutRequest {
   kodeCaraAngkut?: string | null;
   kodePelMuat?: string | null;
   kodePelTransit?: string | null;
+  kodePelTujuan?: string | null;
   namaPengangkut?: string | null;
   nomorBc11?: string | null;
   nomorPengangkut?: string | null;
